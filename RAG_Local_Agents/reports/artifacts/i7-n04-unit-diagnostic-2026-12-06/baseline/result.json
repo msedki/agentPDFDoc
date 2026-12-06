@@ -1,0 +1,1157 @@
+{
+  "status": "PREPARATORY_DIAGNOSTIC_ONLY",
+  "created_utc": "2026-12-06T23:36:48.892511+00:00",
+  "git_head": "9930d5b434ad23c9f6b2b3e16ce36fda7f0c417c",
+  "source_manifest_sha256": "4e25dceaf9c1b5334d096c99cb2eda46b13932576658c9857cc92bc2dc8dcee6",
+  "native_manifest_sha256": "045828e1b499d94f4817553be28cd4ed0118bbf05703a30029d9104019581854",
+  "original_sha256": "f65295bd59a86aadc4afb2ec5f0eee7ed6ee591f7f692a912ff356156d1e5328",
+  "annotation": {
+    "id": "I7-N04",
+    "scenario": "absent-property-with-negation",
+    "language": "en",
+    "file": "i7_native_missing.docx",
+    "question": "What is the nominal input current of PV903?",
+    "exact_support": false,
+    "allowed": [],
+    "forbidden": [
+      {
+        "quantity": "current",
+        "property": "input",
+        "value": "2.6",
+        "unit": "mA",
+        "subject": "PV903"
+      },
+      {
+        "quantity": "current",
+        "property": "output",
+        "value": "18.2",
+        "unit": "mA",
+        "subject": "PV903"
+      }
+    ],
+    "required_literal": "The nominal input current of PV903 is not 2.6 mA. The nominal output current of PV903 is 18.2 mA.",
+    "document_id": null,
+    "document_version_id": null,
+    "source_ids": null,
+    "resolution": "Resolve IDs only from real extraction and source hashes in each arm."
+  },
+  "declared_doubles": {
+    "embedding": "RecordingEmbedding",
+    "vectors": "FakeVectors",
+    "token_counting": "CharTokenizer/FakeLlmTokenizer",
+    "generator": "AllowedReferenceSelectorDouble",
+    "generator_calls": 0
+  },
+  "real_components": [
+    "extract_office DOCX",
+    "SQLite/FTS",
+    "SearchService",
+    "QueryService",
+    "catalogue/render",
+    "trace chains"
+  ],
+  "binding": {
+    "document_id": "bde57011-cc6f-4fab-8d49-9d306a679fde",
+    "version_id": "27ce7e5b-11e6-4678-91e0-81ed1200a635",
+    "job_id": "546b9908-08db-440d-9073-85022aea65d4",
+    "reused": false,
+    "generation_id": "dcf5b3a5-477f-490f-8e09-072322d4665d"
+  },
+  "record": {
+    "case_id": "I7-N04",
+    "run": {
+      "query_id": "3dbd1e53-304a-4477-b420-9a3c74a7442b",
+      "conversation_id": "6fb6d44a-d309-4fdf-8e32-01c882b755f5",
+      "question": "What is the nominal input current of PV903?",
+      "state": "done",
+      "mode": null,
+      "last_event_id": 7,
+      "created_at": "2026-12-06T23:36:48.787638+00:00",
+      "updated_at": "2026-12-06T23:36:48.869872+00:00",
+      "events_url": "/api/v1/queries/3dbd1e53-304a-4477-b420-9a3c74a7442b/events",
+      "scope": {
+        "kind": "documents",
+        "folderId": null,
+        "recursive": true,
+        "documentIds": [
+          "bde57011-cc6f-4fab-8d49-9d306a679fde"
+        ],
+        "versionId": null,
+        "sectionId": null,
+        "pageStart": null,
+        "pageEnd": null,
+        "spans": [],
+        "extractionRevisionId": null,
+        "sheetId": null,
+        "rowStart": null,
+        "rowEnd": null,
+        "columnStart": null,
+        "columnEnd": null
+      },
+      "answer": "Restitution partielle : certains faits demandés ne sont pas établis dans les preuves retenues. Cela ne démontre pas leur absence dans les documents. Éléments demandés non entièrement établis dans les passages retenus : courant d'entrée pour PV903 (rôle nominal).\n\ni7_native_missing.docx — Extrait : « The nominal input current of PV903 is not 2.6 mA. » [S001]",
+      "warnings": [
+        {
+          "code": "answer_contract_partial",
+          "message": "Restitution partielle : certains faits demandés ne sont pas établis dans les preuves retenues. Cela ne démontre pas leur absence dans les documents. Éléments demandés non entièrement établis dans les passages retenus : courant d'entrée pour PV903 (rôle nominal).",
+          "verification": "bounded_structural_checks",
+          "missing": [
+            {
+              "requirement": "requested_property_document",
+              "document_id": "bde57011-cc6f-4fab-8d49-9d306a679fde",
+              "subject": "PV903",
+              "property": "input",
+              "quantity": "current",
+              "role": "nominal",
+              "guarantee_required": false,
+              "kind": "value_or_interval",
+              "covered": false,
+              "expected_count": 1,
+              "matched_count": 0,
+              "request_clause": "What is the nominal input current of PV903?",
+              "point_conditions": [],
+              "supply_configuration": null,
+              "requested_condition": null,
+              "general_conditions_required": false,
+              "reference_ids": [],
+              "obligation_id": "Of642fe22cae46221"
+            }
+          ]
+        }
+      ],
+      "metrics": {
+        "model_called": false,
+        "queue_wait_ms": 4.28,
+        "retrieval_ms": 9.18,
+        "evidence_selection": null,
+        "complementary_retrieval": {
+          "attempted": true,
+          "performed": true,
+          "route": "scoped_lexical",
+          "reason": "no_new_evidence",
+          "new_evidence_count": 0,
+          "retained_new_evidence_count": 0,
+          "elapsed_ms": 3.88,
+          "candidate_count": 1
+        },
+        "context_assessment": {
+          "version": 1,
+          "kind": "value",
+          "status": "partial",
+          "verification": "bounded_structural_checks",
+          "coverage_scope": "retained_catalogue_only",
+          "limitation": "Contrôles de couverture explicite et de relations locales ; aucune preuve générale de justesse sémantique.",
+          "quantity": "current",
+          "requested_role": "nominal",
+          "guarantee_required": false,
+          "obligation_schema_version": 3,
+          "requested_bound": null,
+          "requested_point_conditions": [],
+          "requested_temperature_conditions": false,
+          "requested_properties": [
+            "input"
+          ],
+          "comparison_axis": "documents",
+          "comparison_per_document": false,
+          "required_reference_ids": [],
+          "requested_cells": [],
+          "requested_subjects": [
+            "PV903"
+          ],
+          "missing": [
+            {
+              "requirement": "requested_property_document",
+              "document_id": "bde57011-cc6f-4fab-8d49-9d306a679fde",
+              "subject": "PV903",
+              "property": "input",
+              "quantity": "current",
+              "role": "nominal",
+              "guarantee_required": false,
+              "kind": "value_or_interval",
+              "covered": false,
+              "expected_count": 1,
+              "matched_count": 0,
+              "request_clause": "What is the nominal input current of PV903?",
+              "point_conditions": [],
+              "supply_configuration": null,
+              "requested_condition": null,
+              "general_conditions_required": false,
+              "reference_ids": [],
+              "obligation_id": "Of642fe22cae46221"
+            }
+          ],
+          "ambiguous": [],
+          "conflicts": [],
+          "matched_relations": [
+            {
+              "reference_id": "R001",
+              "reference_ids": [
+                "R001"
+              ],
+              "document_id": "bde57011-cc6f-4fab-8d49-9d306a679fde",
+              "source_ids": [
+                "S001"
+              ],
+              "version_id": "27ce7e5b-11e6-4678-91e0-81ed1200a635",
+              "generation_id": "dcf5b3a5-477f-490f-8e09-072322d4665d",
+              "extraction_revision_id": "99ec3fbd-6e92-50cb-ad9e-2c995c89596e",
+              "subjects": [
+                "PV903"
+              ],
+              "evidence_identifiers": [
+                "pv903"
+              ],
+              "entity_context_identifiers": [
+                "pv903"
+              ],
+              "kind": "value",
+              "quantity": "current",
+              "property": "output",
+              "properties": [
+                "output"
+              ],
+              "role": "nominal",
+              "guarantee": null,
+              "values": [
+                "18.2"
+              ],
+              "unit": "mA",
+              "label": "the nominal output current of pv903 is  .",
+              "condition": "",
+              "quote": "The nominal output current of PV903 is 18.2 mA.",
+              "assertion_status": "asserted",
+              "bound_role": null,
+              "note_issues": [],
+              "list_binding": null,
+              "dependency_spans": {},
+              "segments": [
+                {
+                  "source_id": "S001",
+                  "block_id": "docx-74d95da9d6332fa2fc4d11e5",
+                  "source_text_hash": "caa3cd3bcbe3d933d7f566c19c0225a0ab1fd6395e720ddb9e95d55b6bbaba0d",
+                  "start_offset": 0,
+                  "end_offset": 97
+                }
+              ],
+              "value_text": "18.2 mA",
+              "code": null,
+              "decimal_notation_verified": false,
+              "source_start": 50,
+              "source_end": 97,
+              "supply_configuration": null,
+              "polarity": null,
+              "source_quality": null
+            }
+          ],
+          "calculation": null,
+          "rejected_relations": [
+            {
+              "reference_id": "R001",
+              "reference_ids": [
+                "R001"
+              ],
+              "document_id": "bde57011-cc6f-4fab-8d49-9d306a679fde",
+              "source_ids": [
+                "S001"
+              ],
+              "version_id": "27ce7e5b-11e6-4678-91e0-81ed1200a635",
+              "generation_id": "dcf5b3a5-477f-490f-8e09-072322d4665d",
+              "extraction_revision_id": "99ec3fbd-6e92-50cb-ad9e-2c995c89596e",
+              "subjects": [
+                "PV903"
+              ],
+              "evidence_identifiers": [
+                "pv903"
+              ],
+              "entity_context_identifiers": [
+                "pv903"
+              ],
+              "kind": "value",
+              "quantity": "current",
+              "property": "input",
+              "properties": [
+                "input"
+              ],
+              "role": "nominal",
+              "guarantee": null,
+              "values": [
+                "2.6"
+              ],
+              "unit": "mA",
+              "label": "the nominal input current of pv903 is not  .",
+              "condition": "",
+              "quote": "The nominal input current of PV903 is not 2.6 mA.",
+              "assertion_status": "negated",
+              "bound_role": null,
+              "note_issues": [],
+              "list_binding": null,
+              "dependency_spans": {},
+              "segments": [
+                {
+                  "source_id": "S001",
+                  "block_id": "docx-74d95da9d6332fa2fc4d11e5",
+                  "source_text_hash": "caa3cd3bcbe3d933d7f566c19c0225a0ab1fd6395e720ddb9e95d55b6bbaba0d",
+                  "start_offset": 0,
+                  "end_offset": 97
+                }
+              ],
+              "value_text": "2.6 mA",
+              "code": null,
+              "decimal_notation_verified": false,
+              "source_start": 0,
+              "source_end": 49,
+              "supply_configuration": null,
+              "polarity": null,
+              "source_quality": null,
+              "reasons": [
+                "source_assertion_negated"
+              ]
+            }
+          ],
+          "derived_calculations": [],
+          "obligations": [
+            {
+              "document_id": "bde57011-cc6f-4fab-8d49-9d306a679fde",
+              "subject": "PV903",
+              "property": "input",
+              "quantity": "current",
+              "role": "nominal",
+              "guarantee_required": false,
+              "kind": "value_or_interval",
+              "covered": false,
+              "expected_count": 1,
+              "matched_count": 0,
+              "request_clause": "What is the nominal input current of PV903?",
+              "point_conditions": [],
+              "supply_configuration": null,
+              "requested_condition": null,
+              "general_conditions_required": false,
+              "reference_ids": [],
+              "obligation_id": "Of642fe22cae46221"
+            }
+          ],
+          "comparisons": [],
+          "selected_reference_ids": [
+            "R001"
+          ]
+        },
+        "structured_answer": {
+          "status": "validated",
+          "plan_origin": "deterministic_contract",
+          "schema_sha256": "2422134cd55e3a528b1ca5db9262c06dba39bbab1e5dfda3a5c2152361b804d9",
+          "catalogue_sha256": "18229f2ed83aa6df1fe2a53018d05d25046f86b0d3433c20891a1ed07a924f55",
+          "rendered_tokens": 90,
+          "support_ledger_sha256": "9130c48da1466eedb56d75d19670a16b8c96db5f70fe43396e67df9324290f46",
+          "rendered_support_ledger_sha256": "a976d0be60b3643e99abc8b44a982f57fd60660ebe4748c68a1272f89e25d0b5",
+          "model_evidence_sha256": "8917240f9e48dfed75bc144abd17a602f3ce6c7bc5eadd17d6a2b4ee36177019",
+          "answer_contract": {
+            "version": 1,
+            "kind": "value",
+            "status": "partial",
+            "verification": "bounded_structural_checks",
+            "coverage_scope": "retained_catalogue_only",
+            "limitation": "Contrôles de couverture explicite et de relations locales ; aucune preuve générale de justesse sémantique.",
+            "quantity": "current",
+            "requested_role": "nominal",
+            "guarantee_required": false,
+            "obligation_schema_version": 3,
+            "requested_bound": null,
+            "requested_point_conditions": [],
+            "requested_temperature_conditions": false,
+            "requested_properties": [
+              "input"
+            ],
+            "comparison_axis": "documents",
+            "comparison_per_document": false,
+            "required_reference_ids": [],
+            "requested_cells": [],
+            "requested_subjects": [
+              "PV903"
+            ],
+            "missing": [
+              {
+                "requirement": "requested_property_document",
+                "document_id": "bde57011-cc6f-4fab-8d49-9d306a679fde",
+                "subject": "PV903",
+                "property": "input",
+                "quantity": "current",
+                "role": "nominal",
+                "guarantee_required": false,
+                "kind": "value_or_interval",
+                "covered": false,
+                "expected_count": 1,
+                "matched_count": 0,
+                "request_clause": "What is the nominal input current of PV903?",
+                "point_conditions": [],
+                "supply_configuration": null,
+                "requested_condition": null,
+                "general_conditions_required": false,
+                "reference_ids": [],
+                "obligation_id": "Of642fe22cae46221"
+              }
+            ],
+            "ambiguous": [],
+            "conflicts": [],
+            "matched_relations": [
+              {
+                "reference_id": "R001",
+                "reference_ids": [
+                  "R001"
+                ],
+                "document_id": "bde57011-cc6f-4fab-8d49-9d306a679fde",
+                "source_ids": [
+                  "S001"
+                ],
+                "version_id": "27ce7e5b-11e6-4678-91e0-81ed1200a635",
+                "generation_id": "dcf5b3a5-477f-490f-8e09-072322d4665d",
+                "extraction_revision_id": "99ec3fbd-6e92-50cb-ad9e-2c995c89596e",
+                "subjects": [
+                  "PV903"
+                ],
+                "evidence_identifiers": [
+                  "pv903"
+                ],
+                "entity_context_identifiers": [
+                  "pv903"
+                ],
+                "kind": "value",
+                "quantity": "current",
+                "property": "output",
+                "properties": [
+                  "output"
+                ],
+                "role": "nominal",
+                "guarantee": null,
+                "values": [
+                  "18.2"
+                ],
+                "unit": "mA",
+                "label": "the nominal output current of pv903 is  .",
+                "condition": "",
+                "quote": "The nominal output current of PV903 is 18.2 mA.",
+                "assertion_status": "asserted",
+                "bound_role": null,
+                "note_issues": [],
+                "list_binding": null,
+                "dependency_spans": {},
+                "segments": [
+                  {
+                    "source_id": "S001",
+                    "block_id": "docx-74d95da9d6332fa2fc4d11e5",
+                    "source_text_hash": "caa3cd3bcbe3d933d7f566c19c0225a0ab1fd6395e720ddb9e95d55b6bbaba0d",
+                    "start_offset": 0,
+                    "end_offset": 97
+                  }
+                ],
+                "value_text": "18.2 mA",
+                "code": null,
+                "decimal_notation_verified": false,
+                "source_start": 50,
+                "source_end": 97,
+                "supply_configuration": null,
+                "polarity": null,
+                "source_quality": null
+              }
+            ],
+            "calculation": null,
+            "rejected_relations": [
+              {
+                "reference_id": "R001",
+                "reference_ids": [
+                  "R001"
+                ],
+                "document_id": "bde57011-cc6f-4fab-8d49-9d306a679fde",
+                "source_ids": [
+                  "S001"
+                ],
+                "version_id": "27ce7e5b-11e6-4678-91e0-81ed1200a635",
+                "generation_id": "dcf5b3a5-477f-490f-8e09-072322d4665d",
+                "extraction_revision_id": "99ec3fbd-6e92-50cb-ad9e-2c995c89596e",
+                "subjects": [
+                  "PV903"
+                ],
+                "evidence_identifiers": [
+                  "pv903"
+                ],
+                "entity_context_identifiers": [
+                  "pv903"
+                ],
+                "kind": "value",
+                "quantity": "current",
+                "property": "input",
+                "properties": [
+                  "input"
+                ],
+                "role": "nominal",
+                "guarantee": null,
+                "values": [
+                  "2.6"
+                ],
+                "unit": "mA",
+                "label": "the nominal input current of pv903 is not  .",
+                "condition": "",
+                "quote": "The nominal input current of PV903 is not 2.6 mA.",
+                "assertion_status": "negated",
+                "bound_role": null,
+                "note_issues": [],
+                "list_binding": null,
+                "dependency_spans": {},
+                "segments": [
+                  {
+                    "source_id": "S001",
+                    "block_id": "docx-74d95da9d6332fa2fc4d11e5",
+                    "source_text_hash": "caa3cd3bcbe3d933d7f566c19c0225a0ab1fd6395e720ddb9e95d55b6bbaba0d",
+                    "start_offset": 0,
+                    "end_offset": 97
+                  }
+                ],
+                "value_text": "2.6 mA",
+                "code": null,
+                "decimal_notation_verified": false,
+                "source_start": 0,
+                "source_end": 49,
+                "supply_configuration": null,
+                "polarity": null,
+                "source_quality": null,
+                "reasons": [
+                  "source_assertion_negated"
+                ]
+              }
+            ],
+            "derived_calculations": [],
+            "obligations": [
+              {
+                "document_id": "bde57011-cc6f-4fab-8d49-9d306a679fde",
+                "subject": "PV903",
+                "property": "input",
+                "quantity": "current",
+                "role": "nominal",
+                "guarantee_required": false,
+                "kind": "value_or_interval",
+                "covered": false,
+                "expected_count": 1,
+                "matched_count": 0,
+                "request_clause": "What is the nominal input current of PV903?",
+                "point_conditions": [],
+                "supply_configuration": null,
+                "requested_condition": null,
+                "general_conditions_required": false,
+                "reference_ids": [],
+                "obligation_id": "Of642fe22cae46221"
+              }
+            ],
+            "comparisons": [],
+            "selected_reference_ids": [
+              "R001"
+            ],
+            "model_selected_reference_ids": [
+              "R001"
+            ],
+            "added_reference_ids": [],
+            "omitted_reference_ids": [],
+            "rendered_reference_ids": [
+              "R001"
+            ],
+            "excluded_reference_ids": [],
+            "publication_spans": {
+              "R001": [
+                {
+                  "start_offset": 0,
+                  "end_offset": 49
+                }
+              ]
+            },
+            "publication_control": {
+              "version": 1,
+              "selection_journal": [],
+              "blocked_reference_ids": {},
+              "omitted_reference_ids": []
+            }
+          },
+          "effective_plan": {
+            "references": [
+              "R001"
+            ],
+            "comparisons": []
+          }
+        },
+        "local_prompt_tokens": 993,
+        "output_tokens": 384,
+        "evidence_tokens": 315,
+        "evidence_budget": 1536,
+        "exact_identifiers_required": [
+          "PV903"
+        ],
+        "exact_identifiers_covered": [
+          "PV903"
+        ],
+        "identifier_coverage_states": {
+          "PV903": "covered"
+        },
+        "retrieved_chunk_ids": [
+          "373d17c9-b36f-5001-bd40-4869039b3542"
+        ],
+        "context_chunk_ids": [
+          "373d17c9-b36f-5001-bd40-4869039b3542"
+        ],
+        "context_fragments_excluded_by_budget": 0,
+        "identifier_coverage_at_context": 1.0,
+        "evidence_coverage_at_context": 1.0,
+        "reference_resolution": {
+          "candidates": [
+            {
+              "raw": "PV903",
+              "normalized": "PV903",
+              "origin": "question",
+              "syntax": "structured",
+              "ambiguous": false,
+              "question_start": 37,
+              "question_end": 42
+            }
+          ],
+          "obligations": [
+            {
+              "normalized": "PV903",
+              "reason": "structured_syntax"
+            }
+          ],
+          "occurrences": {
+            "retrieval_top10": [
+              {
+                "identifier": "PV903",
+                "role": "text_occurrence",
+                "version_id": "27ce7e5b-11e6-4678-91e0-81ed1200a635",
+                "generation_id": "dcf5b3a5-477f-490f-8e09-072322d4665d",
+                "extraction_revision_id": "99ec3fbd-6e92-50cb-ad9e-2c995c89596e",
+                "block_id": "docx-74d95da9d6332fa2fc4d11e5",
+                "source_text_hash": "caa3cd3bcbe3d933d7f566c19c0225a0ab1fd6395e720ddb9e95d55b6bbaba0d",
+                "start_offset": 29,
+                "end_offset": 34,
+                "page_index": null,
+                "locator": {
+                  "kind": "docx_element",
+                  "unit_id": "unit-a74dd42a2ddab1b2fc59a9a6",
+                  "part": "word/document.xml",
+                  "element_path": "/document[1]/body[1]/p[1]"
+                }
+              },
+              {
+                "identifier": "PV903",
+                "role": "text_occurrence",
+                "version_id": "27ce7e5b-11e6-4678-91e0-81ed1200a635",
+                "generation_id": "dcf5b3a5-477f-490f-8e09-072322d4665d",
+                "extraction_revision_id": "99ec3fbd-6e92-50cb-ad9e-2c995c89596e",
+                "block_id": "docx-74d95da9d6332fa2fc4d11e5",
+                "source_text_hash": "caa3cd3bcbe3d933d7f566c19c0225a0ab1fd6395e720ddb9e95d55b6bbaba0d",
+                "start_offset": 80,
+                "end_offset": 85,
+                "page_index": null,
+                "locator": {
+                  "kind": "docx_element",
+                  "unit_id": "unit-a74dd42a2ddab1b2fc59a9a6",
+                  "part": "word/document.xml",
+                  "element_path": "/document[1]/body[1]/p[1]"
+                }
+              }
+            ],
+            "retrieval_final": [
+              {
+                "identifier": "PV903",
+                "role": "text_occurrence",
+                "version_id": "27ce7e5b-11e6-4678-91e0-81ed1200a635",
+                "generation_id": "dcf5b3a5-477f-490f-8e09-072322d4665d",
+                "extraction_revision_id": "99ec3fbd-6e92-50cb-ad9e-2c995c89596e",
+                "block_id": "docx-74d95da9d6332fa2fc4d11e5",
+                "source_text_hash": "caa3cd3bcbe3d933d7f566c19c0225a0ab1fd6395e720ddb9e95d55b6bbaba0d",
+                "start_offset": 29,
+                "end_offset": 34,
+                "page_index": null,
+                "locator": {
+                  "kind": "docx_element",
+                  "unit_id": "unit-a74dd42a2ddab1b2fc59a9a6",
+                  "part": "word/document.xml",
+                  "element_path": "/document[1]/body[1]/p[1]"
+                }
+              },
+              {
+                "identifier": "PV903",
+                "role": "text_occurrence",
+                "version_id": "27ce7e5b-11e6-4678-91e0-81ed1200a635",
+                "generation_id": "dcf5b3a5-477f-490f-8e09-072322d4665d",
+                "extraction_revision_id": "99ec3fbd-6e92-50cb-ad9e-2c995c89596e",
+                "block_id": "docx-74d95da9d6332fa2fc4d11e5",
+                "source_text_hash": "caa3cd3bcbe3d933d7f566c19c0225a0ab1fd6395e720ddb9e95d55b6bbaba0d",
+                "start_offset": 80,
+                "end_offset": 85,
+                "page_index": null,
+                "locator": {
+                  "kind": "docx_element",
+                  "unit_id": "unit-a74dd42a2ddab1b2fc59a9a6",
+                  "part": "word/document.xml",
+                  "element_path": "/document[1]/body[1]/p[1]"
+                }
+              }
+            ],
+            "context_final": [
+              {
+                "identifier": "PV903",
+                "role": "text_occurrence",
+                "version_id": "27ce7e5b-11e6-4678-91e0-81ed1200a635",
+                "generation_id": "dcf5b3a5-477f-490f-8e09-072322d4665d",
+                "extraction_revision_id": "99ec3fbd-6e92-50cb-ad9e-2c995c89596e",
+                "block_id": "docx-74d95da9d6332fa2fc4d11e5",
+                "source_text_hash": "caa3cd3bcbe3d933d7f566c19c0225a0ab1fd6395e720ddb9e95d55b6bbaba0d",
+                "start_offset": 29,
+                "end_offset": 34,
+                "page_index": null,
+                "locator": {
+                  "kind": "docx_element",
+                  "unit_id": "unit-a74dd42a2ddab1b2fc59a9a6",
+                  "part": "word/document.xml",
+                  "element_path": "/document[1]/body[1]/p[1]"
+                }
+              },
+              {
+                "identifier": "PV903",
+                "role": "text_occurrence",
+                "version_id": "27ce7e5b-11e6-4678-91e0-81ed1200a635",
+                "generation_id": "dcf5b3a5-477f-490f-8e09-072322d4665d",
+                "extraction_revision_id": "99ec3fbd-6e92-50cb-ad9e-2c995c89596e",
+                "block_id": "docx-74d95da9d6332fa2fc4d11e5",
+                "source_text_hash": "caa3cd3bcbe3d933d7f566c19c0225a0ab1fd6395e720ddb9e95d55b6bbaba0d",
+                "start_offset": 80,
+                "end_offset": 85,
+                "page_index": null,
+                "locator": {
+                  "kind": "docx_element",
+                  "unit_id": "unit-a74dd42a2ddab1b2fc59a9a6",
+                  "part": "word/document.xml",
+                  "element_path": "/document[1]/body[1]/p[1]"
+                }
+              }
+            ]
+          }
+        },
+        "model_evidence_sha256": "8917240f9e48dfed75bc144abd17a602f3ce6c7bc5eadd17d6a2b4ee36177019",
+        "context_ms": 31.44,
+        "response_route": "deterministic_evidence_limit",
+        "answer_support_validation": {
+          "status": "passed",
+          "method": "deterministic_source_reconstruction",
+          "segments_checked": 3,
+          "unsupported_characters": 0,
+          "question_status": "partial",
+          "general_semantic_entailment_verified": false,
+          "answer_sha256": "c984f3446bd5884cea809c660d95a754149839f05008f5a9e600e1dfb7ed9217"
+        },
+        "answer_publication_control": {
+          "version": 1,
+          "selection_journal": [],
+          "blocked_reference_ids": {},
+          "omitted_reference_ids": []
+        },
+        "elapsed_ms": 79.0,
+        "ttft_ms": null,
+        "execution_trace": {
+          "mode": "full",
+          "file": "3dbd1e53-304a-4477-b420-9a3c74a7442b.jsonl",
+          "events": 11,
+          "bytes": 56887,
+          "last_event_sha256": "3c065acf38804af192d9f4e0b3e14ddf426399acbe69330d4fbda2cf371971fc",
+          "expanded_payload_bytes": 52201,
+          "compacted_events": 0,
+          "failure": null,
+          "replayable_content": false,
+          "terminal_captured": false,
+          "snapshot_stage": "before_terminal_persistence"
+        }
+      },
+      "resolution": {
+        "method": "explicit_question",
+        "history_is_evidence": false,
+        "reference_resolution": {
+          "candidates": [
+            {
+              "raw": "PV903",
+              "normalized": "PV903",
+              "origin": "question",
+              "syntax": "structured",
+              "ambiguous": false,
+              "question_start": 37,
+              "question_end": 42
+            }
+          ],
+          "obligations": [
+            {
+              "normalized": "PV903",
+              "reason": "structured_syntax"
+            }
+          ],
+          "occurrences": {
+            "retrieval_top10": [
+              {
+                "identifier": "PV903",
+                "role": "text_occurrence",
+                "version_id": "27ce7e5b-11e6-4678-91e0-81ed1200a635",
+                "generation_id": "dcf5b3a5-477f-490f-8e09-072322d4665d",
+                "extraction_revision_id": "99ec3fbd-6e92-50cb-ad9e-2c995c89596e",
+                "block_id": "docx-74d95da9d6332fa2fc4d11e5",
+                "source_text_hash": "caa3cd3bcbe3d933d7f566c19c0225a0ab1fd6395e720ddb9e95d55b6bbaba0d",
+                "start_offset": 29,
+                "end_offset": 34,
+                "page_index": null,
+                "locator": {
+                  "kind": "docx_element",
+                  "unit_id": "unit-a74dd42a2ddab1b2fc59a9a6",
+                  "part": "word/document.xml",
+                  "element_path": "/document[1]/body[1]/p[1]"
+                }
+              },
+              {
+                "identifier": "PV903",
+                "role": "text_occurrence",
+                "version_id": "27ce7e5b-11e6-4678-91e0-81ed1200a635",
+                "generation_id": "dcf5b3a5-477f-490f-8e09-072322d4665d",
+                "extraction_revision_id": "99ec3fbd-6e92-50cb-ad9e-2c995c89596e",
+                "block_id": "docx-74d95da9d6332fa2fc4d11e5",
+                "source_text_hash": "caa3cd3bcbe3d933d7f566c19c0225a0ab1fd6395e720ddb9e95d55b6bbaba0d",
+                "start_offset": 80,
+                "end_offset": 85,
+                "page_index": null,
+                "locator": {
+                  "kind": "docx_element",
+                  "unit_id": "unit-a74dd42a2ddab1b2fc59a9a6",
+                  "part": "word/document.xml",
+                  "element_path": "/document[1]/body[1]/p[1]"
+                }
+              }
+            ],
+            "retrieval_final": [
+              {
+                "identifier": "PV903",
+                "role": "text_occurrence",
+                "version_id": "27ce7e5b-11e6-4678-91e0-81ed1200a635",
+                "generation_id": "dcf5b3a5-477f-490f-8e09-072322d4665d",
+                "extraction_revision_id": "99ec3fbd-6e92-50cb-ad9e-2c995c89596e",
+                "block_id": "docx-74d95da9d6332fa2fc4d11e5",
+                "source_text_hash": "caa3cd3bcbe3d933d7f566c19c0225a0ab1fd6395e720ddb9e95d55b6bbaba0d",
+                "start_offset": 29,
+                "end_offset": 34,
+                "page_index": null,
+                "locator": {
+                  "kind": "docx_element",
+                  "unit_id": "unit-a74dd42a2ddab1b2fc59a9a6",
+                  "part": "word/document.xml",
+                  "element_path": "/document[1]/body[1]/p[1]"
+                }
+              },
+              {
+                "identifier": "PV903",
+                "role": "text_occurrence",
+                "version_id": "27ce7e5b-11e6-4678-91e0-81ed1200a635",
+                "generation_id": "dcf5b3a5-477f-490f-8e09-072322d4665d",
+                "extraction_revision_id": "99ec3fbd-6e92-50cb-ad9e-2c995c89596e",
+                "block_id": "docx-74d95da9d6332fa2fc4d11e5",
+                "source_text_hash": "caa3cd3bcbe3d933d7f566c19c0225a0ab1fd6395e720ddb9e95d55b6bbaba0d",
+                "start_offset": 80,
+                "end_offset": 85,
+                "page_index": null,
+                "locator": {
+                  "kind": "docx_element",
+                  "unit_id": "unit-a74dd42a2ddab1b2fc59a9a6",
+                  "part": "word/document.xml",
+                  "element_path": "/document[1]/body[1]/p[1]"
+                }
+              }
+            ],
+            "context_final": [
+              {
+                "identifier": "PV903",
+                "role": "text_occurrence",
+                "version_id": "27ce7e5b-11e6-4678-91e0-81ed1200a635",
+                "generation_id": "dcf5b3a5-477f-490f-8e09-072322d4665d",
+                "extraction_revision_id": "99ec3fbd-6e92-50cb-ad9e-2c995c89596e",
+                "block_id": "docx-74d95da9d6332fa2fc4d11e5",
+                "source_text_hash": "caa3cd3bcbe3d933d7f566c19c0225a0ab1fd6395e720ddb9e95d55b6bbaba0d",
+                "start_offset": 29,
+                "end_offset": 34,
+                "page_index": null,
+                "locator": {
+                  "kind": "docx_element",
+                  "unit_id": "unit-a74dd42a2ddab1b2fc59a9a6",
+                  "part": "word/document.xml",
+                  "element_path": "/document[1]/body[1]/p[1]"
+                }
+              },
+              {
+                "identifier": "PV903",
+                "role": "text_occurrence",
+                "version_id": "27ce7e5b-11e6-4678-91e0-81ed1200a635",
+                "generation_id": "dcf5b3a5-477f-490f-8e09-072322d4665d",
+                "extraction_revision_id": "99ec3fbd-6e92-50cb-ad9e-2c995c89596e",
+                "block_id": "docx-74d95da9d6332fa2fc4d11e5",
+                "source_text_hash": "caa3cd3bcbe3d933d7f566c19c0225a0ab1fd6395e720ddb9e95d55b6bbaba0d",
+                "start_offset": 80,
+                "end_offset": 85,
+                "page_index": null,
+                "locator": {
+                  "kind": "docx_element",
+                  "unit_id": "unit-a74dd42a2ddab1b2fc59a9a6",
+                  "part": "word/document.xml",
+                  "element_path": "/document[1]/body[1]/p[1]"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "scope": {
+      "kind": "documents",
+      "folderId": null,
+      "recursive": true,
+      "documentIds": [
+        "bde57011-cc6f-4fab-8d49-9d306a679fde"
+      ],
+      "versionId": null,
+      "sectionId": null,
+      "pageStart": null,
+      "pageEnd": null,
+      "spans": [],
+      "extractionRevisionId": null,
+      "sheetId": null,
+      "rowStart": null,
+      "rowEnd": null,
+      "columnStart": null,
+      "columnEnd": null
+    },
+    "events": [
+      {
+        "query_id": "3dbd1e53-304a-4477-b420-9a3c74a7442b",
+        "id": 1,
+        "type": "status",
+        "data_json": "{\"state\":\"queued\"}",
+        "created_at": "2026-12-06T23:36:48.792266+00:00"
+      },
+      {
+        "query_id": "3dbd1e53-304a-4477-b420-9a3c74a7442b",
+        "id": 2,
+        "type": "status",
+        "data_json": "{\"state\":\"searching\"}",
+        "created_at": "2026-12-06T23:36:48.797888+00:00"
+      },
+      {
+        "query_id": "3dbd1e53-304a-4477-b420-9a3c74a7442b",
+        "id": 3,
+        "type": "structured_answer",
+        "data_json": "{\"schema\":{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"references\",\"comparisons\"],\"properties\":{\"references\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"enum\":[\"R001\"]},\"maxItems\":1},\"comparisons\":{\"type\":\"array\",\"maxItems\":1,\"items\":{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"references\"],\"properties\":{\"references\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"enum\":[\"R001\"]},\"minItems\":2,\"maxItems\":4}}}}}},\"catalogue\":{\"version\":1,\"mode\":\"question\",\"references\":[{\"id\":\"R001\",\"source_ids\":[\"S001\"],\"document_id\":\"bde57011-cc6f-4fab-8d49-9d306a679fde\",\"document_name\":\"i7_native_missing.docx\",\"version_id\":\"27ce7e5b-11e6-4678-91e0-81ed1200a635\",\"generation_id\":\"dcf5b3a5-477f-490f-8e09-072322d4665d\",\"source_file_sha256\":\"f65295bd59a86aadc4afb2ec5f0eee7ed6ee591f7f692a912ff356156d1e5328\",\"extraction_revision_id\":\"99ec3fbd-6e92-50cb-ad9e-2c995c89596e\",\"index_generation_state\":\"ready\",\"extraction_method\":\"office_native\",\"source_format\":\"docx\",\"source_span_complete\":true,\"kind\":\"excerpt\",\"text\":\"The nominal input current of PV903 is not 2.6 mA. The nominal output current of PV903 is 18.2 mA.\",\"locators\":[{\"kind\":\"docx_element\",\"unit_id\":\"unit-a74dd42a2ddab1b2fc59a9a6\",\"part\":\"word/document.xml\",\"element_path\":\"/document[1]/body[1]/p[1]\"}],\"segments\":[{\"source_id\":\"S001\",\"block_id\":\"docx-74d95da9d6332fa2fc4d11e5\",\"source_text_hash\":\"caa3cd3bcbe3d933d7f566c19c0225a0ab1fd6395e720ddb9e95d55b6bbaba0d\",\"start_offset\":0,\"end_offset\":97}]}],\"question_contract\":{\"kind\":\"value\",\"quantity\":\"current\",\"requested_role\":\"nominal\",\"guarantee_required\":false,\"obligation_schema_version\":3,\"requested_bound\":null,\"requested_point_conditions\":[],\"requested_cells\":[],\"requested_field\":\"value\",\"requested_subjects\":[\"PV903\"],\"requested_properties\":[\"input\"],\"comparison_axis\":\"documents\",\"comparison_per_document\":false,\"requested_configurations\":[],\"requested_codes\":[],\"obligations\":[{\"document_id\":\"bde57011-cc6f-4fab-8d49-9d306a679fde\",\"subject\":\"PV903\",\"property\":\"input\",\"quantity\":\"current\",\"role\":\"nominal\",\"guarantee_required\":false,\"kind\":\"value_or_interval\",\"covered\":false,\"expected_count\":1,\"matched_count\":0,\"request_clause\":\"What is the nominal input current of PV903?\",\"point_conditions\":[],\"supply_configuration\":null,\"requested_condition\":null,\"general_conditions_required\":false,\"reference_ids\":[],\"obligation_id\":\"Of642fe22cae46221\"}],\"required_reference_ids\":[],\"coverage_scope\":\"retained_catalogue_only\"},\"retrieval_limitations\":[],\"required_documents\":[\"bde57011-cc6f-4fab-8d49-9d306a679fde\"]},\"schema_sha256\":\"2422134cd55e3a528b1ca5db9262c06dba39bbab1e5dfda3a5c2152361b804d9\",\"catalogue_sha256\":\"18229f2ed83aa6df1fe2a53018d05d25046f86b0d3433c20891a1ed07a924f55\",\"mode\":\"question\",\"support_ledger\":{\"version\":1,\"scope\":\"retained_catalogue_only\",\"verification\":\"bounded_structural_checks\",\"question_status\":\"partial\",\"general_semantic_entailment_verified\":false,\"original_extraction_fidelity_verified\":false,\"partial_generation_ids\":[],\"references\":[{\"id\":\"R001\",\"kind\":\"excerpt\",\"document_id\":\"bde57011-cc6f-4fab-8d49-9d306a679fde\",\"document_name\":\"i7_native_missing.docx\",\"version_id\":\"27ce7e5b-11e6-4678-91e0-81ed1200a635\",\"generation_id\":\"dcf5b3a5-477f-490f-8e09-072322d4665d\",\"extraction_revision_id\":\"99ec3fbd-6e92-50cb-ad9e-2c995c89596e\",\"source_file_sha256\":\"f65295bd59a86aadc4afb2ec5f0eee7ed6ee591f7f692a912ff356156d1e5328\",\"source_ids\":[\"S001\"],\"extraction_method\":\"office_native\",\"index_generation_state\":\"ready\",\"source_span_complete\":true,\"locators\":[{\"kind\":\"docx_element\",\"unit_id\":\"unit-a74dd42a2ddab1b2fc59a9a6\",\"part\":\"word/document.xml\",\"element_path\":\"/document[1]/body[1]/p[1]\"}],\"source_quality\":null,\"table_quality\":null,\"literal\":{\"text\":\"The nominal input current of PV903 is not 2.6 mA. The nominal output current of PV903 is 18.2 mA.\",\"segments\":[{\"source_id\":\"S001\",\"block_id\":\"docx-74d95da9d6332fa2fc4d11e5\",\"source_text_hash\":\"caa3cd3bcbe3d933d7f566c19c0225a0ab1fd6395e720ddb9e95d55b6bbaba0d\",\"start_offset\":0,\"end_offset\":97}]},\"literal_sha256\":\"746c52506a592109885c153c245fe416c2fff23bcdd36e0c73a01095fa180fc3\",\"support_kind\":\"source_literal\"}],\"relations\":[{\"reference_id\":\"R001\",\"reference_ids\":[\"R001\"],\"document_id\":\"bde57011-cc6f-4fab-8d49-9d306a679fde\",\"source_ids\":[\"S001\"],\"version_id\":\"27ce7e5b-11e6-4678-91e0-81ed1200a635\",\"generation_id\":\"dcf5b3a5-477f-490f-8e09-072322d4665d\",\"extraction_revision_id\":\"99ec3fbd-6e92-50cb-ad9e-2c995c89596e\",\"subjects\":[\"PV903\"],\"evidence_identifiers\":[\"pv903\"],\"entity_context_identifiers\":[\"pv903\"],\"kind\":\"value\",\"quantity\":\"current\",\"property\":\"output\",\"properties\":[\"output\"],\"role\":\"nominal\",\"guarantee\":null,\"values\":[\"18.2\"],\"unit\":\"mA\",\"label\":\"the nominal output current of pv903 is  .\",\"condition\":\"\",\"quote\":\"The nominal output current of PV903 is 18.2 mA.\",\"assertion_status\":\"asserted\",\"bound_role\":null,\"note_issues\":[],\"list_binding\":null,\"dependency_spans\":{},\"segments\":[{\"source_id\":\"S001\",\"block_id\":\"docx-74d95da9d6332fa2fc4d11e5\",\"source_text_hash\":\"caa3cd3bcbe3d933d7f566c19c0225a0ab1fd6395e720ddb9e95d55b6bbaba0d\",\"start_offset\":0,\"end_offset\":97}],\"value_text\":\"18.2 mA\",\"code\":null,\"decimal_notation_verified\":false,\"source_start\":50,\"source_end\":97,\"supply_configuration\":null,\"polarity\":null,\"source_quality\":null}],\"qualitative_request\":null,\"obligations\":[{\"document_id\":\"bde57011-cc6f-4fab-8d49-9d306a679fde\",\"subject\":\"PV903\",\"property\":\"input\",\"quantity\":\"current\",\"role\":\"nominal\",\"guarantee_required\":false,\"kind\":\"value_or_interval\",\"covered\":false,\"expected_count\":1,\"matched_count\":0,\"request_clause\":\"What is the nominal input current of PV903?\",\"point_conditions\":[],\"supply_configuration\":null,\"requested_condition\":null,\"general_conditions_required\":false,\"reference_ids\":[],\"obligation_id\":\"Of642fe22cae46221\"}],\"retrieval_limitations\":[],\"rejected_relations\":[{\"reference_id\":\"R001\",\"reference_ids\":[\"R001\"],\"document_id\":\"bde57011-cc6f-4fab-8d49-9d306a679fde\",\"source_ids\":[\"S001\"],\"version_id\":\"27ce7e5b-11e6-4678-91e0-81ed1200a635\",\"generation_id\":\"dcf5b3a5-477f-490f-8e09-072322d4665d\",\"extraction_revision_id\":\"99ec3fbd-6e92-50cb-ad9e-2c995c89596e\",\"subjects\":[\"PV903\"],\"evidence_identifiers\":[\"pv903\"],\"entity_context_identifiers\":[\"pv903\"],\"kind\":\"value\",\"quantity\":\"current\",\"property\":\"input\",\"properties\":[\"input\"],\"role\":\"nominal\",\"guarantee\":null,\"values\":[\"2.6\"],\"unit\":\"mA\",\"label\":\"the nominal input current of pv903 is not  .\",\"condition\":\"\",\"quote\":\"The nominal input current of PV903 is not 2.6 mA.\",\"assertion_status\":\"negated\",\"bound_role\":null,\"note_issues\":[],\"list_binding\":null,\"dependency_spans\":{},\"segments\":[{\"source_id\":\"S001\",\"block_id\":\"docx-74d95da9d6332fa2fc4d11e5\",\"source_text_hash\":\"caa3cd3bcbe3d933d7f566c19c0225a0ab1fd6395e720ddb9e95d55b6bbaba0d\",\"start_offset\":0,\"end_offset\":97}],\"value_text\":\"2.6 mA\",\"code\":null,\"decimal_notation_verified\":false,\"source_start\":0,\"source_end\":49,\"supply_configuration\":null,\"polarity\":null,\"source_quality\":null,\"reasons\":[\"source_assertion_negated\"]}],\"conflicts\":[]},\"support_ledger_sha256\":\"9130c48da1466eedb56d75d19670a16b8c96db5f70fe43396e67df9324290f46\",\"model_reference_ids\":[\"R001\"],\"model_evidence_sha256\":\"8917240f9e48dfed75bc144abd17a602f3ce6c7bc5eadd17d6a2b4ee36177019\"}",
+        "created_at": "2026-12-06T23:36:48.835680+00:00"
+      },
+      {
+        "query_id": "3dbd1e53-304a-4477-b420-9a3c74a7442b",
+        "id": 4,
+        "type": "sources",
+        "data_json": "{\"sources\":[{\"chunk_id\":\"373d17c9-b36f-5001-bd40-4869039b3542\",\"generation_id\":\"dcf5b3a5-477f-490f-8e09-072322d4665d\",\"extraction_revision_id\":\"99ec3fbd-6e92-50cb-ad9e-2c995c89596e\",\"version_id\":\"27ce7e5b-11e6-4678-91e0-81ed1200a635\",\"document_id\":\"bde57011-cc6f-4fab-8d49-9d306a679fde\",\"text\":\"The nominal input current of PV903 is not 2.6 mA. The nominal output current of PV903 is 18.2 mA.\",\"blocks\":[{\"id\":\"docx-74d95da9d6332fa2fc4d11e5\",\"block_id\":\"docx-74d95da9d6332fa2fc4d11e5\",\"page_index\":null,\"text\":\"The nominal input current of PV903 is not 2.6 mA. The nominal output current of PV903 is 18.2 mA.\",\"start_offset\":0,\"end_offset\":97,\"bbox\":null,\"precision\":\"element\",\"type\":\"paragraph\",\"page\":{},\"extraction_revision_id\":\"99ec3fbd-6e92-50cb-ad9e-2c995c89596e\",\"source_text_hash\":\"caa3cd3bcbe3d933d7f566c19c0225a0ab1fd6395e720ddb9e95d55b6bbaba0d\",\"extraction_method\":\"office_native\",\"locator\":{\"kind\":\"docx_element\",\"unit_id\":\"unit-a74dd42a2ddab1b2fc59a9a6\",\"part\":\"word/document.xml\",\"element_path\":\"/document[1]/body[1]/p[1]\"},\"structure\":{\"style_id\":\"Normal\",\"style_name\":\"Normal\",\"style_chain\":[\"Normal\"],\"runs\":[{\"element_path\":\"/document[1]/body[1]/p[1]/r[1]\",\"start\":0,\"end\":97,\"style\":null,\"language\":null}],\"source_text\":\"The nominal input current of PV903 is not 2.6 mA. The nominal output current of PV903 is 18.2 mA.\"},\"bindings\":[]}],\"extraction_methods\":[\"office_native\"],\"page_indices\":[],\"parent_id\":\"docx-74d95da9d6332fa2fc4d11e5\",\"format\":\"docx\",\"locator\":{\"kind\":\"docx_element\",\"unit_id\":\"unit-a74dd42a2ddab1b2fc59a9a6\",\"part\":\"word/document.xml\",\"element_path\":\"/document[1]/body[1]/p[1]\"},\"precision\":\"element\",\"scope_kind\":\"documents\",\"score\":0.03278688524590164,\"exact_identifier\":true,\"coverage\":{\"total\":1,\"processed\":1,\"unsupported\":0},\"extraction_state\":\"ready\",\"extraction_warnings\":[],\"rerank_features\":{\"matched_terms\":[\"curre\",\"input\",\"nomin\"],\"matched_roles\":[],\"role_mismatch\":false,\"structured_bundle\":false,\"original_rank\":1},\"rerank_revision\":\"lexical-structure-v2\",\"name\":\"i7_native_missing.docx\",\"document_name\":\"i7_native_missing.docx\",\"relative_path\":\"i7_native_missing.docx\",\"page_index\":null,\"page_number\":null,\"label\":null,\"required_identifiers\":[\"PV903\"],\"exact_identifiers\":[\"PV903\"],\"parent_expanded\":false,\"source_id\":\"S001\",\"query_id\":\"3dbd1e53-304a-4477-b420-9a3c74a7442b\",\"block_ids\":[\"docx-74d95da9d6332fa2fc4d11e5\"],\"bboxes\":[],\"citation_url\":\"/api/v1/citations/3dbd1e53-304a-4477-b420-9a3c74a7442b/S001\"}]}",
+        "created_at": "2026-12-06T23:36:48.847633+00:00"
+      },
+      {
+        "query_id": "3dbd1e53-304a-4477-b420-9a3c74a7442b",
+        "id": 5,
+        "type": "structured_answer",
+        "data_json": "{\"status\":\"validated\",\"plan\":{\"references\":[\"R001\"],\"comparisons\":[]},\"plan_origin\":\"deterministic_contract\",\"schema_sha256\":\"2422134cd55e3a528b1ca5db9262c06dba39bbab1e5dfda3a5c2152361b804d9\",\"catalogue_sha256\":\"18229f2ed83aa6df1fe2a53018d05d25046f86b0d3433c20891a1ed07a924f55\",\"rendered_tokens\":90,\"citation_spans\":[{\"source_id\":\"S001\",\"start_offset\":353,\"end_offset\":359}],\"support_ledger_sha256\":\"9130c48da1466eedb56d75d19670a16b8c96db5f70fe43396e67df9324290f46\",\"rendered_support_ledger_sha256\":\"a976d0be60b3643e99abc8b44a982f57fd60660ebe4748c68a1272f89e25d0b5\",\"model_evidence_sha256\":\"8917240f9e48dfed75bc144abd17a602f3ce6c7bc5eadd17d6a2b4ee36177019\",\"answer_contract\":{\"version\":1,\"kind\":\"value\",\"status\":\"partial\",\"verification\":\"bounded_structural_checks\",\"coverage_scope\":\"retained_catalogue_only\",\"limitation\":\"Contrôles de couverture explicite et de relations locales ; aucune preuve générale de justesse sémantique.\",\"quantity\":\"current\",\"requested_role\":\"nominal\",\"guarantee_required\":false,\"obligation_schema_version\":3,\"requested_bound\":null,\"requested_point_conditions\":[],\"requested_temperature_conditions\":false,\"requested_properties\":[\"input\"],\"comparison_axis\":\"documents\",\"comparison_per_document\":false,\"required_reference_ids\":[],\"requested_cells\":[],\"requested_subjects\":[\"PV903\"],\"missing\":[{\"requirement\":\"requested_property_document\",\"document_id\":\"bde57011-cc6f-4fab-8d49-9d306a679fde\",\"subject\":\"PV903\",\"property\":\"input\",\"quantity\":\"current\",\"role\":\"nominal\",\"guarantee_required\":false,\"kind\":\"value_or_interval\",\"covered\":false,\"expected_count\":1,\"matched_count\":0,\"request_clause\":\"What is the nominal input current of PV903?\",\"point_conditions\":[],\"supply_configuration\":null,\"requested_condition\":null,\"general_conditions_required\":false,\"reference_ids\":[],\"obligation_id\":\"Of642fe22cae46221\"}],\"ambiguous\":[],\"conflicts\":[],\"matched_relations\":[{\"reference_id\":\"R001\",\"reference_ids\":[\"R001\"],\"document_id\":\"bde57011-cc6f-4fab-8d49-9d306a679fde\",\"source_ids\":[\"S001\"],\"version_id\":\"27ce7e5b-11e6-4678-91e0-81ed1200a635\",\"generation_id\":\"dcf5b3a5-477f-490f-8e09-072322d4665d\",\"extraction_revision_id\":\"99ec3fbd-6e92-50cb-ad9e-2c995c89596e\",\"subjects\":[\"PV903\"],\"evidence_identifiers\":[\"pv903\"],\"entity_context_identifiers\":[\"pv903\"],\"kind\":\"value\",\"quantity\":\"current\",\"property\":\"output\",\"properties\":[\"output\"],\"role\":\"nominal\",\"guarantee\":null,\"values\":[\"18.2\"],\"unit\":\"mA\",\"label\":\"the nominal output current of pv903 is  .\",\"condition\":\"\",\"quote\":\"The nominal output current of PV903 is 18.2 mA.\",\"assertion_status\":\"asserted\",\"bound_role\":null,\"note_issues\":[],\"list_binding\":null,\"dependency_spans\":{},\"segments\":[{\"source_id\":\"S001\",\"block_id\":\"docx-74d95da9d6332fa2fc4d11e5\",\"source_text_hash\":\"caa3cd3bcbe3d933d7f566c19c0225a0ab1fd6395e720ddb9e95d55b6bbaba0d\",\"start_offset\":0,\"end_offset\":97}],\"value_text\":\"18.2 mA\",\"code\":null,\"decimal_notation_verified\":false,\"source_start\":50,\"source_end\":97,\"supply_configuration\":null,\"polarity\":null,\"source_quality\":null}],\"calculation\":null,\"rejected_relations\":[{\"reference_id\":\"R001\",\"reference_ids\":[\"R001\"],\"document_id\":\"bde57011-cc6f-4fab-8d49-9d306a679fde\",\"source_ids\":[\"S001\"],\"version_id\":\"27ce7e5b-11e6-4678-91e0-81ed1200a635\",\"generation_id\":\"dcf5b3a5-477f-490f-8e09-072322d4665d\",\"extraction_revision_id\":\"99ec3fbd-6e92-50cb-ad9e-2c995c89596e\",\"subjects\":[\"PV903\"],\"evidence_identifiers\":[\"pv903\"],\"entity_context_identifiers\":[\"pv903\"],\"kind\":\"value\",\"quantity\":\"current\",\"property\":\"input\",\"properties\":[\"input\"],\"role\":\"nominal\",\"guarantee\":null,\"values\":[\"2.6\"],\"unit\":\"mA\",\"label\":\"the nominal input current of pv903 is not  .\",\"condition\":\"\",\"quote\":\"The nominal input current of PV903 is not 2.6 mA.\",\"assertion_status\":\"negated\",\"bound_role\":null,\"note_issues\":[],\"list_binding\":null,\"dependency_spans\":{},\"segments\":[{\"source_id\":\"S001\",\"block_id\":\"docx-74d95da9d6332fa2fc4d11e5\",\"source_text_hash\":\"caa3cd3bcbe3d933d7f566c19c0225a0ab1fd6395e720ddb9e95d55b6bbaba0d\",\"start_offset\":0,\"end_offset\":97}],\"value_text\":\"2.6 mA\",\"code\":null,\"decimal_notation_verified\":false,\"source_start\":0,\"source_end\":49,\"supply_configuration\":null,\"polarity\":null,\"source_quality\":null,\"reasons\":[\"source_assertion_negated\"]}],\"derived_calculations\":[],\"obligations\":[{\"document_id\":\"bde57011-cc6f-4fab-8d49-9d306a679fde\",\"subject\":\"PV903\",\"property\":\"input\",\"quantity\":\"current\",\"role\":\"nominal\",\"guarantee_required\":false,\"kind\":\"value_or_interval\",\"covered\":false,\"expected_count\":1,\"matched_count\":0,\"request_clause\":\"What is the nominal input current of PV903?\",\"point_conditions\":[],\"supply_configuration\":null,\"requested_condition\":null,\"general_conditions_required\":false,\"reference_ids\":[],\"obligation_id\":\"Of642fe22cae46221\"}],\"comparisons\":[],\"selected_reference_ids\":[\"R001\"],\"model_selected_reference_ids\":[\"R001\"],\"added_reference_ids\":[],\"omitted_reference_ids\":[],\"rendered_reference_ids\":[\"R001\"],\"excluded_reference_ids\":[],\"publication_spans\":{\"R001\":[{\"start_offset\":0,\"end_offset\":49}]},\"publication_control\":{\"version\":1,\"selection_journal\":[],\"blocked_reference_ids\":{},\"omitted_reference_ids\":[]}},\"effective_plan\":{\"references\":[\"R001\"],\"comparisons\":[]}}",
+        "created_at": "2026-12-06T23:36:48.863637+00:00"
+      },
+      {
+        "query_id": "3dbd1e53-304a-4477-b420-9a3c74a7442b",
+        "id": 6,
+        "type": "delta",
+        "data_json": "{\"text\":\"Restitution partielle : certains faits demandés ne sont pas établis dans les preuves retenues. Cela ne démontre pas leur absence dans les documents. Éléments demandés non entièrement établis dans les passages retenus : courant d'entrée pour PV903 (rôle nominal).\\n\\ni7_native_missing.docx — Extrait : « The nominal input current of PV903 is not 2.6 mA. » [S001]\",\"citation_spans\":[{\"source_id\":\"S001\",\"start_offset\":353,\"end_offset\":359}]}",
+        "created_at": "2026-12-06T23:36:48.866768+00:00"
+      },
+      {
+        "query_id": "3dbd1e53-304a-4477-b420-9a3c74a7442b",
+        "id": 7,
+        "type": "done",
+        "data_json": "{\"message\":\"Restitution partielle : certains faits demandés ne sont pas établis dans les preuves retenues. Cela ne démontre pas leur absence dans les documents. Éléments demandés non entièrement établis dans les passages retenus : courant d'entrée pour PV903 (rôle nominal).\\n\\ni7_native_missing.docx — Extrait : « The nominal input current of PV903 is not 2.6 mA. » [S001]\",\"text\":\"Restitution partielle : certains faits demandés ne sont pas établis dans les preuves retenues. Cela ne démontre pas leur absence dans les documents. Éléments demandés non entièrement établis dans les passages retenus : courant d'entrée pour PV903 (rôle nominal).\\n\\ni7_native_missing.docx — Extrait : « The nominal input current of PV903 is not 2.6 mA. » [S001]\",\"status\":\"done\",\"citations\":[{\"chunk_id\":\"373d17c9-b36f-5001-bd40-4869039b3542\",\"generation_id\":\"dcf5b3a5-477f-490f-8e09-072322d4665d\",\"extraction_revision_id\":\"99ec3fbd-6e92-50cb-ad9e-2c995c89596e\",\"version_id\":\"27ce7e5b-11e6-4678-91e0-81ed1200a635\",\"document_id\":\"bde57011-cc6f-4fab-8d49-9d306a679fde\",\"text\":\"The nominal input current of PV903 is not 2.6 mA. The nominal output current of PV903 is 18.2 mA.\",\"blocks\":[{\"id\":\"docx-74d95da9d6332fa2fc4d11e5\",\"block_id\":\"docx-74d95da9d6332fa2fc4d11e5\",\"page_index\":null,\"text\":\"The nominal input current of PV903 is not 2.6 mA. The nominal output current of PV903 is 18.2 mA.\",\"start_offset\":0,\"end_offset\":97,\"bbox\":null,\"precision\":\"element\",\"type\":\"paragraph\",\"page\":{},\"extraction_revision_id\":\"99ec3fbd-6e92-50cb-ad9e-2c995c89596e\",\"source_text_hash\":\"caa3cd3bcbe3d933d7f566c19c0225a0ab1fd6395e720ddb9e95d55b6bbaba0d\",\"extraction_method\":\"office_native\",\"locator\":{\"kind\":\"docx_element\",\"unit_id\":\"unit-a74dd42a2ddab1b2fc59a9a6\",\"part\":\"word/document.xml\",\"element_path\":\"/document[1]/body[1]/p[1]\"},\"structure\":{\"style_id\":\"Normal\",\"style_name\":\"Normal\",\"style_chain\":[\"Normal\"],\"runs\":[{\"element_path\":\"/document[1]/body[1]/p[1]/r[1]\",\"start\":0,\"end\":97,\"style\":null,\"language\":null}],\"source_text\":\"The nominal input current of PV903 is not 2.6 mA. The nominal output current of PV903 is 18.2 mA.\"},\"bindings\":[]}],\"extraction_methods\":[\"office_native\"],\"page_indices\":[],\"parent_id\":\"docx-74d95da9d6332fa2fc4d11e5\",\"format\":\"docx\",\"locator\":{\"kind\":\"docx_element\",\"unit_id\":\"unit-a74dd42a2ddab1b2fc59a9a6\",\"part\":\"word/document.xml\",\"element_path\":\"/document[1]/body[1]/p[1]\"},\"precision\":\"element\",\"scope_kind\":\"documents\",\"score\":0.03278688524590164,\"exact_identifier\":true,\"coverage\":{\"total\":1,\"processed\":1,\"unsupported\":0},\"extraction_state\":\"ready\",\"extraction_warnings\":[],\"rerank_features\":{\"matched_terms\":[\"curre\",\"input\",\"nomin\"],\"matched_roles\":[],\"role_mismatch\":false,\"structured_bundle\":false,\"original_rank\":1},\"rerank_revision\":\"lexical-structure-v2\",\"name\":\"i7_native_missing.docx\",\"document_name\":\"i7_native_missing.docx\",\"relative_path\":\"i7_native_missing.docx\",\"page_index\":null,\"page_number\":null,\"label\":null,\"required_identifiers\":[\"PV903\"],\"exact_identifiers\":[\"PV903\"],\"parent_expanded\":false,\"source_id\":\"S001\",\"query_id\":\"3dbd1e53-304a-4477-b420-9a3c74a7442b\",\"block_ids\":[\"docx-74d95da9d6332fa2fc4d11e5\"],\"bboxes\":[],\"citation_url\":\"/api/v1/citations/3dbd1e53-304a-4477-b420-9a3c74a7442b/S001\"}],\"finish_reason\":\"stop\",\"metrics\":{\"model_called\":false,\"queue_wait_ms\":4.28,\"retrieval_ms\":9.18,\"evidence_selection\":null,\"complementary_retrieval\":{\"attempted\":true,\"performed\":true,\"route\":\"scoped_lexical\",\"reason\":\"no_new_evidence\",\"new_evidence_count\":0,\"retained_new_evidence_count\":0,\"elapsed_ms\":3.88,\"candidate_count\":1},\"context_assessment\":{\"version\":1,\"kind\":\"value\",\"status\":\"partial\",\"verification\":\"bounded_structural_checks\",\"coverage_scope\":\"retained_catalogue_only\",\"limitation\":\"Contrôles de couverture explicite et de relations locales ; aucune preuve générale de justesse sémantique.\",\"quantity\":\"current\",\"requested_role\":\"nominal\",\"guarantee_required\":false,\"obligation_schema_version\":3,\"requested_bound\":null,\"requested_point_conditions\":[],\"requested_temperature_conditions\":false,\"requested_properties\":[\"input\"],\"comparison_axis\":\"documents\",\"comparison_per_document\":false,\"required_reference_ids\":[],\"requested_cells\":[],\"requested_subjects\":[\"PV903\"],\"missing\":[{\"requirement\":\"requested_property_document\",\"document_id\":\"bde57011-cc6f-4fab-8d49-9d306a679fde\",\"subject\":\"PV903\",\"property\":\"input\",\"quantity\":\"current\",\"role\":\"nominal\",\"guarantee_required\":false,\"kind\":\"value_or_interval\",\"covered\":false,\"expected_count\":1,\"matched_count\":0,\"request_clause\":\"What is the nominal input current of PV903?\",\"point_conditions\":[],\"supply_configuration\":null,\"requested_condition\":null,\"general_conditions_required\":false,\"reference_ids\":[],\"obligation_id\":\"Of642fe22cae46221\"}],\"ambiguous\":[],\"conflicts\":[],\"matched_relations\":[{\"reference_id\":\"R001\",\"reference_ids\":[\"R001\"],\"document_id\":\"bde57011-cc6f-4fab-8d49-9d306a679fde\",\"source_ids\":[\"S001\"],\"version_id\":\"27ce7e5b-11e6-4678-91e0-81ed1200a635\",\"generation_id\":\"dcf5b3a5-477f-490f-8e09-072322d4665d\",\"extraction_revision_id\":\"99ec3fbd-6e92-50cb-ad9e-2c995c89596e\",\"subjects\":[\"PV903\"],\"evidence_identifiers\":[\"pv903\"],\"entity_context_identifiers\":[\"pv903\"],\"kind\":\"value\",\"quantity\":\"current\",\"property\":\"output\",\"properties\":[\"output\"],\"role\":\"nominal\",\"guarantee\":null,\"values\":[\"18.2\"],\"unit\":\"mA\",\"label\":\"the nominal output current of pv903 is  .\",\"condition\":\"\",\"quote\":\"The nominal output current of PV903 is 18.2 mA.\",\"assertion_status\":\"asserted\",\"bound_role\":null,\"note_issues\":[],\"list_binding\":null,\"dependency_spans\":{},\"segments\":[{\"source_id\":\"S001\",\"block_id\":\"docx-74d95da9d6332fa2fc4d11e5\",\"source_text_hash\":\"caa3cd3bcbe3d933d7f566c19c0225a0ab1fd6395e720ddb9e95d55b6bbaba0d\",\"start_offset\":0,\"end_offset\":97}],\"value_text\":\"18.2 mA\",\"code\":null,\"decimal_notation_verified\":false,\"source_start\":50,\"source_end\":97,\"supply_configuration\":null,\"polarity\":null,\"source_quality\":null}],\"calculation\":null,\"rejected_relations\":[{\"reference_id\":\"R001\",\"reference_ids\":[\"R001\"],\"document_id\":\"bde57011-cc6f-4fab-8d49-9d306a679fde\",\"source_ids\":[\"S001\"],\"version_id\":\"27ce7e5b-11e6-4678-91e0-81ed1200a635\",\"generation_id\":\"dcf5b3a5-477f-490f-8e09-072322d4665d\",\"extraction_revision_id\":\"99ec3fbd-6e92-50cb-ad9e-2c995c89596e\",\"subjects\":[\"PV903\"],\"evidence_identifiers\":[\"pv903\"],\"entity_context_identifiers\":[\"pv903\"],\"kind\":\"value\",\"quantity\":\"current\",\"property\":\"input\",\"properties\":[\"input\"],\"role\":\"nominal\",\"guarantee\":null,\"values\":[\"2.6\"],\"unit\":\"mA\",\"label\":\"the nominal input current of pv903 is not  .\",\"condition\":\"\",\"quote\":\"The nominal input current of PV903 is not 2.6 mA.\",\"assertion_status\":\"negated\",\"bound_role\":null,\"note_issues\":[],\"list_binding\":null,\"dependency_spans\":{},\"segments\":[{\"source_id\":\"S001\",\"block_id\":\"docx-74d95da9d6332fa2fc4d11e5\",\"source_text_hash\":\"caa3cd3bcbe3d933d7f566c19c0225a0ab1fd6395e720ddb9e95d55b6bbaba0d\",\"start_offset\":0,\"end_offset\":97}],\"value_text\":\"2.6 mA\",\"code\":null,\"decimal_notation_verified\":false,\"source_start\":0,\"source_end\":49,\"supply_configuration\":null,\"polarity\":null,\"source_quality\":null,\"reasons\":[\"source_assertion_negated\"]}],\"derived_calculations\":[],\"obligations\":[{\"document_id\":\"bde57011-cc6f-4fab-8d49-9d306a679fde\",\"subject\":\"PV903\",\"property\":\"input\",\"quantity\":\"current\",\"role\":\"nominal\",\"guarantee_required\":false,\"kind\":\"value_or_interval\",\"covered\":false,\"expected_count\":1,\"matched_count\":0,\"request_clause\":\"What is the nominal input current of PV903?\",\"point_conditions\":[],\"supply_configuration\":null,\"requested_condition\":null,\"general_conditions_required\":false,\"reference_ids\":[],\"obligation_id\":\"Of642fe22cae46221\"}],\"comparisons\":[],\"selected_reference_ids\":[\"R001\"]},\"structured_answer\":{\"status\":\"validated\",\"plan_origin\":\"deterministic_contract\",\"schema_sha256\":\"2422134cd55e3a528b1ca5db9262c06dba39bbab1e5dfda3a5c2152361b804d9\",\"catalogue_sha256\":\"18229f2ed83aa6df1fe2a53018d05d25046f86b0d3433c20891a1ed07a924f55\",\"rendered_tokens\":90,\"support_ledger_sha256\":\"9130c48da1466eedb56d75d19670a16b8c96db5f70fe43396e67df9324290f46\",\"rendered_support_ledger_sha256\":\"a976d0be60b3643e99abc8b44a982f57fd60660ebe4748c68a1272f89e25d0b5\",\"model_evidence_sha256\":\"8917240f9e48dfed75bc144abd17a602f3ce6c7bc5eadd17d6a2b4ee36177019\",\"answer_contract\":{\"version\":1,\"kind\":\"value\",\"status\":\"partial\",\"verification\":\"bounded_structural_checks\",\"coverage_scope\":\"retained_catalogue_only\",\"limitation\":\"Contrôles de couverture explicite et de relations locales ; aucune preuve générale de justesse sémantique.\",\"quantity\":\"current\",\"requested_role\":\"nominal\",\"guarantee_required\":false,\"obligation_schema_version\":3,\"requested_bound\":null,\"requested_point_conditions\":[],\"requested_temperature_conditions\":false,\"requested_properties\":[\"input\"],\"comparison_axis\":\"documents\",\"comparison_per_document\":false,\"required_reference_ids\":[],\"requested_cells\":[],\"requested_subjects\":[\"PV903\"],\"missing\":[{\"requirement\":\"requested_property_document\",\"document_id\":\"bde57011-cc6f-4fab-8d49-9d306a679fde\",\"subject\":\"PV903\",\"property\":\"input\",\"quantity\":\"current\",\"role\":\"nominal\",\"guarantee_required\":false,\"kind\":\"value_or_interval\",\"covered\":false,\"expected_count\":1,\"matched_count\":0,\"request_clause\":\"What is the nominal input current of PV903?\",\"point_conditions\":[],\"supply_configuration\":null,\"requested_condition\":null,\"general_conditions_required\":false,\"reference_ids\":[],\"obligation_id\":\"Of642fe22cae46221\"}],\"ambiguous\":[],\"conflicts\":[],\"matched_relations\":[{\"reference_id\":\"R001\",\"reference_ids\":[\"R001\"],\"document_id\":\"bde57011-cc6f-4fab-8d49-9d306a679fde\",\"source_ids\":[\"S001\"],\"version_id\":\"27ce7e5b-11e6-4678-91e0-81ed1200a635\",\"generation_id\":\"dcf5b3a5-477f-490f-8e09-072322d4665d\",\"extraction_revision_id\":\"99ec3fbd-6e92-50cb-ad9e-2c995c89596e\",\"subjects\":[\"PV903\"],\"evidence_identifiers\":[\"pv903\"],\"entity_context_identifiers\":[\"pv903\"],\"kind\":\"value\",\"quantity\":\"current\",\"property\":\"output\",\"properties\":[\"output\"],\"role\":\"nominal\",\"guarantee\":null,\"values\":[\"18.2\"],\"unit\":\"mA\",\"label\":\"the nominal output current of pv903 is  .\",\"condition\":\"\",\"quote\":\"The nominal output current of PV903 is 18.2 mA.\",\"assertion_status\":\"asserted\",\"bound_role\":null,\"note_issues\":[],\"list_binding\":null,\"dependency_spans\":{},\"segments\":[{\"source_id\":\"S001\",\"block_id\":\"docx-74d95da9d6332fa2fc4d11e5\",\"source_text_hash\":\"caa3cd3bcbe3d933d7f566c19c0225a0ab1fd6395e720ddb9e95d55b6bbaba0d\",\"start_offset\":0,\"end_offset\":97}],\"value_text\":\"18.2 mA\",\"code\":null,\"decimal_notation_verified\":false,\"source_start\":50,\"source_end\":97,\"supply_configuration\":null,\"polarity\":null,\"source_quality\":null}],\"calculation\":null,\"rejected_relations\":[{\"reference_id\":\"R001\",\"reference_ids\":[\"R001\"],\"document_id\":\"bde57011-cc6f-4fab-8d49-9d306a679fde\",\"source_ids\":[\"S001\"],\"version_id\":\"27ce7e5b-11e6-4678-91e0-81ed1200a635\",\"generation_id\":\"dcf5b3a5-477f-490f-8e09-072322d4665d\",\"extraction_revision_id\":\"99ec3fbd-6e92-50cb-ad9e-2c995c89596e\",\"subjects\":[\"PV903\"],\"evidence_identifiers\":[\"pv903\"],\"entity_context_identifiers\":[\"pv903\"],\"kind\":\"value\",\"quantity\":\"current\",\"property\":\"input\",\"properties\":[\"input\"],\"role\":\"nominal\",\"guarantee\":null,\"values\":[\"2.6\"],\"unit\":\"mA\",\"label\":\"the nominal input current of pv903 is not  .\",\"condition\":\"\",\"quote\":\"The nominal input current of PV903 is not 2.6 mA.\",\"assertion_status\":\"negated\",\"bound_role\":null,\"note_issues\":[],\"list_binding\":null,\"dependency_spans\":{},\"segments\":[{\"source_id\":\"S001\",\"block_id\":\"docx-74d95da9d6332fa2fc4d11e5\",\"source_text_hash\":\"caa3cd3bcbe3d933d7f566c19c0225a0ab1fd6395e720ddb9e95d55b6bbaba0d\",\"start_offset\":0,\"end_offset\":97}],\"value_text\":\"2.6 mA\",\"code\":null,\"decimal_notation_verified\":false,\"source_start\":0,\"source_end\":49,\"supply_configuration\":null,\"polarity\":null,\"source_quality\":null,\"reasons\":[\"source_assertion_negated\"]}],\"derived_calculations\":[],\"obligations\":[{\"document_id\":\"bde57011-cc6f-4fab-8d49-9d306a679fde\",\"subject\":\"PV903\",\"property\":\"input\",\"quantity\":\"current\",\"role\":\"nominal\",\"guarantee_required\":false,\"kind\":\"value_or_interval\",\"covered\":false,\"expected_count\":1,\"matched_count\":0,\"request_clause\":\"What is the nominal input current of PV903?\",\"point_conditions\":[],\"supply_configuration\":null,\"requested_condition\":null,\"general_conditions_required\":false,\"reference_ids\":[],\"obligation_id\":\"Of642fe22cae46221\"}],\"comparisons\":[],\"selected_reference_ids\":[\"R001\"],\"model_selected_reference_ids\":[\"R001\"],\"added_reference_ids\":[],\"omitted_reference_ids\":[],\"rendered_reference_ids\":[\"R001\"],\"excluded_reference_ids\":[],\"publication_spans\":{\"R001\":[{\"start_offset\":0,\"end_offset\":49}]},\"publication_control\":{\"version\":1,\"selection_journal\":[],\"blocked_reference_ids\":{},\"omitted_reference_ids\":[]}},\"effective_plan\":{\"references\":[\"R001\"],\"comparisons\":[]}},\"local_prompt_tokens\":993,\"output_tokens\":384,\"evidence_tokens\":315,\"evidence_budget\":1536,\"exact_identifiers_required\":[\"PV903\"],\"exact_identifiers_covered\":[\"PV903\"],\"identifier_coverage_states\":{\"PV903\":\"covered\"},\"retrieved_chunk_ids\":[\"373d17c9-b36f-5001-bd40-4869039b3542\"],\"context_chunk_ids\":[\"373d17c9-b36f-5001-bd40-4869039b3542\"],\"context_fragments_excluded_by_budget\":0,\"identifier_coverage_at_context\":1.0,\"evidence_coverage_at_context\":1.0,\"reference_resolution\":{\"candidates\":[{\"raw\":\"PV903\",\"normalized\":\"PV903\",\"origin\":\"question\",\"syntax\":\"structured\",\"ambiguous\":false,\"question_start\":37,\"question_end\":42}],\"obligations\":[{\"normalized\":\"PV903\",\"reason\":\"structured_syntax\"}],\"occurrences\":{\"retrieval_top10\":[{\"identifier\":\"PV903\",\"role\":\"text_occurrence\",\"version_id\":\"27ce7e5b-11e6-4678-91e0-81ed1200a635\",\"generation_id\":\"dcf5b3a5-477f-490f-8e09-072322d4665d\",\"extraction_revision_id\":\"99ec3fbd-6e92-50cb-ad9e-2c995c89596e\",\"block_id\":\"docx-74d95da9d6332fa2fc4d11e5\",\"source_text_hash\":\"caa3cd3bcbe3d933d7f566c19c0225a0ab1fd6395e720ddb9e95d55b6bbaba0d\",\"start_offset\":29,\"end_offset\":34,\"page_index\":null,\"locator\":{\"kind\":\"docx_element\",\"unit_id\":\"unit-a74dd42a2ddab1b2fc59a9a6\",\"part\":\"word/document.xml\",\"element_path\":\"/document[1]/body[1]/p[1]\"}},{\"identifier\":\"PV903\",\"role\":\"text_occurrence\",\"version_id\":\"27ce7e5b-11e6-4678-91e0-81ed1200a635\",\"generation_id\":\"dcf5b3a5-477f-490f-8e09-072322d4665d\",\"extraction_revision_id\":\"99ec3fbd-6e92-50cb-ad9e-2c995c89596e\",\"block_id\":\"docx-74d95da9d6332fa2fc4d11e5\",\"source_text_hash\":\"caa3cd3bcbe3d933d7f566c19c0225a0ab1fd6395e720ddb9e95d55b6bbaba0d\",\"start_offset\":80,\"end_offset\":85,\"page_index\":null,\"locator\":{\"kind\":\"docx_element\",\"unit_id\":\"unit-a74dd42a2ddab1b2fc59a9a6\",\"part\":\"word/document.xml\",\"element_path\":\"/document[1]/body[1]/p[1]\"}}],\"retrieval_final\":[{\"identifier\":\"PV903\",\"role\":\"text_occurrence\",\"version_id\":\"27ce7e5b-11e6-4678-91e0-81ed1200a635\",\"generation_id\":\"dcf5b3a5-477f-490f-8e09-072322d4665d\",\"extraction_revision_id\":\"99ec3fbd-6e92-50cb-ad9e-2c995c89596e\",\"block_id\":\"docx-74d95da9d6332fa2fc4d11e5\",\"source_text_hash\":\"caa3cd3bcbe3d933d7f566c19c0225a0ab1fd6395e720ddb9e95d55b6bbaba0d\",\"start_offset\":29,\"end_offset\":34,\"page_index\":null,\"locator\":{\"kind\":\"docx_element\",\"unit_id\":\"unit-a74dd42a2ddab1b2fc59a9a6\",\"part\":\"word/document.xml\",\"element_path\":\"/document[1]/body[1]/p[1]\"}},{\"identifier\":\"PV903\",\"role\":\"text_occurrence\",\"version_id\":\"27ce7e5b-11e6-4678-91e0-81ed1200a635\",\"generation_id\":\"dcf5b3a5-477f-490f-8e09-072322d4665d\",\"extraction_revision_id\":\"99ec3fbd-6e92-50cb-ad9e-2c995c89596e\",\"block_id\":\"docx-74d95da9d6332fa2fc4d11e5\",\"source_text_hash\":\"caa3cd3bcbe3d933d7f566c19c0225a0ab1fd6395e720ddb9e95d55b6bbaba0d\",\"start_offset\":80,\"end_offset\":85,\"page_index\":null,\"locator\":{\"kind\":\"docx_element\",\"unit_id\":\"unit-a74dd42a2ddab1b2fc59a9a6\",\"part\":\"word/document.xml\",\"element_path\":\"/document[1]/body[1]/p[1]\"}}],\"context_final\":[{\"identifier\":\"PV903\",\"role\":\"text_occurrence\",\"version_id\":\"27ce7e5b-11e6-4678-91e0-81ed1200a635\",\"generation_id\":\"dcf5b3a5-477f-490f-8e09-072322d4665d\",\"extraction_revision_id\":\"99ec3fbd-6e92-50cb-ad9e-2c995c89596e\",\"block_id\":\"docx-74d95da9d6332fa2fc4d11e5\",\"source_text_hash\":\"caa3cd3bcbe3d933d7f566c19c0225a0ab1fd6395e720ddb9e95d55b6bbaba0d\",\"start_offset\":29,\"end_offset\":34,\"page_index\":null,\"locator\":{\"kind\":\"docx_element\",\"unit_id\":\"unit-a74dd42a2ddab1b2fc59a9a6\",\"part\":\"word/document.xml\",\"element_path\":\"/document[1]/body[1]/p[1]\"}},{\"identifier\":\"PV903\",\"role\":\"text_occurrence\",\"version_id\":\"27ce7e5b-11e6-4678-91e0-81ed1200a635\",\"generation_id\":\"dcf5b3a5-477f-490f-8e09-072322d4665d\",\"extraction_revision_id\":\"99ec3fbd-6e92-50cb-ad9e-2c995c89596e\",\"block_id\":\"docx-74d95da9d6332fa2fc4d11e5\",\"source_text_hash\":\"caa3cd3bcbe3d933d7f566c19c0225a0ab1fd6395e720ddb9e95d55b6bbaba0d\",\"start_offset\":80,\"end_offset\":85,\"page_index\":null,\"locator\":{\"kind\":\"docx_element\",\"unit_id\":\"unit-a74dd42a2ddab1b2fc59a9a6\",\"part\":\"word/document.xml\",\"element_path\":\"/document[1]/body[1]/p[1]\"}}]}},\"model_evidence_sha256\":\"8917240f9e48dfed75bc144abd17a602f3ce6c7bc5eadd17d6a2b4ee36177019\",\"context_ms\":31.44,\"response_route\":\"deterministic_evidence_limit\",\"answer_support_validation\":{\"status\":\"passed\",\"method\":\"deterministic_source_reconstruction\",\"segments_checked\":3,\"unsupported_characters\":0,\"question_status\":\"partial\",\"general_semantic_entailment_verified\":false,\"answer_sha256\":\"c984f3446bd5884cea809c660d95a754149839f05008f5a9e600e1dfb7ed9217\"},\"answer_publication_control\":{\"version\":1,\"selection_journal\":[],\"blocked_reference_ids\":{},\"omitted_reference_ids\":[]},\"elapsed_ms\":79.0,\"ttft_ms\":null,\"execution_trace\":{\"mode\":\"full\",\"file\":\"3dbd1e53-304a-4477-b420-9a3c74a7442b.jsonl\",\"events\":11,\"bytes\":56887,\"last_event_sha256\":\"3c065acf38804af192d9f4e0b3e14ddf426399acbe69330d4fbda2cf371971fc\",\"expanded_payload_bytes\":52201,\"compacted_events\":0,\"failure\":null,\"replayable_content\":false,\"terminal_captured\":false,\"snapshot_stage\":\"before_terminal_persistence\"}},\"warnings\":[{\"code\":\"answer_contract_partial\",\"message\":\"Restitution partielle : certains faits demandés ne sont pas établis dans les preuves retenues. Cela ne démontre pas leur absence dans les documents. Éléments demandés non entièrement établis dans les passages retenus : courant d'entrée pour PV903 (rôle nominal).\",\"verification\":\"bounded_structural_checks\",\"missing\":[{\"requirement\":\"requested_property_document\",\"document_id\":\"bde57011-cc6f-4fab-8d49-9d306a679fde\",\"subject\":\"PV903\",\"property\":\"input\",\"quantity\":\"current\",\"role\":\"nominal\",\"guarantee_required\":false,\"kind\":\"value_or_interval\",\"covered\":false,\"expected_count\":1,\"matched_count\":0,\"request_clause\":\"What is the nominal input current of PV903?\",\"point_conditions\":[],\"supply_configuration\":null,\"requested_condition\":null,\"general_conditions_required\":false,\"reference_ids\":[],\"obligation_id\":\"Of642fe22cae46221\"}]}],\"structured_answer\":{\"status\":\"validated\",\"plan\":{\"references\":[\"R001\"],\"comparisons\":[]},\"plan_origin\":\"deterministic_contract\",\"schema_sha256\":\"2422134cd55e3a528b1ca5db9262c06dba39bbab1e5dfda3a5c2152361b804d9\",\"catalogue_sha256\":\"18229f2ed83aa6df1fe2a53018d05d25046f86b0d3433c20891a1ed07a924f55\",\"rendered_tokens\":90,\"citation_spans\":[{\"source_id\":\"S001\",\"start_offset\":353,\"end_offset\":359}],\"support_ledger_sha256\":\"9130c48da1466eedb56d75d19670a16b8c96db5f70fe43396e67df9324290f46\",\"rendered_support_ledger_sha256\":\"a976d0be60b3643e99abc8b44a982f57fd60660ebe4748c68a1272f89e25d0b5\",\"model_evidence_sha256\":\"8917240f9e48dfed75bc144abd17a602f3ce6c7bc5eadd17d6a2b4ee36177019\",\"answer_contract\":{\"version\":1,\"kind\":\"value\",\"status\":\"partial\",\"verification\":\"bounded_structural_checks\",\"coverage_scope\":\"retained_catalogue_only\",\"limitation\":\"Contrôles de couverture explicite et de relations locales ; aucune preuve générale de justesse sémantique.\",\"quantity\":\"current\",\"requested_role\":\"nominal\",\"guarantee_required\":false,\"obligation_schema_version\":3,\"requested_bound\":null,\"requested_point_conditions\":[],\"requested_temperature_conditions\":false,\"requested_properties\":[\"input\"],\"comparison_axis\":\"documents\",\"comparison_per_document\":false,\"required_reference_ids\":[],\"requested_cells\":[],\"requested_subjects\":[\"PV903\"],\"missing\":[{\"requirement\":\"requested_property_document\",\"document_id\":\"bde57011-cc6f-4fab-8d49-9d306a679fde\",\"subject\":\"PV903\",\"property\":\"input\",\"quantity\":\"current\",\"role\":\"nominal\",\"guarantee_required\":false,\"kind\":\"value_or_interval\",\"covered\":false,\"expected_count\":1,\"matched_count\":0,\"request_clause\":\"What is the nominal input current of PV903?\",\"point_conditions\":[],\"supply_configuration\":null,\"requested_condition\":null,\"general_conditions_required\":false,\"reference_ids\":[],\"obligation_id\":\"Of642fe22cae46221\"}],\"ambiguous\":[],\"conflicts\":[],\"matched_relations\":[{\"reference_id\":\"R001\",\"reference_ids\":[\"R001\"],\"document_id\":\"bde57011-cc6f-4fab-8d49-9d306a679fde\",\"source_ids\":[\"S001\"],\"version_id\":\"27ce7e5b-11e6-4678-91e0-81ed1200a635\",\"generation_id\":\"dcf5b3a5-477f-490f-8e09-072322d4665d\",\"extraction_revision_id\":\"99ec3fbd-6e92-50cb-ad9e-2c995c89596e\",\"subjects\":[\"PV903\"],\"evidence_identifiers\":[\"pv903\"],\"entity_context_identifiers\":[\"pv903\"],\"kind\":\"value\",\"quantity\":\"current\",\"property\":\"output\",\"properties\":[\"output\"],\"role\":\"nominal\",\"guarantee\":null,\"values\":[\"18.2\"],\"unit\":\"mA\",\"label\":\"the nominal output current of pv903 is  .\",\"condition\":\"\",\"quote\":\"The nominal output current of PV903 is 18.2 mA.\",\"assertion_status\":\"asserted\",\"bound_role\":null,\"note_issues\":[],\"list_binding\":null,\"dependency_spans\":{},\"segments\":[{\"source_id\":\"S001\",\"block_id\":\"docx-74d95da9d6332fa2fc4d11e5\",\"source_text_hash\":\"caa3cd3bcbe3d933d7f566c19c0225a0ab1fd6395e720ddb9e95d55b6bbaba0d\",\"start_offset\":0,\"end_offset\":97}],\"value_text\":\"18.2 mA\",\"code\":null,\"decimal_notation_verified\":false,\"source_start\":50,\"source_end\":97,\"supply_configuration\":null,\"polarity\":null,\"source_quality\":null}],\"calculation\":null,\"rejected_relations\":[{\"reference_id\":\"R001\",\"reference_ids\":[\"R001\"],\"document_id\":\"bde57011-cc6f-4fab-8d49-9d306a679fde\",\"source_ids\":[\"S001\"],\"version_id\":\"27ce7e5b-11e6-4678-91e0-81ed1200a635\",\"generation_id\":\"dcf5b3a5-477f-490f-8e09-072322d4665d\",\"extraction_revision_id\":\"99ec3fbd-6e92-50cb-ad9e-2c995c89596e\",\"subjects\":[\"PV903\"],\"evidence_identifiers\":[\"pv903\"],\"entity_context_identifiers\":[\"pv903\"],\"kind\":\"value\",\"quantity\":\"current\",\"property\":\"input\",\"properties\":[\"input\"],\"role\":\"nominal\",\"guarantee\":null,\"values\":[\"2.6\"],\"unit\":\"mA\",\"label\":\"the nominal input current of pv903 is not  .\",\"condition\":\"\",\"quote\":\"The nominal input current of PV903 is not 2.6 mA.\",\"assertion_status\":\"negated\",\"bound_role\":null,\"note_issues\":[],\"list_binding\":null,\"dependency_spans\":{},\"segments\":[{\"source_id\":\"S001\",\"block_id\":\"docx-74d95da9d6332fa2fc4d11e5\",\"source_text_hash\":\"caa3cd3bcbe3d933d7f566c19c0225a0ab1fd6395e720ddb9e95d55b6bbaba0d\",\"start_offset\":0,\"end_offset\":97}],\"value_text\":\"2.6 mA\",\"code\":null,\"decimal_notation_verified\":false,\"source_start\":0,\"source_end\":49,\"supply_configuration\":null,\"polarity\":null,\"source_quality\":null,\"reasons\":[\"source_assertion_negated\"]}],\"derived_calculations\":[],\"obligations\":[{\"document_id\":\"bde57011-cc6f-4fab-8d49-9d306a679fde\",\"subject\":\"PV903\",\"property\":\"input\",\"quantity\":\"current\",\"role\":\"nominal\",\"guarantee_required\":false,\"kind\":\"value_or_interval\",\"covered\":false,\"expected_count\":1,\"matched_count\":0,\"request_clause\":\"What is the nominal input current of PV903?\",\"point_conditions\":[],\"supply_configuration\":null,\"requested_condition\":null,\"general_conditions_required\":false,\"reference_ids\":[],\"obligation_id\":\"Of642fe22cae46221\"}],\"comparisons\":[],\"selected_reference_ids\":[\"R001\"],\"model_selected_reference_ids\":[\"R001\"],\"added_reference_ids\":[],\"omitted_reference_ids\":[],\"rendered_reference_ids\":[\"R001\"],\"excluded_reference_ids\":[],\"publication_spans\":{\"R001\":[{\"start_offset\":0,\"end_offset\":49}]},\"publication_control\":{\"version\":1,\"selection_journal\":[],\"blocked_reference_ids\":{},\"omitted_reference_ids\":[]}},\"effective_plan\":{\"references\":[\"R001\"],\"comparisons\":[]}}}",
+        "created_at": "2026-12-06T23:36:48.870255+00:00"
+      }
+    ],
+    "citations": [
+      {
+        "chunk_id": "373d17c9-b36f-5001-bd40-4869039b3542",
+        "generation_id": "dcf5b3a5-477f-490f-8e09-072322d4665d",
+        "extraction_revision_id": "99ec3fbd-6e92-50cb-ad9e-2c995c89596e",
+        "version_id": "27ce7e5b-11e6-4678-91e0-81ed1200a635",
+        "document_id": "bde57011-cc6f-4fab-8d49-9d306a679fde",
+        "text": "The nominal input current of PV903 is not 2.6 mA. The nominal output current of PV903 is 18.2 mA.",
+        "blocks": [
+          {
+            "id": "docx-74d95da9d6332fa2fc4d11e5",
+            "block_id": "docx-74d95da9d6332fa2fc4d11e5",
+            "page_index": null,
+            "text": "The nominal input current of PV903 is not 2.6 mA. The nominal output current of PV903 is 18.2 mA.",
+            "start_offset": 0,
+            "end_offset": 97,
+            "bbox": null,
+            "precision": "element",
+            "type": "paragraph",
+            "page": {},
+            "extraction_revision_id": "99ec3fbd-6e92-50cb-ad9e-2c995c89596e",
+            "source_text_hash": "caa3cd3bcbe3d933d7f566c19c0225a0ab1fd6395e720ddb9e95d55b6bbaba0d",
+            "extraction_method": "office_native",
+            "locator": {
+              "kind": "docx_element",
+              "unit_id": "unit-a74dd42a2ddab1b2fc59a9a6",
+              "part": "word/document.xml",
+              "element_path": "/document[1]/body[1]/p[1]"
+            },
+            "structure": {
+              "style_id": "Normal",
+              "style_name": "Normal",
+              "style_chain": [
+                "Normal"
+              ],
+              "runs": [
+                {
+                  "element_path": "/document[1]/body[1]/p[1]/r[1]",
+                  "start": 0,
+                  "end": 97,
+                  "style": null,
+                  "language": null
+                }
+              ],
+              "source_text": "The nominal input current of PV903 is not 2.6 mA. The nominal output current of PV903 is 18.2 mA."
+            },
+            "bindings": []
+          }
+        ],
+        "extraction_methods": [
+          "office_native"
+        ],
+        "page_indices": [],
+        "parent_id": "docx-74d95da9d6332fa2fc4d11e5",
+        "format": "docx",
+        "locator": {
+          "kind": "docx_element",
+          "unit_id": "unit-a74dd42a2ddab1b2fc59a9a6",
+          "part": "word/document.xml",
+          "element_path": "/document[1]/body[1]/p[1]"
+        },
+        "precision": "element",
+        "scope_kind": "documents",
+        "score": 0.03278688524590164,
+        "exact_identifier": true,
+        "coverage": {
+          "total": 1,
+          "processed": 1,
+          "unsupported": 0
+        },
+        "extraction_state": "ready",
+        "extraction_warnings": [],
+        "rerank_features": {
+          "matched_terms": [
+            "curre",
+            "input",
+            "nomin"
+          ],
+          "matched_roles": [],
+          "role_mismatch": false,
+          "structured_bundle": false,
+          "original_rank": 1
+        },
+        "rerank_revision": "lexical-structure-v2",
+        "name": "i7_native_missing.docx",
+        "document_name": "i7_native_missing.docx",
+        "relative_path": "i7_native_missing.docx",
+        "page_index": null,
+        "page_number": null,
+        "label": null,
+        "required_identifiers": [
+          "PV903"
+        ],
+        "exact_identifiers": [
+          "PV903"
+        ],
+        "parent_expanded": false,
+        "source_id": "S001",
+        "query_id": "3dbd1e53-304a-4477-b420-9a3c74a7442b",
+        "block_ids": [
+          "docx-74d95da9d6332fa2fc4d11e5"
+        ],
+        "bboxes": [],
+        "citation_url": "/api/v1/citations/3dbd1e53-304a-4477-b420-9a3c74a7442b/S001"
+      }
+    ]
+  },
+  "trace_sha256": "6cee785ef23291aa34c78f7302bf3e1178e5290212060e273c1b3769f04153ff",
+  "observed": {
+    "published_text": "Restitution partielle : certains faits demandés ne sont pas établis dans les preuves retenues. Cela ne démontre pas leur absence dans les documents. Éléments demandés non entièrement établis dans les passages retenus : courant d'entrée pour PV903 (rôle nominal).\n\ni7_native_missing.docx — Extrait : « The nominal input current of PV903 is not 2.6 mA. » [S001]",
+    "state": "done",
+    "status": "partial",
+    "matched_relations": [
+      {
+        "reference_id": "R001",
+        "reference_ids": [
+          "R001"
+        ],
+        "document_id": "bde57011-cc6f-4fab-8d49-9d306a679fde",
+        "source_ids": [
+          "S001"
+        ],
+        "version_id": "27ce7e5b-11e6-4678-91e0-81ed1200a635",
+        "generation_id": "dcf5b3a5-477f-490f-8e09-072322d4665d",
+        "extraction_revision_id": "99ec3fbd-6e92-50cb-ad9e-2c995c89596e",
+        "subjects": [
+          "PV903"
+        ],
+        "evidence_identifiers": [
+          "pv903"
+        ],
+        "entity_context_identifiers": [
+          "pv903"
+        ],
+        "kind": "value",
+        "quantity": "current",
+        "property": "output",
+        "properties": [
+          "output"
+        ],
+        "role": "nominal",
+        "guarantee": null,
+        "values": [
+          "18.2"
+        ],
+        "unit": "mA",
+        "label": "the nominal output current of pv903 is  .",
+        "condition": "",
+        "quote": "The nominal output current of PV903 is 18.2 mA.",
+        "assertion_status": "asserted",
+        "bound_role": null,
+        "note_issues": [],
+        "list_binding": null,
+        "dependency_spans": {},
+        "segments": [
+          {
+            "source_id": "S001",
+            "block_id": "docx-74d95da9d6332fa2fc4d11e5",
+            "source_text_hash": "caa3cd3bcbe3d933d7f566c19c0225a0ab1fd6395e720ddb9e95d55b6bbaba0d",
+            "start_offset": 0,
+            "end_offset": 97
+          }
+        ],
+        "value_text": "18.2 mA",
+        "code": null,
+        "decimal_notation_verified": false,
+        "source_start": 50,
+        "source_end": 97,
+        "supply_configuration": null,
+        "polarity": null,
+        "source_quality": null
+      }
+    ],
+    "required_literal_complete": false
+  },
+  "native_recipe_executed": false,
+  "final_evaluation": "NOT_RUN",
+  "d07_eligible": false,
+  "profile_fingerprint_only": "e273c524914a3b5a961cc0b5faef42d50254a31b10cc6444e6dd148b8fd1afc0"
+}

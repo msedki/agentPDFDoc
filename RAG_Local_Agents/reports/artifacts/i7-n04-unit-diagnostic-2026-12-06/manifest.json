@@ -1,0 +1,78 @@
+{
+  "status": "UNIT_DOUBLES_NOT_NATIVE",
+  "final_evaluation": "NOT_RUN",
+  "native_recipe_executed": false,
+  "physical_16gb_qualification": false,
+  "same_original_sha256": "f65295bd59a86aadc4afb2ec5f0eee7ed6ee591f7f692a912ff356156d1e5328",
+  "results": {
+    "baseline": {
+      "git_head": "9930d5b434ad23c9f6b2b3e16ce36fda7f0c417c",
+      "status": "partial",
+      "required_literal_complete": false,
+      "matched_relations": [
+        {
+          "quantity": "current",
+          "property": "output",
+          "values": [
+            "18.2"
+          ],
+          "unit": "mA",
+          "assertion_status": "asserted"
+        }
+      ]
+    },
+    "candidate": {
+      "git_head": "87842519aa88322b40bf911fd707bc54ac23f64b",
+      "status": "partial",
+      "required_literal_complete": false,
+      "matched_relations": []
+    }
+  },
+  "files": {
+    "baseline/extraction.json": {
+      "bytes": 12529,
+      "sha256": "db776bc2a3666c4d190b6e21fb0ae1036f99932a6aaf8d7717835b7d39deb973"
+    },
+    "baseline/result.json": {
+      "bytes": 86793,
+      "sha256": "77401de75cbe9dfec6af5cea5f27e6e43aa90e0300ee4d2af8390a94727c556a"
+    },
+    "baseline/sources.json": {
+      "bytes": 9523,
+      "sha256": "9e148b37232765cd1f85f6127db1ae32da437e3af70a0a8a4d5b26f0ea523a31"
+    },
+    "baseline/trace.jsonl": {
+      "bytes": 81280,
+      "sha256": "6cee785ef23291aa34c78f7302bf3e1178e5290212060e273c1b3769f04153ff"
+    },
+    "candidate/extraction.json": {
+      "bytes": 12529,
+      "sha256": "4fb094a60cb6d7fea9c007159ce3250ff1d850753dd10e45f3ee03f0e2213bda"
+    },
+    "candidate/result.json": {
+      "bytes": 78132,
+      "sha256": "a280159a5b58cd2ccb2908a402160201a75e3a2acf44643eee676d18284ce4d3"
+    },
+    "candidate/sources.json": {
+      "bytes": 9523,
+      "sha256": "b98e733e6367ae2ecddff7a21fda92f736864b10e6fec6b12a6dc3f68ce77957"
+    },
+    "candidate/trace.jsonl": {
+      "bytes": 76491,
+      "sha256": "b5fd72fcfa9b4667b1bfe1bdc867d842ccb851dabe8e0cc98f87dabd5d0fcd70"
+    },
+    "input/cases.json": {
+      "bytes": 1431,
+      "sha256": "2e0f823012740514d4080e128025c8dded3e3917d6ace294d5824bfaac6578c1"
+    },
+    "input/i7_native_missing.docx": {
+      "bytes": 36705,
+      "sha256": "f65295bd59a86aadc4afb2ec5f0eee7ed6ee591f7f692a912ff356156d1e5328"
+    },
+    "reproduce.py": {
+      "bytes": 5786,
+      "sha256": "58842607ebac3277e6c182f071466a1d6d3cd355df28893da7ad13eca80339ae"
+    }
+  },
+  "excluded": "No SQLite database, runtime configuration, model, secret, reserved bundle, heldout or frozen oracle."
+}

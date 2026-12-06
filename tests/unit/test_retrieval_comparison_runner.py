@@ -1,4 +1,4 @@
-"""Real frozen SQLite/retrieval/context, explicitly fake model/vector boundaries."""
+"""Real frozen SQLite/retrieval/context; explicit model, vector and host doubles."""
 import asyncio
 import hashlib
 import json
@@ -70,6 +70,17 @@ def frozen_inputs(storage, monkeypatch):
     monkeypatch.setattr(comparison, "EmbeddingService", ControlledEmbedding)
     monkeypatch.setattr(comparison, "GraniteEmbedding", ControlledEmbedding)
     monkeypatch.setattr(comparison, "LlmTokenizer", ControlledTokenizer)
+    # This unit fixture does not execute a native encoder. Keep the actual
+    # sampler and its reserve checks, but make host availability an explicit
+    # input rather than a race with unrelated processes on the test machine.
+    # Tests below lower this input before and during retrieval to verify that
+    # the same production guard still refuses work at the correct phase.
+    host_memory = SimpleNamespace(available=8192 * 1048576)
+    monkeypatch.setattr(comparison, "psutil", SimpleNamespace(
+        Process=comparison.psutil.Process,
+        disk_usage=comparison.psutil.disk_usage,
+        virtual_memory=lambda: host_memory,
+    ))
     async def quiet(settings):
         pass
     monkeypatch.setattr(comparison, "assert_quiet", quiet)
@@ -164,6 +175,38 @@ def test_retrieval_comparison_does_not_ignore_reserve_violation_at_final_sample(
     monkeypatch.setattr(comparison, "ResourceSamples", FinalViolation)
     report = asyncio.run(comparison.run(args))
     assert report["status"] == "FAIL" and report["failure"] == {"code": "comparison_resource_reserve", "phase": "final_resource_sample"}
+
+
+def test_retrieval_comparison_refuses_low_host_reserve_before_any_encoder(storage, monkeypatch):
+    args, stores, _ = frozen_inputs(storage, monkeypatch)
+    reserve = storage[0].value("resources", "host_available_min_mib", 1536)
+    comparison.psutil.virtual_memory().available = (reserve - 1) * 1048576
+    report = asyncio.run(comparison.run(args))
+    assert report["status"] == "FAIL"
+    assert report["failure"] == {"code": "comparison_resource_reserve", "phase": "quiet_preflight"}
+    assert report["questions"] == [] and not stores.created
+    assert report["embedding_lifecycle"]["calls"] == 0
+    assert report["resources"]["violation"] is True
+
+
+def test_retrieval_comparison_stops_when_host_reserve_drops_during_retrieval(storage, monkeypatch):
+    args, stores, _ = frozen_inputs(storage, monkeypatch)
+    reserve = storage[0].value("resources", "host_available_min_mib", 1536)
+
+    class EncoderWithHostPressure(ControlledEmbedding):
+        def embed(self, texts, passage=True):
+            result = super().embed(texts, passage)
+            if not passage:
+                comparison.psutil.virtual_memory().available = (reserve - 1) * 1048576
+            return result
+
+    monkeypatch.setattr(comparison, "EmbeddingService", EncoderWithHostPressure)
+    report = asyncio.run(comparison.run(args))
+    assert report["status"] == "FAIL"
+    assert report["failure"] == {"code": "comparison_resource_reserve", "phase": "retrieval_context"}
+    assert report["questions"] == []
+    assert len(stores.created) == 1 and stores.created[0].closed
+    assert report["resources"]["violation"] is True
 
 
 def test_retrieval_comparison_collection_names_are_dedicated_and_bounded(tmp_path):

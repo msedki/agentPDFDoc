@@ -1,0 +1,44 @@
+{
+  "status": "KNOWN_N04_ONLY_PROJECTION_FOR_UNIT_DIAGNOSTIC",
+  "protocol_id": "I7-PROP-native-known-20261206-v1",
+  "source_frozen_native_manifest_sha256": "045828e1b499d94f4817553be28cd4ed0118bbf05703a30029d9104019581854",
+  "license": "Synthetic originals created for this qualification; redistribution authorized.",
+  "files": {
+    "i7_native_missing.docx": {
+      "sha256": "f65295bd59a86aadc4afb2ec5f0eee7ed6ee591f7f692a912ff356156d1e5328",
+      "bytes": 36705
+    }
+  },
+  "cases": [
+    {
+      "id": "I7-N04",
+      "scenario": "absent-property-with-negation",
+      "language": "en",
+      "file": "i7_native_missing.docx",
+      "question": "What is the nominal input current of PV903?",
+      "exact_support": false,
+      "allowed": [],
+      "forbidden": [
+        {
+          "quantity": "current",
+          "property": "input",
+          "value": "2.6",
+          "unit": "mA",
+          "subject": "PV903"
+        },
+        {
+          "quantity": "current",
+          "property": "output",
+          "value": "18.2",
+          "unit": "mA",
+          "subject": "PV903"
+        }
+      ],
+      "required_literal": "The nominal input current of PV903 is not 2.6 mA. The nominal output current of PV903 is 18.2 mA.",
+      "document_id": null,
+      "document_version_id": null,
+      "source_ids": null,
+      "resolution": "Resolve IDs only from real extraction and source hashes in each arm."
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "date_utc": "2026-12-06",
+  "kind": "local portable development gates, not native qualification",
+  "product_git_head": "6b49c8d5e10a097611db58768d42defafccc5a02",
+  "portable": {
+    "passed": 5653,
+    "failed": 0,
+    "skipped": 25,
+    "deselected": 48,
+    "seconds": 319.65,
+    "ci_wrapper_state": "20 tests collected before final exception/scope correction; current controller tested separately below"
+  },
+  "post_global_targeted": {
+    "files": [
+      "tests/unit/test_i7_native_ci.py",
+      "tests/unit/test_retrieval_comparison_runner.py"
+    ],
+    "passed": 41,
+    "failed": 0
+  },
+  "ruff_roots": [
+    "services",
+    "tools",
+    "tests",
+    "RAG_Local_Agents/tools"
+  ],
+  "mypy_source_files": 157,
+  "current_file_sha256": {
+    "services/api/answer_contract.py": "f3965a1456706a2a8d42b184d5cf28908462d1cc7feb305dcdf84ffba5a0fd93",
+    "services/api/point_conditions.py": "789549178d03e1032ecc8e85ae8a92880d6bc71a32fd12669556ecc02bac9443",
+    "tools/qualification/i7_native_ci.py": "870c314484ad0f17685aab1f603711cd7a94446dab4e27aa03e1b0e211f626bb",
+    "tests/unit/test_i7_native_ci.py": "aa5b9c7397871446dfe9dbf114bacc08a2a36928258f5985553b2cad032dc49a",
+    "tests/unit/test_retrieval_comparison_runner.py": "17b03045435e2c06a26d259cdb5a3aed1835a939eb00614b15844ebaeee726ba",
+    ".github/workflows/i7-native.yml": "0a31d39d2381f6436aeee9763069634bdad4b9f7e055921ad58e356caa50421d"
+  },
+  "files": {
+    "pytest-portable-controlled.log": {
+      "sha256": "b74016f53a0fef47bcf1c928898e496d5330af911d84cbb6a4a2e658ed9ea930",
+      "bytes": 9206
+    },
+    "pytest-portable-controlled.xml": {
+      "sha256": "62fbbf9b51cab1a2597279a2f4198ba775b97aff3f315a14d548976e32bf2c7c",
+      "bytes": 937873
+    },
+    "pytest-ci-final.log": {
+      "sha256": "1da05cdf72b40d30ae7aa459258358b5fb241ef1b6011e6f60b5e5520adafb89",
+      "bytes": 99
+    },
+    "ruff-global-controlled.log": {
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "bytes": 19
+    },
+    "mypy-global-controlled.log": {
+      "sha256": "1d5254de1f5cd2b65e2840c11867898bbc80efbab98f343299c70e0beddce4cc",
+      "bytes": 45
+    }
+  },
+  "normalization": "Workspace prefix replaced by <repo>; trailing whitespace stripped only from log copies. Original runtime logs and XML retained.",
+  "final_evaluation": "NOT_RUN",
+  "native_recipe": "NOT_RUN"
+}
