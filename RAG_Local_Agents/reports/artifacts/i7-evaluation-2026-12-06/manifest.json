@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-12-06T22:30:36.102108+00:00",
+  "status": "RESERVED_FINAL_NOT_RUN",
+  "protocol_id": "I7-PROP-independent-20261206-v1",
+  "reference_git_head": "9930d5b434ad23c9f6b2b3e16ce36fda7f0c417c",
+  "archive_root": "i7-evaluation-2026-12-06",
+  "archive_file": "i7-evaluation-2026-12-06.tar.gz",
+  "counts": {
+    "cases": 16,
+    "positive": 8,
+    "limit": 8,
+    "fr": 8,
+    "en": 8,
+    "document_families": 18
+  },
+  "fixture_sha256": "0055dc2d8a7836fb0614f9c449ee3d031433068b638e68bb21ff1e5d8e4b2fdd",
+  "freeze_sha256": "624681487d6501d838e534441a62c3e37a6c2b0e70af62e392a4734ff7658e50",
+  "opening_release_included": false,
+  "native_recipe": "PREPARED_NOT_RUN",
+  "final_evaluation": "NOT_RUN",
+  "payload": {
+    "PACKAGE_STATUS.json": {
+      "sha256": "3870a7d45c35af63eba6222c92c264deb16d60befa7ec9465567842162eff44e",
+      "bytes": 1219
+    },
+    "README_EVALUATION.md": {
+      "sha256": "59b1e690d2e682df9475a9b5fa20220c5f11547e2e09d2d4f6a02af0f45411d5",
+      "bytes": 5447
+    },
+    "evaluator_snapshot/tests/fixtures/support_i6_dev.json": {
+      "sha256": "fbe09846d7fb138ec71b7400e4eba42e2d8fefbcd17e04172a0d28b04b712315",
+      "bytes": 170677
+    },
+    "evaluator_snapshot/tests/unit/test_relations_benchmark.py": {
+      "sha256": "4b92dbd3d89b426beae46166ab2514515383eb22ced4857cec8a57e3513219ce",
+      "bytes": 16359
+    },
+    "evaluator_snapshot/tools/qualification/relations_benchmark.py": {
+      "sha256": "582dd38ddb970114122d3246ae19f200ff705bc4e3d003e6a7c9accf9018275c",
+      "bytes": 33647
+    },
+    "evaluator_snapshot/tools/qualification/support_benchmark.py": {
+      "sha256": "0f9ea042729a57349a65cbad7aa0d8d1c0ef9d355cf60bf9ce52b176686102e5",
+      "bytes": 18762
+    },
+    "freeze.json": {
+      "sha256": "624681487d6501d838e534441a62c3e37a6c2b0e70af62e392a4734ff7658e50",
+      "bytes": 1389
+    },
+    "heldout/i7-final16.json": {
+      "sha256": "0055dc2d8a7836fb0614f9c449ee3d031433068b638e68bb21ff1e5d8e4b2fdd",
+      "bytes": 54558
+    },
+    "launcher-validation-v2.json": {
+      "sha256": "9965195fb446c441ef2c107ce296a801d8bb42432ba33363640b0171bbdea8ca",
+      "bytes": 1092
+    },
+    "launcher-validation-v3.json": {
+      "sha256": "a272dcf30e0c81a4b530ba9cedee3c27ce7f77b0313c37b4de9228c89a07d037",
+      "bytes": 1440
+    },
+    "launcher-validation.json": {
+      "sha256": "fedf6fe40612a27f575f2c35a1a9a8cc7a20c998d7ae0688faa3ecf95f951713",
+      "bytes": 1431
+    },
+    "native/cases.json": {
+      "sha256": "045828e1b499d94f4817553be28cd4ed0118bbf05703a30029d9104019581854",
+      "bytes": 5267
+    },
+    "native/i7_native_current.docx": {
+      "sha256": "ef8207d958bee5041ffa04ef44028872f5fdf60fa5f7dbeb9f0f38a17cbd5e04",
+      "bytes": 36707
+    },
+    "native/i7_native_missing.docx": {
+      "sha256": "f65295bd59a86aadc4afb2ec5f0eee7ed6ee591f7f692a912ff356156d1e5328",
+      "bytes": 36705
+    },
+    "native/i7_native_voltage.docx": {
+      "sha256": "76ebf1c20a62a472d67d27035f70afcdad7b87d04a9355553cba8654dd267b6a",
+      "bytes": 36717
+    },
+    "native/prepare_native.py": {
+      "sha256": "73147adf7bbbe284fa4bf988c7deb42861d2b5d974ea285b0962cea668899982",
+      "bytes": 5081
+    },
+    "oracle-tests-pytest.log": {
+      "sha256": "ea097c1f15e7d8bf5cd7c3879a9a595901477d61e19f446657cd0534fb05a804",
+      "bytes": 99
+    },
+    "oracle-tests.log": {
+      "sha256": "51f5550d86043279227c92b72199d4ee1f66d30623405f70c98442058ffe76c7",
+      "bytes": 97
+    },
+    "prepare_holdout.py": {
+      "sha256": "82d5f4ad0e4ee34cf43880ea8670d17253b098b0d7c12ba0dd87ec268bd1f14d",
+      "bytes": 12807
+    },
+    "sources.json": {
+      "sha256": "ed6f2e6ae4e738393acbc953642662c19f915d1a966146b95a3904359dc936d9",
+      "bytes": 2153
+    }
+  },
+  "reproducibility": {
+    "format": "POSIX pax tar inside gzip",
+    "order": "lexicographic relative paths",
+    "tar_mtime": 0,
+    "gzip_mtime": 0,
+    "uid": 0,
+    "gid": 0,
+    "file_mode": "0644",
+    "gzip_original_filename": "",
+    "compression_level": 9
+  },
+  "archive_sha256": "8bd7aa3cbf2d9fca1cace28a9e6b87e2514ad4c1474b69cb2ce970b9ed8522b8",
+  "archive_bytes": 145969,
+  "payload_files": 20,
+  "validation": {
+    "archive_rebuilt_twice_identical": true,
+    "all_member_hashes_verified": true,
+    "final_content_executed": false,
+    "oracle_gold_opened_to_product_author": false
+  },
+  "builder_sha256": "3d284c19468d09a806bed38a7eb68554eb051cd9a5f6aa0173b4088a7e391640"
+}
