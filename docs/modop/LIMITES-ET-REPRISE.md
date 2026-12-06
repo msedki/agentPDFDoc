@@ -13,6 +13,7 @@ Une extraction incomplète, une recherche sans résultat, une réponse partielle
 | Aucun fichier transmis par la boîte de choix | Le navigateur a-t-il réellement remis les fichiers ? | Glisser-déposer les fichiers dans la bibliothèque |
 | Refus d’un document | Format réel, chiffrement, dommage, volume ou quota indiqué | Corriger la cause précise ; conserver le résultat des autres fichiers du lot |
 | **Index incomplet** | Quels documents sont encore en attente, partiels ou en erreur ? | Ouvrir le **Suivi**, traiter leurs états, puis relancer la recherche |
+| **Aucun document demandé n’est indexé et autorisé** | Le périmètre choisi contient-il une version dont l’index est publié ? | Ouvrir le **Suivi**, corriger l’échec d’ingestion ou attendre la publication ; le refus ne prouve pas l’absence d’information dans l’original |
 | **Aucun passage retrouvé** | Périmètre, termes recherchés et couverture de l’extraction | Reformuler ou élargir explicitement le périmètre ; ne pas conclure à l’absence documentaire |
 | **Preuves insuffisantes** | La propriété demandée figure-t-elle dans les passages accessibles ? | Rechercher et ouvrir les sources ; compléter le corpus ou accepter une réponse partielle justifiée |
 | **Précision nécessaire** | Objet, version, condition ou unité ambigus | Préciser la question en conservant le périmètre voulu |
@@ -30,6 +31,16 @@ Une extraction incomplète, une recherche sans résultat, une réponse partielle
 5. Refaire une recherche bornée et ouvrir un passage pour vérifier le résultat.
 
 Une reprise réutilise seulement les points que le produit considère valides. Elle ne doit pas être remplacée par l’effacement des extractions, de la base ou du stockage Qdrant. La [procédure d’incident](../exploitation/EXPLOITATION.md#8-reprendre-après-un-incident) concerne les cas qui dépassent les actions de l’interface.
+
+## Exemple observé : échec avant ingestion
+
+Dans la [démonstration réelle](../demonstrations/README.md#2-lire-un-original-avant-indexation), le Suivi affiche « Impossible de contrôler le runtime local avant ingestion. » pour les deux fichiers importés. L’API et Qdrant répondent, mais Ollama est absent. Les originaux restent conservés ; les recherches et questions sont ensuite refusées faute d’index publié.
+
+![Le panneau Suivi des traitements affiche les deux échecs de contrôle du runtime local avant ingestion](../assets/demos/2026-12-06/erreur-ingestion.png)
+
+*Capture du 6 décembre 2026. La vidéo montre le diagnostic et les refus ; elle ne montre pas une reprise aboutie. [Conditions et limites](../demonstrations/README.md#5-conditions-et-portée-des-observations). Document visible : [source W3C](https://www.w3.org/WAI/WCAG22/working-examples/pdf-complex-table/complex-table.pdf), © 2023 W3C®, [licence 2023](https://www.w3.org/copyright/document-license-2023/).*
+
+Rétablir le service indiqué par le diagnostic, puis reprendre le traitement et vérifier sa publication avant de reposer la question. Une réponse refusée avant traitement ne permet pas de conclure sur la qualité du contenu documentaire.
 
 ## Reprendre une question
 

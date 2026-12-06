@@ -1,0 +1,899 @@
+{
+  "created_utc": "2026-12-06T22:48:06.420Z",
+  "browser": "155.0",
+  "mode": "real_api_qdrant_missing_ollama",
+  "native_i7": false,
+  "route_interceptions": 0,
+  "scenarios": [
+    {
+      "name": "01-import-lecture",
+      "status": "passed",
+      "started_utc": "2026-12-06T22:48:07.217Z",
+      "captions": [
+        {
+          "start_ms": 643,
+          "text": "Instance réelle en mode dégradé.\nLe moteur de réponse est indisponible."
+        },
+        {
+          "start_ms": 4844,
+          "text": "Importer deux documents publics W3C/WAI.\nLes originaux sont conservés sans modification."
+        },
+        {
+          "start_ms": 9574,
+          "text": "Ouvrir le PDF original.\nLe tableau est lisible avant son indexation."
+        },
+        {
+          "start_ms": 14810,
+          "text": "Agrandir la lecture et régler le zoom.\nCes actions ne publient aucune extraction."
+        },
+        {
+          "start_ms": 19587,
+          "text": "La rotation concerne uniquement l’affichage.\nLe fichier source reste identique."
+        },
+        {
+          "start_ms": 24290,
+          "text": "Consulter le suivi : l’ingestion est en échec.\nLe contrôle du moteur local est impossible."
+        },
+        {
+          "start_ms": 30001,
+          "text": "Lire un original ne suffit pas pour l’interroger.\nLa chaîne d’indexation reste à rétablir."
+        }
+      ],
+      "duration_ms": 34802,
+      "raw_video": "<repo>/.runtime/qa/reprise-2026-12-06/recordings/raw/page@17976dfdc2fc2572f4fac255e23d139e.webm"
+    },
+    {
+      "name": "02-perimetre-et-refus",
+      "status": "passed",
+      "started_utc": "2026-12-06T22:48:42.486Z",
+      "captions": [
+        {
+          "start_ms": 314,
+          "text": "Définir explicitement le document à interroger.\nLe périmètre reste visible dans le panneau Analyse."
+        },
+        {
+          "start_ms": 5561,
+          "text": "Rechercher une expression du tableau.\nLe service signale que le document n’est pas indexé."
+        },
+        {
+          "start_ms": 10168,
+          "text": "Poser une question simple sur le même périmètre.\nLe refus est explicite ; aucune réponse n’est inventée."
+        },
+        {
+          "start_ms": 14789,
+          "text": "Essayer une demande composée.\nLe refus technique ne prouve pas l’absence des données."
+        },
+        {
+          "start_ms": 19437,
+          "text": "Comparer exige deux à quatre documents.\nLes deux fichiers sont sélectionnés explicitement."
+        },
+        {
+          "start_ms": 27356,
+          "text": "Le mode Critique précise ses limites.\nIl ne constitue pas une revue exhaustive du document."
+        },
+        {
+          "start_ms": 31618,
+          "text": "Retrouver les raccourcis dans Aide.\nÉchap ferme le panneau et rend le focus au bouton."
+        },
+        {
+          "start_ms": 35974,
+          "text": "Ces parcours vérifient les contrôles et les refus.\nLa génération et les citations restent non évaluées."
+        }
+      ],
+      "duration_ms": 40774,
+      "raw_video": "<repo>/.runtime/qa/reprise-2026-12-06/recordings/raw/page@73aa8d1dcfbbb634d44843e1b26649d3.webm"
+    }
+  ],
+  "page_errors": [],
+  "external_requests": [],
+  "checks": [
+    {
+      "id": "import_two_originals",
+      "passed": true
+    },
+    {
+      "id": "original_pdf_table_visible",
+      "passed": true,
+      "not_extraction_validation": true
+    },
+    {
+      "id": "zoom_rotation_original",
+      "passed": true
+    },
+    {
+      "id": "ingestion_failure_visible",
+      "passed": true,
+      "successful_ingestion": false
+    },
+    {
+      "id": "explicit_document_scope",
+      "passed": true
+    },
+    {
+      "id": "search_unindexed_rejected",
+      "passed": true,
+      "http_status": 409,
+      "code": "no_document_in_scope",
+      "question": "Blind",
+      "not_documentary_abstention": true
+    },
+    {
+      "id": "simple_question_unindexed_rejected",
+      "passed": true,
+      "http_status": 409,
+      "code": "no_document_in_scope",
+      "question": "Combien de participants figurent pour la catégorie Blind ?",
+      "not_documentary_abstention": true
+    },
+    {
+      "id": "compound_question_unindexed_rejected",
+      "passed": true,
+      "http_status": 409,
+      "code": "no_document_in_scope",
+      "question": "Pour Blind et Low Vision, comparez les participants et les bulletins terminés, en conservant les catégories.",
+      "not_documentary_abstention": true
+    },
+    {
+      "id": "comparison_unindexed_rejected",
+      "passed": true,
+      "http_status": 409,
+      "code": "no_document_in_scope",
+      "question": "Comparez la structure des en-têtes des deux tableaux.",
+      "not_documentary_abstention": true
+    },
+    {
+      "id": "help_escape_focus",
+      "passed": true
+    },
+    {
+      "id": "layout_1366",
+      "passed": true,
+      "no_horizontal_page_overflow": true
+    },
+    {
+      "id": "layout_1920",
+      "passed": true,
+      "no_horizontal_page_overflow": true
+    },
+    {
+      "id": "layout_940",
+      "passed": true,
+      "no_horizontal_page_overflow": true
+    },
+    {
+      "id": "layout_390",
+      "passed": true,
+      "no_horizontal_page_overflow": true
+    }
+  ],
+  "network": [
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/workspace/",
+      "status": 200
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/_next/static/chunks/webpack-cf89dfc961aeafbb.js",
+      "status": 200
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/_next/static/css/2e4352a391e631ff.css",
+      "status": 200
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/_next/static/chunks/main-app-73eb0bea0264c028.js",
+      "status": 200
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/_next/static/chunks/666-a55a4ff3e6f7e125.js",
+      "status": 200
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/_next/static/chunks/810-16245e9dceb3875a.js",
+      "status": 200
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/_next/static/chunks/5bc10409-412756663db20214.js",
+      "status": 200
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/_next/static/chunks/app/workspace/page-ada1411eca4c9eea.js",
+      "status": 200
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/api/v1/health",
+      "status": 200
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/api/v1/session",
+      "status": 200
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/api/v1/library/tree",
+      "status": 200
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/api/v1/jobs",
+      "status": 200
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/api/v1/readiness",
+      "status": 503
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/api/v1/library/tree",
+      "status": 200
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/api/v1/jobs",
+      "status": 200
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "POST",
+      "path": "/api/v1/documents/import",
+      "status": 202
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/api/v1/library/tree",
+      "status": 200
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/api/v1/jobs",
+      "status": 200
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/api/v1/library/tree",
+      "status": 200
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/api/v1/jobs",
+      "status": 200
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/api/v1/documents/d738382d-c4ac-4315-ae52-1c287b966f27",
+      "status": 200
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/api/v1/versions/93b8b000-ad90-4b7a-9403-471973b955cb/outline",
+      "status": 409
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/pdfjs/pdf.min.mjs",
+      "status": 200
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/pdfjs/pdf.worker.min.mjs",
+      "status": 200
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/api/v1/versions/93b8b000-ad90-4b7a-9403-471973b955cb/file",
+      "status": 200
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/api/v1/readiness",
+      "status": 503
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/api/v1/versions/93b8b000-ad90-4b7a-9403-471973b955cb/outline",
+      "status": 409
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/api/v1/library/tree",
+      "status": 200
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/api/v1/jobs",
+      "status": 200
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/api/v1/documents/d738382d-c4ac-4315-ae52-1c287b966f27",
+      "status": 200
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/api/v1/library/tree",
+      "status": 200
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/api/v1/jobs",
+      "status": 200
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/api/v1/documents/d738382d-c4ac-4315-ae52-1c287b966f27",
+      "status": 200
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/api/v1/library/tree",
+      "status": 200
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/api/v1/jobs",
+      "status": 200
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/api/v1/documents/d738382d-c4ac-4315-ae52-1c287b966f27",
+      "status": 200
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/api/v1/library/tree",
+      "status": 200
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/api/v1/jobs",
+      "status": 200
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/api/v1/readiness",
+      "status": 503
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/api/v1/documents/d738382d-c4ac-4315-ae52-1c287b966f27",
+      "status": 200
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/api/v1/library/tree",
+      "status": 200
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/api/v1/jobs",
+      "status": 200
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/api/v1/documents/d738382d-c4ac-4315-ae52-1c287b966f27",
+      "status": 200
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/api/v1/library/tree",
+      "status": 200
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/api/v1/jobs",
+      "status": 200
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/api/v1/documents/d738382d-c4ac-4315-ae52-1c287b966f27",
+      "status": 200
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/api/v1/library/tree",
+      "status": 200
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/api/v1/jobs",
+      "status": 200
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/api/v1/readiness",
+      "status": 503
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/api/v1/documents/d738382d-c4ac-4315-ae52-1c287b966f27",
+      "status": 200
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/api/v1/library/tree",
+      "status": 200
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/api/v1/jobs",
+      "status": 200
+    },
+    {
+      "scenario": "01-import-lecture",
+      "method": "GET",
+      "path": "/api/v1/documents/d738382d-c4ac-4315-ae52-1c287b966f27",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/workspace/",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/_next/static/css/2e4352a391e631ff.css",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/_next/static/chunks/810-16245e9dceb3875a.js",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/_next/static/chunks/5bc10409-412756663db20214.js",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/_next/static/chunks/webpack-cf89dfc961aeafbb.js",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/_next/static/chunks/main-app-73eb0bea0264c028.js",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/_next/static/chunks/app/workspace/page-ada1411eca4c9eea.js",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/_next/static/chunks/666-a55a4ff3e6f7e125.js",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/health",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/session",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/library/tree",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/jobs",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/readiness",
+      "status": 503
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/documents/d738382d-c4ac-4315-ae52-1c287b966f27",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/versions/93b8b000-ad90-4b7a-9403-471973b955cb/outline",
+      "status": 409
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/pdfjs/pdf.min.mjs",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/pdfjs/pdf.worker.min.mjs",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/versions/93b8b000-ad90-4b7a-9403-471973b955cb/file",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/versions/93b8b000-ad90-4b7a-9403-471973b955cb/outline",
+      "status": 409
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/library/tree",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/jobs",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/documents/d738382d-c4ac-4315-ae52-1c287b966f27",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "POST",
+      "path": "/api/v1/search",
+      "status": 409
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/library/tree",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/jobs",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/documents/d738382d-c4ac-4315-ae52-1c287b966f27",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/library/tree",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/jobs",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/documents/d738382d-c4ac-4315-ae52-1c287b966f27",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/readiness",
+      "status": 503
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "POST",
+      "path": "/api/v1/queries",
+      "status": 409
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/library/tree",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/jobs",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/documents/d738382d-c4ac-4315-ae52-1c287b966f27",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "POST",
+      "path": "/api/v1/queries",
+      "status": 409
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/library/tree",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/jobs",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/documents/d738382d-c4ac-4315-ae52-1c287b966f27",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/library/tree",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/jobs",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/documents/d738382d-c4ac-4315-ae52-1c287b966f27",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/readiness",
+      "status": 503
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/library/tree",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/jobs",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/documents/d738382d-c4ac-4315-ae52-1c287b966f27",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "POST",
+      "path": "/api/v1/queries",
+      "status": 409
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/library/tree",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/jobs",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/documents/d738382d-c4ac-4315-ae52-1c287b966f27",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/library/tree",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/jobs",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/documents/d738382d-c4ac-4315-ae52-1c287b966f27",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/library/tree",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/jobs",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/documents/d738382d-c4ac-4315-ae52-1c287b966f27",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/readiness",
+      "status": 503
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/library/tree",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/jobs",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/documents/d738382d-c4ac-4315-ae52-1c287b966f27",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/library/tree",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/jobs",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/documents/d738382d-c4ac-4315-ae52-1c287b966f27",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/library/tree",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/jobs",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/documents/d738382d-c4ac-4315-ae52-1c287b966f27",
+      "status": 200
+    },
+    {
+      "scenario": "02-perimetre-et-refus",
+      "method": "GET",
+      "path": "/api/v1/readiness",
+      "status": 503
+    }
+  ],
+  "documents": [
+    {
+      "name": "w3c-complex-table.pdf",
+      "bytes": 132046,
+      "sha256": "c0bd0fc65103f2528e2fd6ece4c2529cce9dbbbdc0d333dc0d7e538550cd46c7"
+    },
+    {
+      "name": "w3c-table-header-row.docx",
+      "bytes": 14182,
+      "sha256": "9dd91304d70c43b66c6acade15d29c32c38eebd0ed8414dfe59d5eb9c0db7b16"
+    }
+  ],
+  "status": "passed_with_explicit_native_limitations",
+  "ended_utc": "2026-12-06T22:49:26.639Z"
+}

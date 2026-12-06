@@ -1,0 +1,39 @@
+1
+00:00:00,314 --> 00:00:05,521
+Définir explicitement le document à interroger.
+Le périmètre reste visible dans le panneau Analyse.
+
+2
+00:00:05,561 --> 00:00:10,128
+Rechercher une expression du tableau.
+Le service signale que le document n’est pas indexé.
+
+3
+00:00:10,168 --> 00:00:14,749
+Poser une question simple sur le même périmètre.
+Le refus est explicite ; aucune réponse n’est inventée.
+
+4
+00:00:14,789 --> 00:00:19,397
+Essayer une demande composée.
+Le refus technique ne prouve pas l’absence des données.
+
+5
+00:00:19,437 --> 00:00:27,316
+Comparer exige deux à quatre documents.
+Les deux fichiers sont sélectionnés explicitement.
+
+6
+00:00:27,356 --> 00:00:31,578
+Le mode Critique précise ses limites.
+Il ne constitue pas une revue exhaustive du document.
+
+7
+00:00:31,618 --> 00:00:35,934
+Retrouver les raccourcis dans Aide.
+Échap ferme le panneau et rend le focus au bouton.
+
+8
+00:00:35,974 --> 00:00:40,734
+Ces parcours vérifient les contrôles et les refus.
+La génération et les citations restent non évaluées.

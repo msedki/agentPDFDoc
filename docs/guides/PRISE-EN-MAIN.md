@@ -8,6 +8,8 @@ L’atelier doit être installé et ses services démarrés. Depuis le dossier d
 
 L’[exploitation](../exploitation/EXPLOITATION.md#3-démarrer-et-ouvrir-latelier) décrit le démarrage. Le présent guide décrit les commandes de l’interface à la révision indiquée ; les essais exécutés et leurs limites restent dans le [journal](../../RAG_Local_Agents/journal/README.md).
 
+Les [démonstrations filmées](../demonstrations/README.md#1-regarder-les-vidéos) montrent un import réel, la lecture d’un original et les refus d’une instance dont le moteur de réponse est absent. Elles sont sous-titrées en français ; leur [portée exacte](../demonstrations/README.md#5-conditions-et-portée-des-observations) est distincte du parcours nominal décrit ci-dessous.
+
 ## Se repérer
 
 | Zone | Utilisation |
@@ -20,6 +22,10 @@ L’[exploitation](../exploitation/EXPLOITATION.md#3-démarrer-et-ouvrir-latelie
 | **Aide** | Consulter les raccourcis et la version affichée de l’interface |
 
 Ouvrir un document ne le sélectionne pas automatiquement comme périmètre de question. De même, ouvrir une citation ne change pas le périmètre actif. Lire ce périmètre avant chaque envoi, particulièrement après avoir parcouru plusieurs documents.
+
+![Bibliothèque à gauche, lecteur du PDF original au centre et panneau Analyse à droite, dans l’atelier à 1920 pixels](../assets/demos/2026-12-06/atelier-1920.png)
+
+*Capture réelle du 6 décembre 2026 à 1 920 × 1 080. L’avertissement de préparation et les états d’erreur restent visibles ; cette image ne montre pas une ingestion réussie. [Autres largeurs et vidéos](../demonstrations/README.md). Document visible : [source W3C](https://www.w3.org/WAI/WCAG22/working-examples/pdf-complex-table/complex-table.pdf), © 2023 W3C®, [licence 2023](https://www.w3.org/copyright/document-license-2023/).*
 
 ## Effectuer un premier parcours
 

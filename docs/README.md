@@ -11,6 +11,7 @@ Le [README du projet](../README.md) présente le produit et son démarrage. Cett
 | Document | Rôle | Statut | Source de vérité |
 |---|---|---|---|
 | [Prise en main](guides/PRISE-EN-MAIN.md) | Repères, premier parcours, modes et raccourcis | Stabilisé | Interface web et contrats |
+| [Démonstrations filmées](demonstrations/README.md) | Deux vidéos sous-titrées, captures, originaux publics et portée des refus observés | Stabilisé | Captures Firefox, rapport de séance et provenance des documents |
 | [Importer et indexer](modop/IMPORTER-ET-INDEXER.md) | Import, couverture, publication partielle, reprise et réindexation | Stabilisé | Bibliothèque, suivi, API et ingestion |
 | [Interroger et vérifier](modop/INTERROGER-ET-VERIFIER.md) | Périmètres, recherche, questions, tableaux, figures, comparaison et citations | Stabilisé | Contrats de question et interface |
 | [Limites et reprise](modop/LIMITES-ET-REPRISE.md) | Ambiguïtés, abstention, erreurs et actions de correction | Stabilisé | Messages, états, sessions et travaux |

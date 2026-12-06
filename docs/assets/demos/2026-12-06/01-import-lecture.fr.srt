@@ -1,0 +1,34 @@
+1
+00:00:00,643 --> 00:00:04,804
+Instance réelle en mode dégradé.
+Le moteur de réponse est indisponible.
+
+2
+00:00:04,844 --> 00:00:09,534
+Importer deux documents publics W3C/WAI.
+Les originaux sont conservés sans modification.
+
+3
+00:00:09,574 --> 00:00:14,770
+Ouvrir le PDF original.
+Le tableau est lisible avant son indexation.
+
+4
+00:00:14,810 --> 00:00:19,547
+Agrandir la lecture et régler le zoom.
+Ces actions ne publient aucune extraction.
+
+5
+00:00:19,587 --> 00:00:24,250
+La rotation concerne uniquement l’affichage.
+Le fichier source reste identique.
+
+6
+00:00:24,290 --> 00:00:29,961
+Consulter le suivi : l’ingestion est en échec.
+Le contrôle du moteur local est impossible.
+
+7
+00:00:30,001 --> 00:00:34,762
+Lire un original ne suffit pas pour l’interroger.
+La chaîne d’indexation reste à rétablir.

@@ -1,0 +1,24 @@
+[
+  {
+    "filename": "w3c-complex-table.pdf",
+    "source_url": "https://www.w3.org/WAI/WCAG22/working-examples/pdf-complex-table/complex-table.pdf",
+    "bytes": 132046,
+    "sha256": "c0bd0fc65103f2528e2fd6ece4c2529cce9dbbbdc0d333dc0d7e538550cd46c7",
+    "licence": "https://www.w3.org/copyright/document-license-2023/",
+    "retrieved_utc": "2026-12-06T22:31:09.409587+00:00",
+    "copyright": "Copyright © 2023 World Wide Web Consortium (W3C)",
+    "status": "WCAG 2.2 working example; not an endorsement of this application",
+    "unmodified_original": true
+  },
+  {
+    "filename": "w3c-table-header-row.docx",
+    "source_url": "https://www.w3.org/WAI/WCAG22/working-examples/pdf-table-headers/table-example-header-row.docx",
+    "bytes": 14182,
+    "sha256": "9dd91304d70c43b66c6acade15d29c32c38eebd0ed8414dfe59d5eb9c0db7b16",
+    "licence": "https://www.w3.org/copyright/document-license-2023/",
+    "retrieved_utc": "2026-12-06T22:31:09.409647+00:00",
+    "copyright": "Copyright © 2023 World Wide Web Consortium (W3C)",
+    "status": "WCAG 2.2 working example; not an endorsement of this application",
+    "unmodified_original": true
+  }
+]

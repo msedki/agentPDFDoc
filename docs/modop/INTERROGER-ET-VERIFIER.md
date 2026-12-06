@@ -76,6 +76,14 @@ Si le statut ou le texte indique **Précision nécessaire**, préciser l’objet
 
 Le [MODOP des limites et reprises](LIMITES-ET-REPRISE.md) détaille les actions possibles. Les [principes et limites de la chaîne de preuves](../architecture/PREUVES-ET-LIMITES.md) expliquent pourquoi un contrôle technique de citation ne certifie pas à lui seul une réponse.
 
+## Exemple filmé : un document sélectionné mais non indexé
+
+La [seconde vidéo](../demonstrations/README.md#1-regarder-les-vidéos) montre un périmètre explicite, puis une recherche, une question simple, une question composée et une comparaison. Les quatre envois sont refusés avec `no_document_in_scope` : les documents importés n’ont pas d’index publié. Le message « Aucun document demandé n’est indexé et autorisé. » décrit ce prérequis manquant ; il n’est ni une réponse sur le contenu ni une abstention documentaire.
+
+![Le PDF est sélectionné comme périmètre, mais le panneau Analyse refuse la question car aucun document demandé n’est indexé et autorisé](../assets/demos/2026-12-06/question-non-indexee.png)
+
+*Capture réelle du 6 décembre 2026. Le moteur de réponse est absent de cette séance ; aucune génération, citation ou comparaison documentaire n’est qualifiée. [Saisies et portée des refus](../demonstrations/README.md#3-comprendre-le-refus-dune-question). Document : [source W3C](https://www.w3.org/WAI/WCAG22/working-examples/pdf-complex-table/complex-table.pdf), © 2023 W3C®, [licence 2023](https://www.w3.org/copyright/document-license-2023/).*
+
 ## Références
 
 [Périmètres de l’interface](../../apps/web/src/components/scope-control.tsx), [modes, historique et citations](../../apps/web/src/components/analysis-panel.tsx), [statuts](../../apps/web/src/lib/status.ts), [référence API](../interfaces/API.md), [protocole de qualification](../../RAG_Local_Agents/QUALIFICATION.md).

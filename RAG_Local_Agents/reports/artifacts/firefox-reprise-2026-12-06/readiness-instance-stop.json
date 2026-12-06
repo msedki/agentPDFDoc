@@ -1,0 +1,48 @@
+{
+  "started_epoch": 1796598444.5483143,
+  "mode": "real_api_qdrant_missing_ollama",
+  "not_i7_native_recipe": true,
+  "profile_sha256": "3f0f04cfa1e146618b4c0d92b99bab728acfa66ac37329dd5632aff38943c143",
+  "models_substituted": false,
+  "resource_budgets_changed": false,
+  "available_mib_before": 2570.01171875,
+  "children": {
+    "qdrant": {
+      "pid": 13,
+      "command": [
+        "<repo>/.runtime/bin/qdrant-1.19.1/qdrant",
+        "--config-path",
+        "<repo>/.runtime/qa/reprise-2026-12-06/mobile-followup/instance/control/qdrant.yaml",
+        "--disable-telemetry"
+      ]
+    },
+    "api": {
+      "pid": 41,
+      "command": [
+        "<repo>/.venv/bin/python",
+        "-m",
+        "services.runtime.api_entry"
+      ]
+    }
+  },
+  "stop_results": [
+    {
+      "service": "api",
+      "returncode": 0,
+      "forced_kill": false,
+      "exited": true
+    },
+    {
+      "service": "qdrant",
+      "returncode": 0,
+      "forced_kill": false,
+      "exited": true
+    }
+  ],
+  "listeners_closed": {
+    "18875": true,
+    "16345": true
+  },
+  "ended_epoch": 1796598467.919813,
+  "available_mib_after": 2499.40234375
+}

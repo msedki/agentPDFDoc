@@ -1,0 +1,31 @@
+{
+  "status": "published_verified",
+  "date_utc": "2026-12-06",
+  "repository": "msedki/agentPDFDoc",
+  "branch": "enhanced_version",
+  "parent": "9930d5b434ad23c9f6b2b3e16ce36fda7f0c417c",
+  "local_commit": "91b794bb4b8d08d3804d631d8c9541a47aed39cd",
+  "remote_commit": "18ca5f9b4469a5d379a5c73ba4d3d8e7fe586153",
+  "tree": "76f27f6ee20d87334a1939049aa4797b1e507801",
+  "author_local": "MOHAMED SEDKI <mohamed.sedki@live.fr>",
+  "remote_metadata": "msedki via authorized GitHub connector",
+  "force": false,
+  "files": [
+    "README.md",
+    "docs/README.md",
+    "docs/architecture/PREUVES-ET-LIMITES.md",
+    "docs/archives/README-avant-reorganisation.md",
+    "docs/archives/README.md",
+    "docs/guides/PRISE-EN-MAIN.md",
+    "docs/modop/IMPORTER-ET-INDEXER.md",
+    "docs/modop/INTERROGER-ET-VERIFIER.md",
+    "docs/modop/LIMITES-ET-REPRISE.md"
+  ],
+  "checks": {
+    "relative_links": 1794,
+    "document_checks": 7,
+    "svg": 5,
+    "document_tests": 64
+  },
+  "qualification": "Documentation checked; global native qualification not claimed"
+}

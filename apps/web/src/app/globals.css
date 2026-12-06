@@ -114,7 +114,8 @@ kbd { display: inline-block; min-width: 20px; padding: 0 4px; border: 1px solid 
 .generation-help-text { position: absolute; z-index: 24; top: calc(100% + 4px); right: 0; width: min(360px, calc(100vw - 32px)); margin: 0; padding: 12px 16px; background: hsl(var(--popover)); color: hsl(var(--popover-foreground)); border: 1px solid hsl(var(--border)); border-radius: var(--radius); box-shadow: var(--elevation-2); font-size: 12px; line-height: 1.5; }
 .context-message { flex: 1 1 320px; display: flex; align-items: flex-start; gap: 8px; min-width: 0; max-height: 64px; overflow: auto; margin: 0; padding: 4px 8px; border-radius: var(--radius-small); font-size: 12px; line-height: 1.5; }
 .context-message > svg { flex: none; margin-top: 2px; }
-.readiness-notice, .generation-notice { background: hsl(var(--warning-muted)); color: hsl(var(--warning)); }
+/* Les consignes d'état doivent rester entièrement visibles, y compris sur mobile. */
+.readiness-notice, .generation-notice { max-height: none; background: hsl(var(--warning-muted)); color: hsl(var(--warning)); }
 .workspace-error { background: hsl(var(--destructive-muted)); color: hsl(var(--destructive)); }
 .workspace-error span { flex: 1; overflow-wrap: anywhere; }
 .workspace-error button { display: grid; place-items: center; flex: none; padding: 4px; border: 0; border-radius: var(--radius-small); background: none; color: inherit; }

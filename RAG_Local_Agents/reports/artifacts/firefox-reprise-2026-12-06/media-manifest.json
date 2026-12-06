@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "media": [
+    {
+      "path": "docs/assets/demos/2026-12-06/01-import-lecture.fr.srt",
+      "bytes": 823,
+      "sha256": "a37d026c279f9521ed7b99458f9eba41c340ce9523db70aa432e3d3e56abbe86",
+      "capture": "recordings_22_48"
+    },
+    {
+      "path": "docs/assets/demos/2026-12-06/01-import-lecture.mp4",
+      "bytes": 1213082,
+      "sha256": "beccfc31ae8ffa2c1c7ca4ff7686f2f8d3323ecadcdb46efa1fc6d7d3b4947fe",
+      "capture": "recordings_22_48"
+    },
+    {
+      "path": "docs/assets/demos/2026-12-06/02-perimetre-et-refus.fr.srt",
+      "bytes": 1048,
+      "sha256": "9a18a3089b46f027a0f3f462d8d08e95916a6d18e9f6a90ba2ae162a7fb5f9ed",
+      "capture": "recordings_22_48"
+    },
+    {
+      "path": "docs/assets/demos/2026-12-06/02-perimetre-et-refus.mp4",
+      "bytes": 1655821,
+      "sha256": "62f4fc6ac6cb87d7c9664847d1cd20a14f32e2e1ce7def8133ca42a058e0c9c4",
+      "capture": "recordings_22_48"
+    },
+    {
+      "path": "docs/assets/demos/2026-12-06/atelier-1366-corrige.png",
+      "bytes": 176887,
+      "sha256": "b1f9694d983f91f36607a253718f14b26f148d7004ab25902b6439e5422910aa",
+      "capture": "readiness_followup_23_07"
+    },
+    {
+      "path": "docs/assets/demos/2026-12-06/atelier-1366.png",
+      "bytes": 168558,
+      "sha256": "44ec18a018c53fcadab6a7b615f8124e10deb62c5d8040e3e76874ca9b709873",
+      "capture": "recordings_22_48"
+    },
+    {
+      "path": "docs/assets/demos/2026-12-06/atelier-1920-corrige.png",
+      "bytes": 216529,
+      "sha256": "33ebee8a0dea082b216dce1d14eb8d5851ff9191e11c7627a010f64ece390701",
+      "capture": "readiness_followup_23_07"
+    },
+    {
+      "path": "docs/assets/demos/2026-12-06/atelier-1920.png",
+      "bytes": 208984,
+      "sha256": "88ce690efcbdc68fc87785fbdee48dcbcd44a0da2957ff1f033b9147ad09f339",
+      "capture": "recordings_22_48"
+    },
+    {
+      "path": "docs/assets/demos/2026-12-06/atelier-320-corrige.png",
+      "bytes": 61846,
+      "sha256": "346629c3c7623270686892cba6947ff9926a93c8ff87eb975990363a52958dd8",
+      "capture": "readiness_followup_23_07"
+    },
+    {
+      "path": "docs/assets/demos/2026-12-06/atelier-390-corrige.png",
+      "bytes": 80467,
+      "sha256": "4dd839adb2d1ad163ac62548a4c126dd3df6898d0672bdc675871d4333db979c",
+      "capture": "readiness_followup_23_07"
+    },
+    {
+      "path": "docs/assets/demos/2026-12-06/atelier-390.png",
+      "bytes": 76709,
+      "sha256": "a0123574446b280eecb5701847e963ba2aac5a3e786c7bc817dbf68c086a723f",
+      "capture": "recordings_22_48"
+    },
+    {
+      "path": "docs/assets/demos/2026-12-06/atelier-940-corrige.png",
+      "bytes": 100152,
+      "sha256": "c392ed4f6ae34d0d1fa6d823c8c327ce08b0b9d1036dc96e7b39d76383ad2337",
+      "capture": "readiness_followup_23_07"
+    },
+    {
+      "path": "docs/assets/demos/2026-12-06/atelier-940.png",
+      "bytes": 98842,
+      "sha256": "6118aa2849dde1c5dbd790aa06b73b1aac9d0cc4e1f0b5441fc1ae493d00d70c",
+      "capture": "recordings_22_48"
+    },
+    {
+      "path": "docs/assets/demos/2026-12-06/documents/w3c-complex-table.pdf",
+      "bytes": 132046,
+      "sha256": "c0bd0fc65103f2528e2fd6ece4c2529cce9dbbbdc0d333dc0d7e538550cd46c7",
+      "capture": "originals_and_provenance"
+    },
+    {
+      "path": "docs/assets/demos/2026-12-06/documents/w3c-table-header-row.docx",
+      "bytes": 14182,
+      "sha256": "9dd91304d70c43b66c6acade15d29c32c38eebd0ed8414dfe59d5eb9c0db7b16",
+      "capture": "originals_and_provenance"
+    },
+    {
+      "path": "docs/assets/demos/2026-12-06/erreur-ingestion.png",
+      "bytes": 148819,
+      "sha256": "95e94d9d9fa9ba910e664d7d770dd172b4115b9c629c710db6a54cdb8f3d83c7",
+      "capture": "recordings_22_48"
+    },
+    {
+      "path": "docs/assets/demos/2026-12-06/lecture-tableau.png",
+      "bytes": 162745,
+      "sha256": "8e08774106e8163a3e89220fe96bd2ea97bdfb430fca6fbf1243a38e1840adf5",
+      "capture": "recordings_22_48"
+    },
+    {
+      "path": "docs/assets/demos/2026-12-06/question-non-indexee.png",
+      "bytes": 174435,
+      "sha256": "6b41ac74c3b7b8a708f05597e82bad6cfa7dc6d539556e445a481ab01d334cb3",
+      "capture": "recordings_22_48"
+    },
+    {
+      "path": "docs/assets/demos/2026-12-06/sources.json",
+      "bytes": 1154,
+      "sha256": "63129e4598790ef99ba560d7b90fe8ddd5c2e98dda41d4282eb653761b617486",
+      "capture": "originals_and_provenance"
+    }
+  ],
+  "source_recordings": [
+    {
+      "name": "page@17976dfdc2fc2572f4fac255e23d139e.webm",
+      "bytes": 2389603,
+      "sha256": "ed4ab342d7142f138b5cae9ec208b3d022e9576acffed483dfe603b18cbcb7a7",
+      "distribution": "Encoded MP4 distributed; raw WebM is a local recording intermediate."
+    },
+    {
+      "name": "page@73aa8d1dcfbbb634d44843e1b26649d3.webm",
+      "bytes": 2666245,
+      "sha256": "1f120b8390752ce5da9dc3cf90e8a80e5a1a3d4621d946aaa9482d4e17c717d3",
+      "distribution": "Encoded MP4 distributed; raw WebM is a local recording intermediate."
+    }
+  ],
+  "encoding": "H.264, CRF22, original frame size retained at1366x768 with96px caption band; no cuts or speed changes.",
+  "visual_review": "Two captioned frames and desktop/mobile screenshots inspected by the integrator.",
+  "readiness_css_sha256": "01a84c6600fb7c1109705715ef78fba4cf82603c7ee8ff2ee1d2fa49588560f9"
+}

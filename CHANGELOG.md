@@ -1,12 +1,30 @@
 # Journal des modifications
 
-**Rôle :** historique des changements du produit · **Propriétaire :** intégration et documentation · **Statut :** Vivant · **Référence :** sources Office publiées `57f7f0a` du 10/10/2026, chaîne DEV native Linux aarch64 vérifiée, réserves de qualification maintenues · Correctif POSIX publié et kit CPU recetté : `22fd828` ; historique des questions C05 sur base `16690eb` et sources locales gelées, API/lecteurs natifs Linux aarch64 et conservation vérifiés le 10 octobre, revue indépendante finale acquise `520fe2a4` · Sources C05 publiées `4cb1a2a` ; livraison du kit CPU `52abb94b` vérifiée avec récupération distincte et réserve du broker initial · Sources publiées `f14d87a`, livraison et froid C07 partiel réels, entretien terminé le 11 octobre · **Mis à jour :** 2026-11-10 (UTC) · **Source de vérité :** ce fichier pour les changements notables ; PLAN et journal pour l’avancement et les preuves · **Remplace :** aucun document
+**Rôle :** historique des changements du produit · **Propriétaire :** intégration et documentation · **Statut :** Vivant · **Référence :** sources Office publiées `57f7f0a` du 10/10/2026, chaîne DEV native Linux aarch64 vérifiée, réserves de qualification maintenues · Correctif POSIX publié et kit CPU recetté : `22fd828` ; historique des questions C05 sur base `16690eb` et sources locales gelées, API/lecteurs natifs Linux aarch64 et conservation vérifiés le 10 octobre, revue indépendante finale acquise `520fe2a4` · Sources C05 publiées `4cb1a2a` ; livraison du kit CPU `52abb94b` vérifiée avec récupération distincte et réserve du broker initial · Sources publiées `f14d87a`, livraison et froid C07 partiel réels, entretien terminé le 11 octobre · **Mis à jour :** 2026-12-06 (UTC) · **Source de vérité :** ce fichier pour les changements notables ; PLAN et journal pour l’avancement et les preuves · **Remplace :** aucun document
 
 Changements notables du poste documentaire local, au format [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) rédigé en français (Ajouté, Modifié, Corrigé, Sécurité). Version déclarée du projet : `0.1.0`, identique dans [`pyproject.toml`](pyproject.toml) et [`apps/web/package.json`](apps/web/package.json) ; aucune version n'est publiée et le dépôt ne porte aucune étiquette Git, si bien que tout relève de la section [Non publié].
 
 Chaque entrée décrit un résultat observable, suivi du commit qui l'introduit et d'un lien vers sa preuve. Les états intermédiaires, échecs et reprises restent dans le [plan](RAG_Local_Agents/PLAN.md) et le [journal](RAG_Local_Agents/journal/README.md). Ce fichier est distinct du [registre des corrections de la baseline documentaire V2.1](RAG_Local_Agents/CHANGELOG.md).
 
 ## [Non publié]
+
+### I7 — propriétés demandées et conditions numériques, 6 décembre 2026
+
+Le commit [8b27a86](https://github.com/msedki/agentPDFDoc/commit/8b27a86f58bdb581db2529a8b9e189a5999f6006)
+applique les propriétés, rôles et bornes à la grandeur demandée, sans raccourcir
+les citations. Les noms complets des conditions et la casse des symboles
+opaques sont conservés. Une exception d’une autre variable n’est écartée que
+si sa disjonction est effectivement établie. La garde d’exclusion conserve
+une autorité unique, également atteinte par l’ablation de contrôle.
+
+- 592 régressions ciblées réussies ; matrice de développement 11/26 → 26/26.
+- Revue indépendante et échecs intermédiaires conservés dans le
+  [rapport DEV](RAG_Local_Agents/reports/trust-i7-development-2026-12-06.md)
+  et sa [revue](RAG_Local_Agents/reports/trust-i7-independent-review-2026-12-06.md).
+- README et références réorganisés, historiques archivés intégralement,
+  guides et MODOP reliés à une navigation documentaire cohérente.
+- Les validations globales, recettes natives et résultats réservés restent
+  des preuves séparées ; aucun résultat I6 n’est réécrit.
 
 ### I6 — diagnostics et registre rendu, 10 novembre 2026
 

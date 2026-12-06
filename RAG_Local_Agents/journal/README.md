@@ -1,8 +1,12 @@
 # Journal des travaux
 
-**Rôle :** index chronologique des exécutions et points de reprise · **Propriétaire :** intégration du chantier · **Statut :** Vivant · **Référence :** produits publiés `5204d2e` et `aabb9808`, recette native R27 exécutée avec réserve du bureau ; chantier EV4B sur `enhanced_version` · **Mis à jour :** 2026-11-10 (UTC) · **Source de vérité :** chaque journal pour les faits ; [PLAN.md](../PLAN.md) pour les actions
+**Rôle :** index chronologique des exécutions et points de reprise · **Propriétaire :** intégration du chantier · **Statut :** Vivant · **Référence :** produits publiés `5204d2e` et `aabb9808`, recette native R27 exécutée avec réserve du bureau ; chantier EV4B sur `enhanced_version` · **Mis à jour :** 2026-12-06 (UTC) · **Source de vérité :** chaque journal pour les faits ; [PLAN.md](../PLAN.md) pour les actions
 
 Dates et heures en UTC. Le suivi canonique des actions demeure dans [PLAN.md](../PLAN.md).
+
+[Reprise I7 et documentation, 6 décembre](2026-12-06.md) : référence vérifiée,
+correctif et revue contradictoire, final réservé conservé, contrôles logiciels,
+Firefox réel en mode dégradé, vidéos et publications distinctes.
 
 [Clôture I6R-06 et nouveau lot I7, 10 novembre](2026-11-10.md) : code publié,
 5 480 tests portables PASS, final 47/48 avec un écart préexistant conservé,

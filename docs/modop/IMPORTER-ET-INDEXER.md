@@ -35,6 +35,14 @@ Un fichier identique peut être reconnu. Si le résultat propose une reprise, re
 
 Les libellés exacts et leur portée sont définis dans [les états de l’interface](../../apps/web/src/lib/status.ts). Le **Suivi** distingue une extraction terminée d’un travail remplacé par un traitement plus récent.
 
+## Exemple filmé : lire un original non indexé
+
+La [première vidéo](../demonstrations/README.md#1-regarder-les-vidéos) montre le transfert de deux fichiers publics PDF/DOCX, puis la lecture du PDF avec zoom et rotation. Le service accepte les originaux, mais le Suivi rapporte ensuite un échec de contrôle du runtime avant ingestion. Le document reste visible et non indexé ; aucune extraction ni publication réussie n’est démontrée.
+
+![Le tableau du PDF original est lisible alors que les documents sont en erreur et que l’extraction n’est pas publiée](../assets/demos/2026-12-06/lecture-tableau.png)
+
+*Capture réelle du 6 décembre 2026. La structure visible appartient à l’original ; sa présence à l’écran ne valide pas les cellules extraites. [Conditions de la démonstration](../demonstrations/README.md#5-conditions-et-portée-des-observations). Document : [source W3C](https://www.w3.org/WAI/WCAG22/working-examples/pdf-complex-table/complex-table.pdf), © 2023 W3C®, [licence 2023](https://www.w3.org/copyright/document-license-2023/).*
+
 ## Examiner une extraction partielle
 
 1. Ouvrir le document et ses avertissements. Repérer les pages, régions ou unités non traitées.

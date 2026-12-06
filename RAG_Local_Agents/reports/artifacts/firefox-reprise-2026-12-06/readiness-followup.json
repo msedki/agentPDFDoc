@@ -1,0 +1,95 @@
+{
+  "started_utc": "2026-12-06T23:07:28.625Z",
+  "browser": "155.0",
+  "route_interceptions": 0,
+  "page_errors": [],
+  "external_requests": [],
+  "checks": [
+    {
+      "width": 1366,
+      "height": 768,
+      "passed": true,
+      "client_height": 62,
+      "scroll_height": 62,
+      "client_width": 560,
+      "scroll_width": 560,
+      "document_width": 1366,
+      "document_scroll_width": 1366,
+      "text": "Préparation du poste incomplète : Modèle de réponse indisponible. Les recherches et les questions qui en dépendent échouent tant que ces composants ne sont pas prêts. La commande ./rag.sh doctor détaille chaque contrôle ; l'état est relu toutes les 10 secondes.",
+      "screenshot": ".runtime/qa/reprise-2026-12-06/mobile-followup/atelier-1366-corrige.png"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "passed": true,
+      "client_height": 44,
+      "scroll_height": 44,
+      "client_width": 1114,
+      "scroll_width": 1114,
+      "document_width": 1920,
+      "document_scroll_width": 1920,
+      "text": "Préparation du poste incomplète : Modèle de réponse indisponible. Les recherches et les questions qui en dépendent échouent tant que ces composants ne sont pas prêts. La commande ./rag.sh doctor détaille chaque contrôle ; l'état est relu toutes les 10 secondes.",
+      "screenshot": ".runtime/qa/reprise-2026-12-06/mobile-followup/atelier-1920-corrige.png"
+    },
+    {
+      "width": 940,
+      "height": 760,
+      "passed": true,
+      "client_height": 62,
+      "scroll_height": 62,
+      "client_width": 526,
+      "scroll_width": 526,
+      "document_width": 940,
+      "document_scroll_width": 940,
+      "text": "Préparation du poste incomplète : Modèle de réponse indisponible. Les recherches et les questions qui en dépendent échouent tant que ces composants ne sont pas prêts. La commande ./rag.sh doctor détaille chaque contrôle ; l'état est relu toutes les 10 secondes.",
+      "screenshot": ".runtime/qa/reprise-2026-12-06/mobile-followup/atelier-940-corrige.png"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "passed": true,
+      "client_height": 98,
+      "scroll_height": 98,
+      "client_width": 358,
+      "scroll_width": 358,
+      "document_width": 390,
+      "document_scroll_width": 390,
+      "text": "Préparation du poste incomplète : Modèle de réponse indisponible. Les recherches et les questions qui en dépendent échouent tant que ces composants ne sont pas prêts. La commande ./rag.sh doctor détaille chaque contrôle ; l'état est relu toutes les 10 secondes.",
+      "screenshot": ".runtime/qa/reprise-2026-12-06/mobile-followup/atelier-390-corrige.png"
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "passed": true,
+      "client_height": 116,
+      "scroll_height": 116,
+      "client_width": 288,
+      "scroll_width": 288,
+      "document_width": 320,
+      "document_scroll_width": 320,
+      "text": "Préparation du poste incomplète : Modèle de réponse indisponible. Les recherches et les questions qui en dépendent échouent tant que ces composants ne sont pas prêts. La commande ./rag.sh doctor détaille chaque contrôle ; l'état est relu toutes les 10 secondes.",
+      "screenshot": ".runtime/qa/reprise-2026-12-06/mobile-followup/atelier-320-corrige.png"
+    }
+  ],
+  "zoom_and_rotation": {
+    "passed": true,
+    "before": {
+      "width": 597,
+      "height": 773
+    },
+    "zoomed": {
+      "width": 747,
+      "height": 966
+    },
+    "rotated": {
+      "width": 597,
+      "height": 461
+    },
+    "restored": {
+      "width": 597,
+      "height": 773
+    }
+  },
+  "status": "passed",
+  "ended_utc": "2026-12-06T23:07:31.322Z"
+}
