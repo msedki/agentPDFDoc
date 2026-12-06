@@ -77,6 +77,12 @@ La voie Office est décrite dans l’architecture ; le schéma d’ingestion rep
 |---|---|---|---|
 | [Archives et bilans](archives/README.md) | Navigation vers les rapports historiques conservés | Stabilisé | Rapports et journal d’origine |
 | [Ancien README](archives/README-avant-reorganisation.md) | Point d’entrée antérieur, bilans retirés du README courant et empreinte d’origine | Historique | README de `9930d5b`, liens adaptés au classement |
+| [Ancienne architecture](archives/ARCHITECTURE-avant-reorganisation.md) | Référence technique et bilans avant réorganisation | Historique | Document de `18ca5f9b`, liens adaptés |
+| [Ancien déploiement](archives/DEPLOIEMENT-avant-reorganisation.md) | Procédures et recettes de distribution avant réorganisation | Historique | Document de `18ca5f9b`, liens adaptés |
+| [Ancienne exploitation](archives/EXPLOITATION-avant-reorganisation.md) | Procédures et résultats d’exploitation avant réorganisation | Historique | Document de `18ca5f9b`, liens adaptés |
+| [Ancien dépannage](archives/DEPANNAGE-avant-reorganisation.md) | Diagnostics et limites historiques avant réorganisation | Historique | Document de `18ca5f9b`, liens adaptés |
+| [Ancienne API](archives/API-avant-reorganisation.md) | Contrats et compléments datés avant réorganisation | Historique | Document de `18ca5f9b`, liens adaptés |
+| [Anciennes spécifications](archives/SPECIFICATIONS-avant-reorganisation.md) | Règles métier et critères avant réorganisation | Historique | Document de `18ca5f9b`, liens adaptés |
 
 ## Règle vivant, stabilisé, généré, historique
 
