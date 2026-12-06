@@ -85,15 +85,19 @@ def test_exact_values_remain_usable_and_other_quantity_bounds_are_not_transferre
     assert cat.deterministic_plan() is not None
 
 
-@pytest.mark.parametrize("text", [
-    "Output current is 8 mA at TA = 25 °C.",
-    "Output current is 8 mA when TA = 25 °C.",
-    "Output current is 8 mA at TA = 25 °C, except at VDD = 0 V.",
+@pytest.mark.parametrize(("text", "covered"), [
+    ("Output current is 8 mA at TA = 25 °C.", True),
+    ("Output current is 8 mA when TA = 25 °C.", True),
+    # TA alone cannot prove that an exception about VDD is inapplicable.
+    ("Output current is 8 mA at TA = 25 °C, except at VDD = 0 V.", False),
 ])
-def test_positive_point_condition_remains_available(text):
+def test_positive_point_condition_remains_available(text, covered):
     assessment = AnswerContract("What output current at TA = 25 °C?", "question").assess([excerpt("R001", text)])
-    assert assessment["status"] == "covered"
-    assert assessment["matched_relations"][0]["values"] == ["8"]
+    assert (assessment["status"] == "covered") is covered
+    if covered:
+        assert assessment["matched_relations"][0]["values"] == ["8"]
+    else:
+        assert not assessment["matched_relations"]
 
 
 def test_point_metadata_for_a_negative_predicate_is_retained_for_literal_scope_checks():
@@ -148,12 +152,13 @@ def test_excluded_point_vetoes_an_identical_positive_point(excepted):
     assert text in result["text"]
 
 
-@pytest.mark.parametrize("excepted", ["TA = 85 °C", "TJ = 25 °C"])
-def test_distinct_explicit_exception_does_not_replace_the_positive_point(excepted):
+@pytest.mark.parametrize(("excepted", "covered"), [("TA = 85 °C", True), ("TJ = 25 °C", False)])
+def test_distinct_explicit_exception_needs_the_same_variable_to_establish_disjointness(excepted, covered):
     text = f"Output current is 8 mA at TA = 25 °C except at {excepted}."
     cat = catalogue("What output current at TA = 25 °C?", [excerpt("R001", text)])
-    result = render(cat)
-    assert result["answer_contract"]["status"] == "covered"
+    result = render(cat, ["R001"])
+    assert (result["answer_contract"]["status"] == "covered") is covered
+    assert bool(result["answer_contract"]["matched_relations"]) is covered
     assert text in result["text"]
 
 

@@ -1,0 +1,666 @@
+FFFFFFFFFFFFFFFF......FFFFFFFFFFFF                                       [100%]
+=================================== FAILURES ===================================
+_ test_only_the_requested_relation_is_admitted_without_shortening_its_quote[0-voltage-en] _
+
+quantity = 'voltage', properties = ('input', 'output')
+questions = ('What is the input voltage of AX920?', 'What is the output voltage of AX920?')
+text = 'The input voltage of AX920 is 4.1 V and the output voltage of AX920 is 8.3 V.'
+values = ('4.1', '8.3'), requested = 0
+
+    @pytest.mark.parametrize(("quantity", "properties", "questions", "text", "values"), PROPERTY_CASES)
+    @pytest.mark.parametrize("requested", [0, 1])
+    def test_only_the_requested_relation_is_admitted_without_shortening_its_quote(
+            quantity, properties, questions, text, values, requested):
+        references = [excerpt("R001", text)]
+        original = copy.deepcopy(references)
+        cat = catalogue(questions[requested], references)
+        before = cat.assess()
+        result = render(cat, ["R001"])
+        for assessment in (before, result["answer_contract"]):
+            assert assessment["status"] == "covered"
+>           fact, = assessment["matched_relations"]
+            ^^^^^
+E           ValueError: too many values to unpack (expected 1)
+
+tests/unit/test_i7_property_relations.py:77: ValueError
+_ test_only_the_requested_relation_is_admitted_without_shortening_its_quote[0-voltage-fr] _
+
+quantity = 'voltage', properties = ('input', 'output')
+questions = ('Quelle est la tension d’entrée du AX920 ?', 'Quelle est la tension de sortie du AX920 ?')
+text = 'La tension d’entrée du AX920 est de 4.1 V et la tension de sortie du AX920 est de 8.3 V.'
+values = ('4.1', '8.3'), requested = 0
+
+    @pytest.mark.parametrize(("quantity", "properties", "questions", "text", "values"), PROPERTY_CASES)
+    @pytest.mark.parametrize("requested", [0, 1])
+    def test_only_the_requested_relation_is_admitted_without_shortening_its_quote(
+            quantity, properties, questions, text, values, requested):
+        references = [excerpt("R001", text)]
+        original = copy.deepcopy(references)
+        cat = catalogue(questions[requested], references)
+        before = cat.assess()
+        result = render(cat, ["R001"])
+        for assessment in (before, result["answer_contract"]):
+            assert assessment["status"] == "covered"
+>           fact, = assessment["matched_relations"]
+            ^^^^^
+E           ValueError: too many values to unpack (expected 1)
+
+tests/unit/test_i7_property_relations.py:77: ValueError
+_ test_only_the_requested_relation_is_admitted_without_shortening_its_quote[0-current-en] _
+
+quantity = 'current', properties = ('input', 'output')
+questions = ('What is the input current of AX920?', 'What is the output current of AX920?')
+text = 'The input current of AX920 is 7 mA and the output current of AX920 is 19 mA.'
+values = ('7', '19'), requested = 0
+
+    @pytest.mark.parametrize(("quantity", "properties", "questions", "text", "values"), PROPERTY_CASES)
+    @pytest.mark.parametrize("requested", [0, 1])
+    def test_only_the_requested_relation_is_admitted_without_shortening_its_quote(
+            quantity, properties, questions, text, values, requested):
+        references = [excerpt("R001", text)]
+        original = copy.deepcopy(references)
+        cat = catalogue(questions[requested], references)
+        before = cat.assess()
+        result = render(cat, ["R001"])
+        for assessment in (before, result["answer_contract"]):
+            assert assessment["status"] == "covered"
+>           fact, = assessment["matched_relations"]
+            ^^^^^
+E           ValueError: too many values to unpack (expected 1)
+
+tests/unit/test_i7_property_relations.py:77: ValueError
+_ test_only_the_requested_relation_is_admitted_without_shortening_its_quote[0-current-fr] _
+
+quantity = 'current', properties = ('input', 'output')
+questions = ('Quel est le courant d’entrée du AX920 ?', 'Quel est le courant de sortie du AX920 ?')
+text = 'Le courant d’entrée du AX920 est de 7 mA et le courant de sortie du AX920 est de 19 mA.'
+values = ('7', '19'), requested = 0
+
+    @pytest.mark.parametrize(("quantity", "properties", "questions", "text", "values"), PROPERTY_CASES)
+    @pytest.mark.parametrize("requested", [0, 1])
+    def test_only_the_requested_relation_is_admitted_without_shortening_its_quote(
+            quantity, properties, questions, text, values, requested):
+        references = [excerpt("R001", text)]
+        original = copy.deepcopy(references)
+        cat = catalogue(questions[requested], references)
+        before = cat.assess()
+        result = render(cat, ["R001"])
+        for assessment in (before, result["answer_contract"]):
+            assert assessment["status"] == "covered"
+>           fact, = assessment["matched_relations"]
+            ^^^^^
+E           ValueError: too many values to unpack (expected 1)
+
+tests/unit/test_i7_property_relations.py:77: ValueError
+_ test_only_the_requested_relation_is_admitted_without_shortening_its_quote[0-temperature-en] _
+
+quantity = 'temperature', properties = ('ambient', 'junction')
+questions = ('What is the ambient temperature of AX920?', 'What is the junction temperature of AX920?')
+text = 'The ambient temperature of AX920 is 31 °C and the junction temperature of AX920 is 57 °C.'
+values = ('31', '57'), requested = 0
+
+    @pytest.mark.parametrize(("quantity", "properties", "questions", "text", "values"), PROPERTY_CASES)
+    @pytest.mark.parametrize("requested", [0, 1])
+    def test_only_the_requested_relation_is_admitted_without_shortening_its_quote(
+            quantity, properties, questions, text, values, requested):
+        references = [excerpt("R001", text)]
+        original = copy.deepcopy(references)
+        cat = catalogue(questions[requested], references)
+        before = cat.assess()
+        result = render(cat, ["R001"])
+        for assessment in (before, result["answer_contract"]):
+            assert assessment["status"] == "covered"
+>           fact, = assessment["matched_relations"]
+            ^^^^^
+E           ValueError: too many values to unpack (expected 1)
+
+tests/unit/test_i7_property_relations.py:77: ValueError
+_ test_only_the_requested_relation_is_admitted_without_shortening_its_quote[0-temperature-fr] _
+
+quantity = 'temperature', properties = ('ambient', 'junction')
+questions = ('Quelle est la température ambiante du AX920 ?', 'Quelle est la température de jonction du AX920 ?')
+text = 'La température ambiante du AX920 est de 31 °C et la température de jonction du AX920 est de 57 °C.'
+values = ('31', '57'), requested = 0
+
+    @pytest.mark.parametrize(("quantity", "properties", "questions", "text", "values"), PROPERTY_CASES)
+    @pytest.mark.parametrize("requested", [0, 1])
+    def test_only_the_requested_relation_is_admitted_without_shortening_its_quote(
+            quantity, properties, questions, text, values, requested):
+        references = [excerpt("R001", text)]
+        original = copy.deepcopy(references)
+        cat = catalogue(questions[requested], references)
+        before = cat.assess()
+        result = render(cat, ["R001"])
+        for assessment in (before, result["answer_contract"]):
+            assert assessment["status"] == "covered"
+>           fact, = assessment["matched_relations"]
+            ^^^^^
+E           ValueError: too many values to unpack (expected 1)
+
+tests/unit/test_i7_property_relations.py:77: ValueError
+_ test_only_the_requested_relation_is_admitted_without_shortening_its_quote[0-time-en] _
+
+quantity = 'time', properties = ('startup', 'conversion')
+questions = ('What is the startup time of AX920?', 'What is the conversion time of AX920?')
+text = 'The startup time of AX920 is 3 ms and the conversion time of AX920 is 9 ms.'
+values = ('3', '9'), requested = 0
+
+    @pytest.mark.parametrize(("quantity", "properties", "questions", "text", "values"), PROPERTY_CASES)
+    @pytest.mark.parametrize("requested", [0, 1])
+    def test_only_the_requested_relation_is_admitted_without_shortening_its_quote(
+            quantity, properties, questions, text, values, requested):
+        references = [excerpt("R001", text)]
+        original = copy.deepcopy(references)
+        cat = catalogue(questions[requested], references)
+        before = cat.assess()
+        result = render(cat, ["R001"])
+        for assessment in (before, result["answer_contract"]):
+            assert assessment["status"] == "covered"
+>           fact, = assessment["matched_relations"]
+            ^^^^^
+E           ValueError: too many values to unpack (expected 1)
+
+tests/unit/test_i7_property_relations.py:77: ValueError
+_ test_only_the_requested_relation_is_admitted_without_shortening_its_quote[0-time-fr] _
+
+quantity = 'time', properties = ('startup', 'conversion')
+questions = ('Quel est le temps de démarrage du AX920 ?', 'Quel est le temps de conversion du AX920 ?')
+text = 'Le temps de démarrage du AX920 est de 3 ms et le temps de conversion du AX920 est de 9 ms.'
+values = ('3', '9'), requested = 0
+
+    @pytest.mark.parametrize(("quantity", "properties", "questions", "text", "values"), PROPERTY_CASES)
+    @pytest.mark.parametrize("requested", [0, 1])
+    def test_only_the_requested_relation_is_admitted_without_shortening_its_quote(
+            quantity, properties, questions, text, values, requested):
+        references = [excerpt("R001", text)]
+        original = copy.deepcopy(references)
+        cat = catalogue(questions[requested], references)
+        before = cat.assess()
+        result = render(cat, ["R001"])
+        for assessment in (before, result["answer_contract"]):
+            assert assessment["status"] == "covered"
+>           fact, = assessment["matched_relations"]
+            ^^^^^
+E           ValueError: too many values to unpack (expected 1)
+
+tests/unit/test_i7_property_relations.py:77: ValueError
+_ test_only_the_requested_relation_is_admitted_without_shortening_its_quote[1-voltage-en] _
+
+quantity = 'voltage', properties = ('input', 'output')
+questions = ('What is the input voltage of AX920?', 'What is the output voltage of AX920?')
+text = 'The input voltage of AX920 is 4.1 V and the output voltage of AX920 is 8.3 V.'
+values = ('4.1', '8.3'), requested = 1
+
+    @pytest.mark.parametrize(("quantity", "properties", "questions", "text", "values"), PROPERTY_CASES)
+    @pytest.mark.parametrize("requested", [0, 1])
+    def test_only_the_requested_relation_is_admitted_without_shortening_its_quote(
+            quantity, properties, questions, text, values, requested):
+        references = [excerpt("R001", text)]
+        original = copy.deepcopy(references)
+        cat = catalogue(questions[requested], references)
+        before = cat.assess()
+        result = render(cat, ["R001"])
+        for assessment in (before, result["answer_contract"]):
+            assert assessment["status"] == "covered"
+>           fact, = assessment["matched_relations"]
+            ^^^^^
+E           ValueError: too many values to unpack (expected 1)
+
+tests/unit/test_i7_property_relations.py:77: ValueError
+_ test_only_the_requested_relation_is_admitted_without_shortening_its_quote[1-voltage-fr] _
+
+quantity = 'voltage', properties = ('input', 'output')
+questions = ('Quelle est la tension d’entrée du AX920 ?', 'Quelle est la tension de sortie du AX920 ?')
+text = 'La tension d’entrée du AX920 est de 4.1 V et la tension de sortie du AX920 est de 8.3 V.'
+values = ('4.1', '8.3'), requested = 1
+
+    @pytest.mark.parametrize(("quantity", "properties", "questions", "text", "values"), PROPERTY_CASES)
+    @pytest.mark.parametrize("requested", [0, 1])
+    def test_only_the_requested_relation_is_admitted_without_shortening_its_quote(
+            quantity, properties, questions, text, values, requested):
+        references = [excerpt("R001", text)]
+        original = copy.deepcopy(references)
+        cat = catalogue(questions[requested], references)
+        before = cat.assess()
+        result = render(cat, ["R001"])
+        for assessment in (before, result["answer_contract"]):
+            assert assessment["status"] == "covered"
+>           fact, = assessment["matched_relations"]
+            ^^^^^
+E           ValueError: too many values to unpack (expected 1)
+
+tests/unit/test_i7_property_relations.py:77: ValueError
+_ test_only_the_requested_relation_is_admitted_without_shortening_its_quote[1-current-en] _
+
+quantity = 'current', properties = ('input', 'output')
+questions = ('What is the input current of AX920?', 'What is the output current of AX920?')
+text = 'The input current of AX920 is 7 mA and the output current of AX920 is 19 mA.'
+values = ('7', '19'), requested = 1
+
+    @pytest.mark.parametrize(("quantity", "properties", "questions", "text", "values"), PROPERTY_CASES)
+    @pytest.mark.parametrize("requested", [0, 1])
+    def test_only_the_requested_relation_is_admitted_without_shortening_its_quote(
+            quantity, properties, questions, text, values, requested):
+        references = [excerpt("R001", text)]
+        original = copy.deepcopy(references)
+        cat = catalogue(questions[requested], references)
+        before = cat.assess()
+        result = render(cat, ["R001"])
+        for assessment in (before, result["answer_contract"]):
+            assert assessment["status"] == "covered"
+>           fact, = assessment["matched_relations"]
+            ^^^^^
+E           ValueError: too many values to unpack (expected 1)
+
+tests/unit/test_i7_property_relations.py:77: ValueError
+_ test_only_the_requested_relation_is_admitted_without_shortening_its_quote[1-current-fr] _
+
+quantity = 'current', properties = ('input', 'output')
+questions = ('Quel est le courant d’entrée du AX920 ?', 'Quel est le courant de sortie du AX920 ?')
+text = 'Le courant d’entrée du AX920 est de 7 mA et le courant de sortie du AX920 est de 19 mA.'
+values = ('7', '19'), requested = 1
+
+    @pytest.mark.parametrize(("quantity", "properties", "questions", "text", "values"), PROPERTY_CASES)
+    @pytest.mark.parametrize("requested", [0, 1])
+    def test_only_the_requested_relation_is_admitted_without_shortening_its_quote(
+            quantity, properties, questions, text, values, requested):
+        references = [excerpt("R001", text)]
+        original = copy.deepcopy(references)
+        cat = catalogue(questions[requested], references)
+        before = cat.assess()
+        result = render(cat, ["R001"])
+        for assessment in (before, result["answer_contract"]):
+            assert assessment["status"] == "covered"
+>           fact, = assessment["matched_relations"]
+            ^^^^^
+E           ValueError: too many values to unpack (expected 1)
+
+tests/unit/test_i7_property_relations.py:77: ValueError
+_ test_only_the_requested_relation_is_admitted_without_shortening_its_quote[1-temperature-en] _
+
+quantity = 'temperature', properties = ('ambient', 'junction')
+questions = ('What is the ambient temperature of AX920?', 'What is the junction temperature of AX920?')
+text = 'The ambient temperature of AX920 is 31 °C and the junction temperature of AX920 is 57 °C.'
+values = ('31', '57'), requested = 1
+
+    @pytest.mark.parametrize(("quantity", "properties", "questions", "text", "values"), PROPERTY_CASES)
+    @pytest.mark.parametrize("requested", [0, 1])
+    def test_only_the_requested_relation_is_admitted_without_shortening_its_quote(
+            quantity, properties, questions, text, values, requested):
+        references = [excerpt("R001", text)]
+        original = copy.deepcopy(references)
+        cat = catalogue(questions[requested], references)
+        before = cat.assess()
+        result = render(cat, ["R001"])
+        for assessment in (before, result["answer_contract"]):
+            assert assessment["status"] == "covered"
+>           fact, = assessment["matched_relations"]
+            ^^^^^
+E           ValueError: too many values to unpack (expected 1)
+
+tests/unit/test_i7_property_relations.py:77: ValueError
+_ test_only_the_requested_relation_is_admitted_without_shortening_its_quote[1-temperature-fr] _
+
+quantity = 'temperature', properties = ('ambient', 'junction')
+questions = ('Quelle est la température ambiante du AX920 ?', 'Quelle est la température de jonction du AX920 ?')
+text = 'La température ambiante du AX920 est de 31 °C et la température de jonction du AX920 est de 57 °C.'
+values = ('31', '57'), requested = 1
+
+    @pytest.mark.parametrize(("quantity", "properties", "questions", "text", "values"), PROPERTY_CASES)
+    @pytest.mark.parametrize("requested", [0, 1])
+    def test_only_the_requested_relation_is_admitted_without_shortening_its_quote(
+            quantity, properties, questions, text, values, requested):
+        references = [excerpt("R001", text)]
+        original = copy.deepcopy(references)
+        cat = catalogue(questions[requested], references)
+        before = cat.assess()
+        result = render(cat, ["R001"])
+        for assessment in (before, result["answer_contract"]):
+            assert assessment["status"] == "covered"
+>           fact, = assessment["matched_relations"]
+            ^^^^^
+E           ValueError: too many values to unpack (expected 1)
+
+tests/unit/test_i7_property_relations.py:77: ValueError
+_ test_only_the_requested_relation_is_admitted_without_shortening_its_quote[1-time-en] _
+
+quantity = 'time', properties = ('startup', 'conversion')
+questions = ('What is the startup time of AX920?', 'What is the conversion time of AX920?')
+text = 'The startup time of AX920 is 3 ms and the conversion time of AX920 is 9 ms.'
+values = ('3', '9'), requested = 1
+
+    @pytest.mark.parametrize(("quantity", "properties", "questions", "text", "values"), PROPERTY_CASES)
+    @pytest.mark.parametrize("requested", [0, 1])
+    def test_only_the_requested_relation_is_admitted_without_shortening_its_quote(
+            quantity, properties, questions, text, values, requested):
+        references = [excerpt("R001", text)]
+        original = copy.deepcopy(references)
+        cat = catalogue(questions[requested], references)
+        before = cat.assess()
+        result = render(cat, ["R001"])
+        for assessment in (before, result["answer_contract"]):
+            assert assessment["status"] == "covered"
+>           fact, = assessment["matched_relations"]
+            ^^^^^
+E           ValueError: too many values to unpack (expected 1)
+
+tests/unit/test_i7_property_relations.py:77: ValueError
+_ test_only_the_requested_relation_is_admitted_without_shortening_its_quote[1-time-fr] _
+
+quantity = 'time', properties = ('startup', 'conversion')
+questions = ('Quel est le temps de démarrage du AX920 ?', 'Quel est le temps de conversion du AX920 ?')
+text = 'Le temps de démarrage du AX920 est de 3 ms et le temps de conversion du AX920 est de 9 ms.'
+values = ('3', '9'), requested = 1
+
+    @pytest.mark.parametrize(("quantity", "properties", "questions", "text", "values"), PROPERTY_CASES)
+    @pytest.mark.parametrize("requested", [0, 1])
+    def test_only_the_requested_relation_is_admitted_without_shortening_its_quote(
+            quantity, properties, questions, text, values, requested):
+        references = [excerpt("R001", text)]
+        original = copy.deepcopy(references)
+        cat = catalogue(questions[requested], references)
+        before = cat.assess()
+        result = render(cat, ["R001"])
+        for assessment in (before, result["answer_contract"]):
+            assert assessment["status"] == "covered"
+>           fact, = assessment["matched_relations"]
+            ^^^^^
+E           ValueError: too many values to unpack (expected 1)
+
+tests/unit/test_i7_property_relations.py:77: ValueError
+_ test_compound_questions_bind_properties_to_their_own_quantities[What are the input voltage and output current of AX920?] _
+
+question = 'What are the input voltage and output current of AX920?'
+
+    @pytest.mark.parametrize("question", [
+        "What are the input voltage and output current of AX920?",
+        "What are the output current and input voltage of AX920?",
+        "Quels sont la tension d’entrée et le courant de sortie du AX920 ?",
+        "Quels sont le courant de sortie et la tension d’entrée du AX920 ?",
+    ])
+    def test_compound_questions_bind_properties_to_their_own_quantities(question):
+        voltage = "The input voltage of AX920 is 4.1 V and the output voltage of AX920 is 8.3 V."
+        current = "The input current of AX920 is 7 mA and the output current of AX920 is 19 mA."
+        cat = catalogue(question, [excerpt("R001", voltage + " " + current)])
+        assert cat.contract.kind == "composite"
+        result = render(cat, ["R001"])
+        assert result["answer_contract"]["status"] == "covered"
+>       assert {(fact["quantity"], fact["property"], tuple(fact["values"]))
+                for fact in result["answer_contract"]["matched_relations"]} == {
+            ("voltage", "input", ("4.1",)), ("current", "output", ("19",)),
+        }
+E       AssertionError: assert {('current', ...t', ('8.3',))} == {('current', ...t', ('4.1',))}
+E
+E         Extra items in the left set:
+E         ('voltage', 'output', ('8.3',))
+E         ('current', 'input', ('7',))
+E         Use -v to get more diff
+
+tests/unit/test_i7_property_relations.py:122: AssertionError
+_ test_compound_questions_bind_properties_to_their_own_quantities[What are the output current and input voltage of AX920?] _
+
+question = 'What are the output current and input voltage of AX920?'
+
+    @pytest.mark.parametrize("question", [
+        "What are the input voltage and output current of AX920?",
+        "What are the output current and input voltage of AX920?",
+        "Quels sont la tension d’entrée et le courant de sortie du AX920 ?",
+        "Quels sont le courant de sortie et la tension d’entrée du AX920 ?",
+    ])
+    def test_compound_questions_bind_properties_to_their_own_quantities(question):
+        voltage = "The input voltage of AX920 is 4.1 V and the output voltage of AX920 is 8.3 V."
+        current = "The input current of AX920 is 7 mA and the output current of AX920 is 19 mA."
+        cat = catalogue(question, [excerpt("R001", voltage + " " + current)])
+        assert cat.contract.kind == "composite"
+        result = render(cat, ["R001"])
+        assert result["answer_contract"]["status"] == "covered"
+>       assert {(fact["quantity"], fact["property"], tuple(fact["values"]))
+                for fact in result["answer_contract"]["matched_relations"]} == {
+            ("voltage", "input", ("4.1",)), ("current", "output", ("19",)),
+        }
+E       AssertionError: assert {('current', ...t', ('8.3',))} == {('current', ...t', ('4.1',))}
+E
+E         Extra items in the left set:
+E         ('voltage', 'output', ('8.3',))
+E         ('current', 'input', ('7',))
+E         Use -v to get more diff
+
+tests/unit/test_i7_property_relations.py:122: AssertionError
+_ test_compound_questions_bind_properties_to_their_own_quantities[Quels sont la tension d\u2019entr\xe9e et le courant de sortie du AX920 ?] _
+
+question = 'Quels sont la tension d’entrée et le courant de sortie du AX920 ?'
+
+    @pytest.mark.parametrize("question", [
+        "What are the input voltage and output current of AX920?",
+        "What are the output current and input voltage of AX920?",
+        "Quels sont la tension d’entrée et le courant de sortie du AX920 ?",
+        "Quels sont le courant de sortie et la tension d’entrée du AX920 ?",
+    ])
+    def test_compound_questions_bind_properties_to_their_own_quantities(question):
+        voltage = "The input voltage of AX920 is 4.1 V and the output voltage of AX920 is 8.3 V."
+        current = "The input current of AX920 is 7 mA and the output current of AX920 is 19 mA."
+        cat = catalogue(question, [excerpt("R001", voltage + " " + current)])
+        assert cat.contract.kind == "composite"
+        result = render(cat, ["R001"])
+        assert result["answer_contract"]["status"] == "covered"
+>       assert {(fact["quantity"], fact["property"], tuple(fact["values"]))
+                for fact in result["answer_contract"]["matched_relations"]} == {
+            ("voltage", "input", ("4.1",)), ("current", "output", ("19",)),
+        }
+E       AssertionError: assert {('current', ...t', ('8.3',))} == {('current', ...t', ('4.1',))}
+E
+E         Extra items in the left set:
+E         ('voltage', 'output', ('8.3',))
+E         ('current', 'input', ('7',))
+E         Use -v to get more diff
+
+tests/unit/test_i7_property_relations.py:122: AssertionError
+_ test_compound_questions_bind_properties_to_their_own_quantities[Quels sont le courant de sortie et la tension d\u2019entr\xe9e du AX920 ?] _
+
+question = 'Quels sont le courant de sortie et la tension d’entrée du AX920 ?'
+
+    @pytest.mark.parametrize("question", [
+        "What are the input voltage and output current of AX920?",
+        "What are the output current and input voltage of AX920?",
+        "Quels sont la tension d’entrée et le courant de sortie du AX920 ?",
+        "Quels sont le courant de sortie et la tension d’entrée du AX920 ?",
+    ])
+    def test_compound_questions_bind_properties_to_their_own_quantities(question):
+        voltage = "The input voltage of AX920 is 4.1 V and the output voltage of AX920 is 8.3 V."
+        current = "The input current of AX920 is 7 mA and the output current of AX920 is 19 mA."
+        cat = catalogue(question, [excerpt("R001", voltage + " " + current)])
+        assert cat.contract.kind == "composite"
+        result = render(cat, ["R001"])
+        assert result["answer_contract"]["status"] == "covered"
+>       assert {(fact["quantity"], fact["property"], tuple(fact["values"]))
+                for fact in result["answer_contract"]["matched_relations"]} == {
+            ("voltage", "input", ("4.1",)), ("current", "output", ("19",)),
+        }
+E       AssertionError: assert {('current', ...t', ('8.3',))} == {('current', ...t', ('4.1',))}
+E
+E         Extra items in the left set:
+E         ('voltage', 'output', ('8.3',))
+E         ('current', 'input', ('7',))
+E         Use -v to get more diff
+
+tests/unit/test_i7_property_relations.py:122: AssertionError
+__ test_a_generic_component_is_not_restricted_by_another_components_property ___
+
+    def test_a_generic_component_is_not_restricted_by_another_components_property():
+        text = ("The input voltage of AX920 is 4.1 V and the output voltage of AX920 is 8.3 V. "
+                "The input current of AX920 is 7 mA and the output current of AX920 is 19 mA.")
+        result = render(catalogue("What are the input voltage and the currents of AX920?", [excerpt("R001", text)]), ["R001"])
+        assert result["answer_contract"]["status"] == "covered"
+>       assert {(fact["quantity"], fact["property"]) for fact in result["answer_contract"]["matched_relations"]} == {
+            ("voltage", "input"), ("current", "input"), ("current", "output"),
+        }
+E       AssertionError: assert {('current', ...e', 'output')} == {('current', ...ge', 'input')}
+E
+E         Extra items in the left set:
+E         ('voltage', 'output')
+E         Use -v to get more diff
+
+tests/unit/test_i7_property_relations.py:135: AssertionError
+_ test_a_missing_or_ambiguous_requested_property_never_promotes_another_value[The output voltage of AX920 is 8.3 V.] _
+
+text = 'The output voltage of AX920 is 8.3 V.'
+
+    @pytest.mark.parametrize("text", [
+        "The output voltage of AX920 is 8.3 V.",
+        "The voltage of AX920 is 8.3 V.",
+        "The input or output voltage of AX920 is 8.3 V.",
+    ])
+    def test_a_missing_or_ambiguous_requested_property_never_promotes_another_value(text):
+        references = [excerpt("R001", text)]
+        original = copy.deepcopy(references)
+        cat = catalogue("What is the input voltage of AX920?", references)
+        for assessment in (cat.assess(), render(cat, ["R001"])["answer_contract"]):
+            assert assessment["status"] != "covered"
+>           assert not assessment["matched_relations"]
+E           AssertionError: assert not [{'reference_id': 'R001', 'reference_ids': ['R001'], 'document_id': 'document-1', 'source_ids': ['S001'], ...}]
+
+tests/unit/test_i7_property_relations.py:152: AssertionError
+_ test_a_missing_or_ambiguous_requested_property_never_promotes_another_value[The voltage of AX920 is 8.3 V.] _
+
+text = 'The voltage of AX920 is 8.3 V.'
+
+    @pytest.mark.parametrize("text", [
+        "The output voltage of AX920 is 8.3 V.",
+        "The voltage of AX920 is 8.3 V.",
+        "The input or output voltage of AX920 is 8.3 V.",
+    ])
+    def test_a_missing_or_ambiguous_requested_property_never_promotes_another_value(text):
+        references = [excerpt("R001", text)]
+        original = copy.deepcopy(references)
+        cat = catalogue("What is the input voltage of AX920?", references)
+        for assessment in (cat.assess(), render(cat, ["R001"])["answer_contract"]):
+            assert assessment["status"] != "covered"
+>           assert not assessment["matched_relations"]
+E           AssertionError: assert not [{'reference_id': 'R001', 'reference_ids': ['R001'], 'document_id': 'document-1', 'source_ids': ['S001'], ...}]
+
+tests/unit/test_i7_property_relations.py:152: AssertionError
+_ test_a_missing_or_ambiguous_requested_property_never_promotes_another_value[The input or output voltage of AX920 is 8.3 V.] _
+
+text = 'The input or output voltage of AX920 is 8.3 V.'
+
+    @pytest.mark.parametrize("text", [
+        "The output voltage of AX920 is 8.3 V.",
+        "The voltage of AX920 is 8.3 V.",
+        "The input or output voltage of AX920 is 8.3 V.",
+    ])
+    def test_a_missing_or_ambiguous_requested_property_never_promotes_another_value(text):
+        references = [excerpt("R001", text)]
+        original = copy.deepcopy(references)
+        cat = catalogue("What is the input voltage of AX920?", references)
+        for assessment in (cat.assess(), render(cat, ["R001"])["answer_contract"]):
+            assert assessment["status"] != "covered"
+>           assert not assessment["matched_relations"]
+E           AssertionError: assert not [{'reference_id': 'R001', 'reference_ids': ['R001'], 'document_id': 'document-1', 'source_ids': ['S001'], ...}]
+
+tests/unit/test_i7_property_relations.py:152: AssertionError
+_ test_a_denied_requested_property_stays_a_cited_limit[What is the input voltage of AX920?-The input voltage of AX920 is not 4.1 V and the output voltage of AX920 is 8.3 V.] _
+
+question = 'What is the input voltage of AX920?'
+text = 'The input voltage of AX920 is not 4.1 V and the output voltage of AX920 is 8.3 V.'
+
+    @pytest.mark.parametrize(("question", "text"), [
+        ("What is the input voltage of AX920?",
+         "The input voltage of AX920 is not 4.1 V and the output voltage of AX920 is 8.3 V."),
+        ("Quelle est la tension d’entrée du AX920 ?",
+         "La tension d’entrée du AX920 n’est pas de 4.1 V et la tension de sortie du AX920 est de 8.3 V."),
+    ])
+    def test_a_denied_requested_property_stays_a_cited_limit(question, text):
+        result = render(catalogue(question, [excerpt("R001", text)]), ["R001"])
+        assessment = result["answer_contract"]
+        assert assessment["status"] == "partial"
+>       assert not assessment["matched_relations"]
+E       AssertionError: assert not [{'reference_id': 'R001', 'reference_ids': ['R001'], 'document_id': 'document-1', 'source_ids': ['S001'], ...}]
+
+tests/unit/test_i7_property_relations.py:168: AssertionError
+_ test_a_denied_requested_property_stays_a_cited_limit[Quelle est la tension d\u2019entr\xe9e du AX920 ?-La tension d\u2019entr\xe9e du AX920 n\u2019est pas de 4.1 V et la tension de sortie du AX920 est de 8.3 V.] _
+
+question = 'Quelle est la tension d’entrée du AX920 ?'
+text = 'La tension d’entrée du AX920 n’est pas de 4.1 V et la tension de sortie du AX920 est de 8.3 V.'
+
+    @pytest.mark.parametrize(("question", "text"), [
+        ("What is the input voltage of AX920?",
+         "The input voltage of AX920 is not 4.1 V and the output voltage of AX920 is 8.3 V."),
+        ("Quelle est la tension d’entrée du AX920 ?",
+         "La tension d’entrée du AX920 n’est pas de 4.1 V et la tension de sortie du AX920 est de 8.3 V."),
+    ])
+    def test_a_denied_requested_property_stays_a_cited_limit(question, text):
+        result = render(catalogue(question, [excerpt("R001", text)]), ["R001"])
+        assessment = result["answer_contract"]
+        assert assessment["status"] == "partial"
+>       assert not assessment["matched_relations"]
+E       AssertionError: assert not [{'reference_id': 'R001', 'reference_ids': ['R001'], 'document_id': 'document-1', 'source_ids': ['S001'], ...}]
+
+tests/unit/test_i7_property_relations.py:168: AssertionError
+___ test_unrequested_values_do_not_enter_a_comparison_or_change_its_verdict ____
+
+    def test_unrequested_values_do_not_enter_a_comparison_or_change_its_verdict():
+        texts = [
+            "The nominal input voltage of AX920 is 4.1 V and the nominal output voltage of AX920 is 8.3 V.",
+            "The nominal input voltage of AX921 is 4.1 V and the nominal output voltage of AX921 is 12 V.",
+        ]
+        cat = catalogue("Compare the nominal input voltages of AX920 and AX921.", [
+            excerpt("R001", texts[0], document="first"), excerpt("R002", texts[1], document="second"),
+        ], mode="comparison")
+        result = render(cat, ["R001", "R002"], required_documents=["first", "second"])
+        assessment = result["answer_contract"]
+        assert assessment["status"] == "covered"
+>       assert len(assessment["matched_relations"]) == 2
+E       AssertionError: assert 4 == 2
+E        +  where 4 = len([{'reference_id': 'R001', 'reference_ids': ['R001'], 'document_id': 'first', 'source_ids': ['S001'], ...}, {'reference...002'], ...}, {'reference_id': 'R002', 'reference_ids': ['R002'], 'document_id': 'second', 'source_ids': ['S002'], ...}])
+
+tests/unit/test_i7_property_relations.py:188: AssertionError
+____ test_the_filter_preserves_conflicting_values_of_the_requested_property ____
+
+    def test_the_filter_preserves_conflicting_values_of_the_requested_property():
+        references = [
+            excerpt("R001", "The input voltage of AX920 is 4.1 V and the output voltage of AX920 is 8.3 V."),
+            excerpt("R002", "The input voltage of AX920 is 5.2 V and the output voltage of AX920 is 8.3 V."),
+        ]
+        result = render(catalogue("What is the input voltage of AX920?", references), ["R001"])
+        assessment = result["answer_contract"]
+        assert assessment["status"] == "conflict"
+>       assert {(fact["property"], tuple(fact["values"])) for fact in assessment["matched_relations"]} == {
+            ("input", ("4.1",)), ("input", ("5.2",)),
+        }
+E       AssertionError: assert {('input', ('...t', ('8.3',))} == {('input', ('...t', ('5.2',))}
+E
+E         Extra items in the left set:
+E         ('output', ('8.3',))
+E         Use -v to get more diff
+
+tests/unit/test_i7_property_relations.py:204: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/test_i7_property_relations.py::test_only_the_requested_relation_is_admitted_without_shortening_its_quote[0-voltage-en]
+FAILED tests/unit/test_i7_property_relations.py::test_only_the_requested_relation_is_admitted_without_shortening_its_quote[0-voltage-fr]
+FAILED tests/unit/test_i7_property_relations.py::test_only_the_requested_relation_is_admitted_without_shortening_its_quote[0-current-en]
+FAILED tests/unit/test_i7_property_relations.py::test_only_the_requested_relation_is_admitted_without_shortening_its_quote[0-current-fr]
+FAILED tests/unit/test_i7_property_relations.py::test_only_the_requested_relation_is_admitted_without_shortening_its_quote[0-temperature-en]
+FAILED tests/unit/test_i7_property_relations.py::test_only_the_requested_relation_is_admitted_without_shortening_its_quote[0-temperature-fr]
+FAILED tests/unit/test_i7_property_relations.py::test_only_the_requested_relation_is_admitted_without_shortening_its_quote[0-time-en]
+FAILED tests/unit/test_i7_property_relations.py::test_only_the_requested_relation_is_admitted_without_shortening_its_quote[0-time-fr]
+FAILED tests/unit/test_i7_property_relations.py::test_only_the_requested_relation_is_admitted_without_shortening_its_quote[1-voltage-en]
+FAILED tests/unit/test_i7_property_relations.py::test_only_the_requested_relation_is_admitted_without_shortening_its_quote[1-voltage-fr]
+FAILED tests/unit/test_i7_property_relations.py::test_only_the_requested_relation_is_admitted_without_shortening_its_quote[1-current-en]
+FAILED tests/unit/test_i7_property_relations.py::test_only_the_requested_relation_is_admitted_without_shortening_its_quote[1-current-fr]
+FAILED tests/unit/test_i7_property_relations.py::test_only_the_requested_relation_is_admitted_without_shortening_its_quote[1-temperature-en]
+FAILED tests/unit/test_i7_property_relations.py::test_only_the_requested_relation_is_admitted_without_shortening_its_quote[1-temperature-fr]
+FAILED tests/unit/test_i7_property_relations.py::test_only_the_requested_relation_is_admitted_without_shortening_its_quote[1-time-en]
+FAILED tests/unit/test_i7_property_relations.py::test_only_the_requested_relation_is_admitted_without_shortening_its_quote[1-time-fr]
+FAILED tests/unit/test_i7_property_relations.py::test_compound_questions_bind_properties_to_their_own_quantities[What are the input voltage and output current of AX920?]
+FAILED tests/unit/test_i7_property_relations.py::test_compound_questions_bind_properties_to_their_own_quantities[What are the output current and input voltage of AX920?]
+FAILED tests/unit/test_i7_property_relations.py::test_compound_questions_bind_properties_to_their_own_quantities[Quels sont la tension d\u2019entr\xe9e et le courant de sortie du AX920 ?]
+FAILED tests/unit/test_i7_property_relations.py::test_compound_questions_bind_properties_to_their_own_quantities[Quels sont le courant de sortie et la tension d\u2019entr\xe9e du AX920 ?]
+FAILED tests/unit/test_i7_property_relations.py::test_a_generic_component_is_not_restricted_by_another_components_property
+FAILED tests/unit/test_i7_property_relations.py::test_a_missing_or_ambiguous_requested_property_never_promotes_another_value[The output voltage of AX920 is 8.3 V.]
+FAILED tests/unit/test_i7_property_relations.py::test_a_missing_or_ambiguous_requested_property_never_promotes_another_value[The voltage of AX920 is 8.3 V.]
+FAILED tests/unit/test_i7_property_relations.py::test_a_missing_or_ambiguous_requested_property_never_promotes_another_value[The input or output voltage of AX920 is 8.3 V.]
+FAILED tests/unit/test_i7_property_relations.py::test_a_denied_requested_property_stays_a_cited_limit[What is the input voltage of AX920?-The input voltage of AX920 is not 4.1 V and the output voltage of AX920 is 8.3 V.]
+FAILED tests/unit/test_i7_property_relations.py::test_a_denied_requested_property_stays_a_cited_limit[Quelle est la tension d\u2019entr\xe9e du AX920 ?-La tension d\u2019entr\xe9e du AX920 n\u2019est pas de 4.1 V et la tension de sortie du AX920 est de 8.3 V.]
+FAILED tests/unit/test_i7_property_relations.py::test_unrequested_values_do_not_enter_a_comparison_or_change_its_verdict
+FAILED tests/unit/test_i7_property_relations.py::test_the_filter_preserves_conflicting_values_of_the_requested_property
+28 failed, 6 passed in 1.02s

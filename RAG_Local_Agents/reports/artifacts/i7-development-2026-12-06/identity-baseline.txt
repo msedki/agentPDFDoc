@@ -1,0 +1,492 @@
+............................................FF.FF.FF.FFFF..FFFFFFFFFFFF. [100%]
+=================================== FAILURES ===================================
+_ test_condition_names_cannot_collapse_distinct_input_and_output_currents[False-input-output] _
+
+requested = 'output', source = 'input', leading = False
+
+    @pytest.mark.parametrize("requested", ["input", "output"])
+    @pytest.mark.parametrize("source", ["input", "output", ""])
+    @pytest.mark.parametrize("leading", [False, True])
+    def test_condition_names_cannot_collapse_distinct_input_and_output_currents(requested, source, leading):
+        condition = f"at {requested} current = 17 mA"
+        question = (f"At {requested} current = 17 mA, what is the input voltage of AX920?" if leading else
+                    f"What is the input voltage of AX920 {condition}?")
+        source_condition = f"at {source + ' ' if source else ''}current = 17 mA"
+        text = (f"At {source + ' ' if source else ''}current = 17 mA, the input voltage of AX920 is 4.1 V." if leading else
+                f"The input voltage of AX920 is 4.1 V {source_condition}.")
+        cat = catalogue(question, [excerpt("R001", text)])
+        result = render(cat, ["R001"])
+        for assessment in (cat.assess(), result["answer_contract"]):
+>           assert (assessment["status"] == "covered") is (requested == source)
+E           AssertionError: assert ('covered' == 'covered'
+E
+E               covered) is ('output' == 'input'
+E
+E             - input
+E             + output)
+
+tests/unit/test_i7_property_relations.py:282: AssertionError
+_ test_condition_names_cannot_collapse_distinct_input_and_output_currents[False-output-input] _
+
+requested = 'input', source = 'output', leading = False
+
+    @pytest.mark.parametrize("requested", ["input", "output"])
+    @pytest.mark.parametrize("source", ["input", "output", ""])
+    @pytest.mark.parametrize("leading", [False, True])
+    def test_condition_names_cannot_collapse_distinct_input_and_output_currents(requested, source, leading):
+        condition = f"at {requested} current = 17 mA"
+        question = (f"At {requested} current = 17 mA, what is the input voltage of AX920?" if leading else
+                    f"What is the input voltage of AX920 {condition}?")
+        source_condition = f"at {source + ' ' if source else ''}current = 17 mA"
+        text = (f"At {source + ' ' if source else ''}current = 17 mA, the input voltage of AX920 is 4.1 V." if leading else
+                f"The input voltage of AX920 is 4.1 V {source_condition}.")
+        cat = catalogue(question, [excerpt("R001", text)])
+        result = render(cat, ["R001"])
+        for assessment in (cat.assess(), result["answer_contract"]):
+>           assert (assessment["status"] == "covered") is (requested == source)
+E           AssertionError: assert ('covered' == 'covered'
+E
+E               covered) is ('input' == 'output'
+E
+E             - output
+E             + input)
+
+tests/unit/test_i7_property_relations.py:282: AssertionError
+_ test_condition_names_cannot_collapse_distinct_input_and_output_currents[False--input] _
+
+requested = 'input', source = '', leading = False
+
+    @pytest.mark.parametrize("requested", ["input", "output"])
+    @pytest.mark.parametrize("source", ["input", "output", ""])
+    @pytest.mark.parametrize("leading", [False, True])
+    def test_condition_names_cannot_collapse_distinct_input_and_output_currents(requested, source, leading):
+        condition = f"at {requested} current = 17 mA"
+        question = (f"At {requested} current = 17 mA, what is the input voltage of AX920?" if leading else
+                    f"What is the input voltage of AX920 {condition}?")
+        source_condition = f"at {source + ' ' if source else ''}current = 17 mA"
+        text = (f"At {source + ' ' if source else ''}current = 17 mA, the input voltage of AX920 is 4.1 V." if leading else
+                f"The input voltage of AX920 is 4.1 V {source_condition}.")
+        cat = catalogue(question, [excerpt("R001", text)])
+        result = render(cat, ["R001"])
+        for assessment in (cat.assess(), result["answer_contract"]):
+>           assert (assessment["status"] == "covered") is (requested == source)
+E           AssertionError: assert ('covered' == 'covered'
+E
+E               covered) is ('input' == ''
+E
+E             + input)
+
+tests/unit/test_i7_property_relations.py:282: AssertionError
+_ test_condition_names_cannot_collapse_distinct_input_and_output_currents[False--output] _
+
+requested = 'output', source = '', leading = False
+
+    @pytest.mark.parametrize("requested", ["input", "output"])
+    @pytest.mark.parametrize("source", ["input", "output", ""])
+    @pytest.mark.parametrize("leading", [False, True])
+    def test_condition_names_cannot_collapse_distinct_input_and_output_currents(requested, source, leading):
+        condition = f"at {requested} current = 17 mA"
+        question = (f"At {requested} current = 17 mA, what is the input voltage of AX920?" if leading else
+                    f"What is the input voltage of AX920 {condition}?")
+        source_condition = f"at {source + ' ' if source else ''}current = 17 mA"
+        text = (f"At {source + ' ' if source else ''}current = 17 mA, the input voltage of AX920 is 4.1 V." if leading else
+                f"The input voltage of AX920 is 4.1 V {source_condition}.")
+        cat = catalogue(question, [excerpt("R001", text)])
+        result = render(cat, ["R001"])
+        for assessment in (cat.assess(), result["answer_contract"]):
+>           assert (assessment["status"] == "covered") is (requested == source)
+E           AssertionError: assert ('covered' == 'covered'
+E
+E               covered) is ('output' == ''
+E
+E             + output)
+
+tests/unit/test_i7_property_relations.py:282: AssertionError
+_ test_condition_names_cannot_collapse_distinct_input_and_output_currents[True-input-output] _
+
+requested = 'output', source = 'input', leading = True
+
+    @pytest.mark.parametrize("requested", ["input", "output"])
+    @pytest.mark.parametrize("source", ["input", "output", ""])
+    @pytest.mark.parametrize("leading", [False, True])
+    def test_condition_names_cannot_collapse_distinct_input_and_output_currents(requested, source, leading):
+        condition = f"at {requested} current = 17 mA"
+        question = (f"At {requested} current = 17 mA, what is the input voltage of AX920?" if leading else
+                    f"What is the input voltage of AX920 {condition}?")
+        source_condition = f"at {source + ' ' if source else ''}current = 17 mA"
+        text = (f"At {source + ' ' if source else ''}current = 17 mA, the input voltage of AX920 is 4.1 V." if leading else
+                f"The input voltage of AX920 is 4.1 V {source_condition}.")
+        cat = catalogue(question, [excerpt("R001", text)])
+        result = render(cat, ["R001"])
+        for assessment in (cat.assess(), result["answer_contract"]):
+>           assert (assessment["status"] == "covered") is (requested == source)
+E           AssertionError: assert ('covered' == 'covered'
+E
+E               covered) is ('output' == 'input'
+E
+E             - input
+E             + output)
+
+tests/unit/test_i7_property_relations.py:282: AssertionError
+_ test_condition_names_cannot_collapse_distinct_input_and_output_currents[True-output-input] _
+
+requested = 'input', source = 'output', leading = True
+
+    @pytest.mark.parametrize("requested", ["input", "output"])
+    @pytest.mark.parametrize("source", ["input", "output", ""])
+    @pytest.mark.parametrize("leading", [False, True])
+    def test_condition_names_cannot_collapse_distinct_input_and_output_currents(requested, source, leading):
+        condition = f"at {requested} current = 17 mA"
+        question = (f"At {requested} current = 17 mA, what is the input voltage of AX920?" if leading else
+                    f"What is the input voltage of AX920 {condition}?")
+        source_condition = f"at {source + ' ' if source else ''}current = 17 mA"
+        text = (f"At {source + ' ' if source else ''}current = 17 mA, the input voltage of AX920 is 4.1 V." if leading else
+                f"The input voltage of AX920 is 4.1 V {source_condition}.")
+        cat = catalogue(question, [excerpt("R001", text)])
+        result = render(cat, ["R001"])
+        for assessment in (cat.assess(), result["answer_contract"]):
+>           assert (assessment["status"] == "covered") is (requested == source)
+E           AssertionError: assert ('covered' == 'covered'
+E
+E               covered) is ('input' == 'output'
+E
+E             - output
+E             + input)
+
+tests/unit/test_i7_property_relations.py:282: AssertionError
+_ test_condition_names_cannot_collapse_distinct_input_and_output_currents[True--input] _
+
+requested = 'input', source = '', leading = True
+
+    @pytest.mark.parametrize("requested", ["input", "output"])
+    @pytest.mark.parametrize("source", ["input", "output", ""])
+    @pytest.mark.parametrize("leading", [False, True])
+    def test_condition_names_cannot_collapse_distinct_input_and_output_currents(requested, source, leading):
+        condition = f"at {requested} current = 17 mA"
+        question = (f"At {requested} current = 17 mA, what is the input voltage of AX920?" if leading else
+                    f"What is the input voltage of AX920 {condition}?")
+        source_condition = f"at {source + ' ' if source else ''}current = 17 mA"
+        text = (f"At {source + ' ' if source else ''}current = 17 mA, the input voltage of AX920 is 4.1 V." if leading else
+                f"The input voltage of AX920 is 4.1 V {source_condition}.")
+        cat = catalogue(question, [excerpt("R001", text)])
+        result = render(cat, ["R001"])
+        for assessment in (cat.assess(), result["answer_contract"]):
+>           assert (assessment["status"] == "covered") is (requested == source)
+E           AssertionError: assert ('covered' == 'covered'
+E
+E               covered) is ('input' == ''
+E
+E             + input)
+
+tests/unit/test_i7_property_relations.py:282: AssertionError
+_ test_condition_names_cannot_collapse_distinct_input_and_output_currents[True--output] _
+
+requested = 'output', source = '', leading = True
+
+    @pytest.mark.parametrize("requested", ["input", "output"])
+    @pytest.mark.parametrize("source", ["input", "output", ""])
+    @pytest.mark.parametrize("leading", [False, True])
+    def test_condition_names_cannot_collapse_distinct_input_and_output_currents(requested, source, leading):
+        condition = f"at {requested} current = 17 mA"
+        question = (f"At {requested} current = 17 mA, what is the input voltage of AX920?" if leading else
+                    f"What is the input voltage of AX920 {condition}?")
+        source_condition = f"at {source + ' ' if source else ''}current = 17 mA"
+        text = (f"At {source + ' ' if source else ''}current = 17 mA, the input voltage of AX920 is 4.1 V." if leading else
+                f"The input voltage of AX920 is 4.1 V {source_condition}.")
+        cat = catalogue(question, [excerpt("R001", text)])
+        result = render(cat, ["R001"])
+        for assessment in (cat.assess(), result["answer_contract"]):
+>           assert (assessment["status"] == "covered") is (requested == source)
+E           AssertionError: assert ('covered' == 'covered'
+E
+E               covered) is ('output' == ''
+E
+E             + output)
+
+tests/unit/test_i7_property_relations.py:282: AssertionError
+_ test_the_bound_in_a_condition_is_part_of_its_identity[maximum current-minimum current-False] _
+
+requested = 'maximum current', source = 'minimum current', covered = False
+
+    @pytest.mark.parametrize(("requested", "source", "covered"), [
+        ("maximum current", "minimum current", False),
+        ("minimum current", "maximum current", False),
+        ("maximum current", "maximum current", True),
+        ("minimum current", "minimum current", True),
+    ])
+    def test_the_bound_in_a_condition_is_part_of_its_identity(requested, source, covered):
+        question = f"What is the maximum input voltage of AX920 at {requested} = 17 mA?"
+        text = f"The maximum input voltage of AX920 is 4.1 V at {source} = 17 mA."
+        result = render(catalogue(question, [excerpt("R001", text)]), ["R001"])
+>       assert (result["answer_contract"]["status"] == "covered") is covered
+E       AssertionError: assert ('covered' == 'covered'
+E
+E           covered) is False
+
+tests/unit/test_i7_property_relations.py:300: AssertionError
+_ test_the_bound_in_a_condition_is_part_of_its_identity[minimum current-maximum current-False] _
+
+requested = 'minimum current', source = 'maximum current', covered = False
+
+    @pytest.mark.parametrize(("requested", "source", "covered"), [
+        ("maximum current", "minimum current", False),
+        ("minimum current", "maximum current", False),
+        ("maximum current", "maximum current", True),
+        ("minimum current", "minimum current", True),
+    ])
+    def test_the_bound_in_a_condition_is_part_of_its_identity(requested, source, covered):
+        question = f"What is the maximum input voltage of AX920 at {requested} = 17 mA?"
+        text = f"The maximum input voltage of AX920 is 4.1 V at {source} = 17 mA."
+        result = render(catalogue(question, [excerpt("R001", text)]), ["R001"])
+>       assert (result["answer_contract"]["status"] == "covered") is covered
+E       AssertionError: assert ('covered' == 'covered'
+E
+E           covered) is False
+
+tests/unit/test_i7_property_relations.py:300: AssertionError
+_ test_a_qualified_numeric_condition_keeps_its_exclusion[unless-output current] _
+
+name = 'output current', exclusion = 'unless'
+
+    @pytest.mark.parametrize("name", ["output current", "courant de sortie"])
+    @pytest.mark.parametrize("exclusion", ["unless", "except at", "à l’exception de"])
+    def test_a_qualified_numeric_condition_keeps_its_exclusion(name, exclusion):
+        text = f"The input voltage of AX920 is 4.1 V {exclusion} {name} = 17 mA."
+        cat = catalogue(f"What is the input voltage of AX920 at {name} = 17 mA?", [excerpt("R001", text)])
+        result = render(cat, ["R001"])
+>       assert not condition_measures(text)
+E       AssertionError: assert not [{'quantity': 'current', 'symbol': 'current', 'aliases': [], 'value': '0.017', ...}]
+E        +  where [{'quantity': 'current', 'symbol': 'current', 'aliases': [], 'value': '0.017', ...}] = condition_measures('The input voltage of AX920 is 4.1 V unless output current = 17 mA.')
+
+tests/unit/test_i7_property_relations.py:312: AssertionError
+_ test_a_qualified_numeric_condition_keeps_its_exclusion[unless-courant de sortie] _
+
+name = 'courant de sortie', exclusion = 'unless'
+
+    @pytest.mark.parametrize("name", ["output current", "courant de sortie"])
+    @pytest.mark.parametrize("exclusion", ["unless", "except at", "à l’exception de"])
+    def test_a_qualified_numeric_condition_keeps_its_exclusion(name, exclusion):
+        text = f"The input voltage of AX920 is 4.1 V {exclusion} {name} = 17 mA."
+        cat = catalogue(f"What is the input voltage of AX920 at {name} = 17 mA?", [excerpt("R001", text)])
+        result = render(cat, ["R001"])
+>       assert not condition_measures(text)
+E       AssertionError: assert not [{'quantity': 'current', 'symbol': 'sortie', 'aliases': [], 'value': '0.017', ...}]
+E        +  where [{'quantity': 'current', 'symbol': 'sortie', 'aliases': [], 'value': '0.017', ...}] = condition_measures('The input voltage of AX920 is 4.1 V unless courant de sortie = 17 mA.')
+
+tests/unit/test_i7_property_relations.py:312: AssertionError
+_ test_a_qualified_numeric_condition_keeps_its_exclusion[except at-output current] _
+
+name = 'output current', exclusion = 'except at'
+
+    @pytest.mark.parametrize("name", ["output current", "courant de sortie"])
+    @pytest.mark.parametrize("exclusion", ["unless", "except at", "à l’exception de"])
+    def test_a_qualified_numeric_condition_keeps_its_exclusion(name, exclusion):
+        text = f"The input voltage of AX920 is 4.1 V {exclusion} {name} = 17 mA."
+        cat = catalogue(f"What is the input voltage of AX920 at {name} = 17 mA?", [excerpt("R001", text)])
+        result = render(cat, ["R001"])
+>       assert not condition_measures(text)
+E       AssertionError: assert not [{'quantity': 'current', 'symbol': 'current', 'aliases': [], 'value': '0.017', ...}]
+E        +  where [{'quantity': 'current', 'symbol': 'current', 'aliases': [], 'value': '0.017', ...}] = condition_measures('The input voltage of AX920 is 4.1 V except at output current = 17 mA.')
+
+tests/unit/test_i7_property_relations.py:312: AssertionError
+_ test_a_qualified_numeric_condition_keeps_its_exclusion[except at-courant de sortie] _
+
+name = 'courant de sortie', exclusion = 'except at'
+
+    @pytest.mark.parametrize("name", ["output current", "courant de sortie"])
+    @pytest.mark.parametrize("exclusion", ["unless", "except at", "à l’exception de"])
+    def test_a_qualified_numeric_condition_keeps_its_exclusion(name, exclusion):
+        text = f"The input voltage of AX920 is 4.1 V {exclusion} {name} = 17 mA."
+        cat = catalogue(f"What is the input voltage of AX920 at {name} = 17 mA?", [excerpt("R001", text)])
+        result = render(cat, ["R001"])
+>       assert not condition_measures(text)
+E       AssertionError: assert not [{'quantity': 'current', 'symbol': 'sortie', 'aliases': [], 'value': '0.017', ...}]
+E        +  where [{'quantity': 'current', 'symbol': 'sortie', 'aliases': [], 'value': '0.017', ...}] = condition_measures('The input voltage of AX920 is 4.1 V except at courant de sortie = 17 mA.')
+
+tests/unit/test_i7_property_relations.py:312: AssertionError
+_ test_a_qualified_numeric_condition_keeps_its_exclusion[\xe0 l\u2019exception de-output current] _
+
+name = 'output current', exclusion = 'à l’exception de'
+
+    @pytest.mark.parametrize("name", ["output current", "courant de sortie"])
+    @pytest.mark.parametrize("exclusion", ["unless", "except at", "à l’exception de"])
+    def test_a_qualified_numeric_condition_keeps_its_exclusion(name, exclusion):
+        text = f"The input voltage of AX920 is 4.1 V {exclusion} {name} = 17 mA."
+        cat = catalogue(f"What is the input voltage of AX920 at {name} = 17 mA?", [excerpt("R001", text)])
+        result = render(cat, ["R001"])
+>       assert not condition_measures(text)
+E       AssertionError: assert not [{'quantity': 'current', 'symbol': 'current', 'aliases': [], 'value': '0.017', ...}]
+E        +  where [{'quantity': 'current', 'symbol': 'current', 'aliases': [], 'value': '0.017', ...}] = condition_measures('The input voltage of AX920 is 4.1 V à l’exception de output current = 17 mA.')
+
+tests/unit/test_i7_property_relations.py:312: AssertionError
+_ test_a_qualified_numeric_condition_keeps_its_exclusion[\xe0 l\u2019exception de-courant de sortie] _
+
+name = 'courant de sortie', exclusion = 'à l’exception de'
+
+    @pytest.mark.parametrize("name", ["output current", "courant de sortie"])
+    @pytest.mark.parametrize("exclusion", ["unless", "except at", "à l’exception de"])
+    def test_a_qualified_numeric_condition_keeps_its_exclusion(name, exclusion):
+        text = f"The input voltage of AX920 is 4.1 V {exclusion} {name} = 17 mA."
+        cat = catalogue(f"What is the input voltage of AX920 at {name} = 17 mA?", [excerpt("R001", text)])
+        result = render(cat, ["R001"])
+>       assert not condition_measures(text)
+E       AssertionError: assert not [{'quantity': 'current', 'symbol': 'sortie', 'aliases': [], 'value': '0.017', ...}]
+E        +  where [{'quantity': 'current', 'symbol': 'sortie', 'aliases': [], 'value': '0.017', ...}] = condition_measures('The input voltage of AX920 is 4.1 V à l’exception de courant de sortie = 17 mA.')
+
+tests/unit/test_i7_property_relations.py:312: AssertionError
+_ test_nominal_condition_names_preserve_their_complete_literal_span[at output current = 17 mA-output current] _
+
+raw = 'at output current = 17 mA', symbol = 'output current'
+
+    @pytest.mark.parametrize(("raw", "symbol"), [
+        ("at output current = 17 mA", "output current"),
+        ("at Output Current = 17 mA", "output current"),
+        ("à courant de sortie = 17 mA", "courant de sortie"),
+        ("à Courant De Sortie = 17 mA", "courant de sortie"),
+        ("at maximum current = 17 mA", "maximum current"),
+        ("at nominal input voltage = 4.1 V", "nominal input voltage"),
+    ])
+    def test_nominal_condition_names_preserve_their_complete_literal_span(raw, symbol):
+        text = f"Qualification: {raw}."
+        point, = condition_measures(text)
+>       assert point["symbol"] == symbol
+E       AssertionError: assert 'current' == 'output current'
+E
+E         - output current
+E         + current
+
+tests/unit/test_i7_property_relations.py:333: AssertionError
+_ test_nominal_condition_names_preserve_their_complete_literal_span[at Output Current = 17 mA-output current] _
+
+raw = 'at Output Current = 17 mA', symbol = 'output current'
+
+    @pytest.mark.parametrize(("raw", "symbol"), [
+        ("at output current = 17 mA", "output current"),
+        ("at Output Current = 17 mA", "output current"),
+        ("à courant de sortie = 17 mA", "courant de sortie"),
+        ("à Courant De Sortie = 17 mA", "courant de sortie"),
+        ("at maximum current = 17 mA", "maximum current"),
+        ("at nominal input voltage = 4.1 V", "nominal input voltage"),
+    ])
+    def test_nominal_condition_names_preserve_their_complete_literal_span(raw, symbol):
+        text = f"Qualification: {raw}."
+        point, = condition_measures(text)
+>       assert point["symbol"] == symbol
+E       AssertionError: assert 'Current' == 'output current'
+E
+E         - output current
+E         + Current
+
+tests/unit/test_i7_property_relations.py:333: AssertionError
+_ test_nominal_condition_names_preserve_their_complete_literal_span[\xe0 courant de sortie = 17 mA-courant de sortie] _
+
+raw = 'à courant de sortie = 17 mA', symbol = 'courant de sortie'
+
+    @pytest.mark.parametrize(("raw", "symbol"), [
+        ("at output current = 17 mA", "output current"),
+        ("at Output Current = 17 mA", "output current"),
+        ("à courant de sortie = 17 mA", "courant de sortie"),
+        ("à Courant De Sortie = 17 mA", "courant de sortie"),
+        ("at maximum current = 17 mA", "maximum current"),
+        ("at nominal input voltage = 4.1 V", "nominal input voltage"),
+    ])
+    def test_nominal_condition_names_preserve_their_complete_literal_span(raw, symbol):
+        text = f"Qualification: {raw}."
+        point, = condition_measures(text)
+>       assert point["symbol"] == symbol
+E       AssertionError: assert 'sortie' == 'courant de sortie'
+E
+E         - courant de sortie
+E         + sortie
+
+tests/unit/test_i7_property_relations.py:333: AssertionError
+_ test_nominal_condition_names_preserve_their_complete_literal_span[\xe0 Courant De Sortie = 17 mA-courant de sortie] _
+
+raw = 'à Courant De Sortie = 17 mA', symbol = 'courant de sortie'
+
+    @pytest.mark.parametrize(("raw", "symbol"), [
+        ("at output current = 17 mA", "output current"),
+        ("at Output Current = 17 mA", "output current"),
+        ("à courant de sortie = 17 mA", "courant de sortie"),
+        ("à Courant De Sortie = 17 mA", "courant de sortie"),
+        ("at maximum current = 17 mA", "maximum current"),
+        ("at nominal input voltage = 4.1 V", "nominal input voltage"),
+    ])
+    def test_nominal_condition_names_preserve_their_complete_literal_span(raw, symbol):
+        text = f"Qualification: {raw}."
+        point, = condition_measures(text)
+>       assert point["symbol"] == symbol
+E       AssertionError: assert 'Sortie' == 'courant de sortie'
+E
+E         - courant de sortie
+E         + Sortie
+
+tests/unit/test_i7_property_relations.py:333: AssertionError
+_ test_nominal_condition_names_preserve_their_complete_literal_span[at maximum current = 17 mA-maximum current] _
+
+raw = 'at maximum current = 17 mA', symbol = 'maximum current'
+
+    @pytest.mark.parametrize(("raw", "symbol"), [
+        ("at output current = 17 mA", "output current"),
+        ("at Output Current = 17 mA", "output current"),
+        ("à courant de sortie = 17 mA", "courant de sortie"),
+        ("à Courant De Sortie = 17 mA", "courant de sortie"),
+        ("at maximum current = 17 mA", "maximum current"),
+        ("at nominal input voltage = 4.1 V", "nominal input voltage"),
+    ])
+    def test_nominal_condition_names_preserve_their_complete_literal_span(raw, symbol):
+        text = f"Qualification: {raw}."
+        point, = condition_measures(text)
+>       assert point["symbol"] == symbol
+E       AssertionError: assert 'current' == 'maximum current'
+E
+E         - maximum current
+E         + current
+
+tests/unit/test_i7_property_relations.py:333: AssertionError
+_ test_nominal_condition_names_preserve_their_complete_literal_span[at nominal input voltage = 4.1 V-nominal input voltage] _
+
+raw = 'at nominal input voltage = 4.1 V', symbol = 'nominal input voltage'
+
+    @pytest.mark.parametrize(("raw", "symbol"), [
+        ("at output current = 17 mA", "output current"),
+        ("at Output Current = 17 mA", "output current"),
+        ("à courant de sortie = 17 mA", "courant de sortie"),
+        ("à Courant De Sortie = 17 mA", "courant de sortie"),
+        ("at maximum current = 17 mA", "maximum current"),
+        ("at nominal input voltage = 4.1 V", "nominal input voltage"),
+    ])
+    def test_nominal_condition_names_preserve_their_complete_literal_span(raw, symbol):
+        text = f"Qualification: {raw}."
+        point, = condition_measures(text)
+>       assert point["symbol"] == symbol
+E       AssertionError: assert 'voltage' == 'nominal input voltage'
+E
+E         - nominal input voltage
+E         + voltage
+
+tests/unit/test_i7_property_relations.py:333: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/test_i7_property_relations.py::test_condition_names_cannot_collapse_distinct_input_and_output_currents[False-input-output]
+FAILED tests/unit/test_i7_property_relations.py::test_condition_names_cannot_collapse_distinct_input_and_output_currents[False-output-input]
+FAILED tests/unit/test_i7_property_relations.py::test_condition_names_cannot_collapse_distinct_input_and_output_currents[False--input]
+FAILED tests/unit/test_i7_property_relations.py::test_condition_names_cannot_collapse_distinct_input_and_output_currents[False--output]
+FAILED tests/unit/test_i7_property_relations.py::test_condition_names_cannot_collapse_distinct_input_and_output_currents[True-input-output]
+FAILED tests/unit/test_i7_property_relations.py::test_condition_names_cannot_collapse_distinct_input_and_output_currents[True-output-input]
+FAILED tests/unit/test_i7_property_relations.py::test_condition_names_cannot_collapse_distinct_input_and_output_currents[True--input]
+FAILED tests/unit/test_i7_property_relations.py::test_condition_names_cannot_collapse_distinct_input_and_output_currents[True--output]
+FAILED tests/unit/test_i7_property_relations.py::test_the_bound_in_a_condition_is_part_of_its_identity[maximum current-minimum current-False]
+FAILED tests/unit/test_i7_property_relations.py::test_the_bound_in_a_condition_is_part_of_its_identity[minimum current-maximum current-False]
+FAILED tests/unit/test_i7_property_relations.py::test_a_qualified_numeric_condition_keeps_its_exclusion[unless-output current]
+FAILED tests/unit/test_i7_property_relations.py::test_a_qualified_numeric_condition_keeps_its_exclusion[unless-courant de sortie]
+FAILED tests/unit/test_i7_property_relations.py::test_a_qualified_numeric_condition_keeps_its_exclusion[except at-output current]
+FAILED tests/unit/test_i7_property_relations.py::test_a_qualified_numeric_condition_keeps_its_exclusion[except at-courant de sortie]
+FAILED tests/unit/test_i7_property_relations.py::test_a_qualified_numeric_condition_keeps_its_exclusion[\xe0 l\u2019exception de-output current]
+FAILED tests/unit/test_i7_property_relations.py::test_a_qualified_numeric_condition_keeps_its_exclusion[\xe0 l\u2019exception de-courant de sortie]
+FAILED tests/unit/test_i7_property_relations.py::test_nominal_condition_names_preserve_their_complete_literal_span[at output current = 17 mA-output current]
+FAILED tests/unit/test_i7_property_relations.py::test_nominal_condition_names_preserve_their_complete_literal_span[at Output Current = 17 mA-output current]
+FAILED tests/unit/test_i7_property_relations.py::test_nominal_condition_names_preserve_their_complete_literal_span[\xe0 courant de sortie = 17 mA-courant de sortie]
+FAILED tests/unit/test_i7_property_relations.py::test_nominal_condition_names_preserve_their_complete_literal_span[\xe0 Courant De Sortie = 17 mA-courant de sortie]
+FAILED tests/unit/test_i7_property_relations.py::test_nominal_condition_names_preserve_their_complete_literal_span[at maximum current = 17 mA-maximum current]
+FAILED tests/unit/test_i7_property_relations.py::test_nominal_condition_names_preserve_their_complete_literal_span[at nominal input voltage = 4.1 V-nominal input voltage]
+22 failed, 50 passed in 2.37s

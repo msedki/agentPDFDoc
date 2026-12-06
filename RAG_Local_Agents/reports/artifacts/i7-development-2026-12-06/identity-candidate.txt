@@ -1,0 +1,46 @@
+...........................................................FF........... [100%]
+=================================== FAILURES ===================================
+_ test_a_qualified_numeric_condition_keeps_its_exclusion[unless-output current] _
+
+name = 'output current', exclusion = 'unless'
+
+    @pytest.mark.parametrize("name", ["output current", "courant de sortie"])
+    @pytest.mark.parametrize("exclusion", ["unless", "except at", "à l’exception de"])
+    def test_a_qualified_numeric_condition_keeps_its_exclusion(name, exclusion):
+        text = f"The input voltage of AX920 is 4.1 V {exclusion} {name} = 17 mA."
+        cat = catalogue(f"What is the input voltage of AX920 at {name} = 17 mA?", [excerpt("R001", text)])
+        result = render(cat, ["R001"])
+        assert not condition_measures(text)
+        point, = condition_measures(text, excluded=True)
+        assert text[point["start"]:point["end"]] == point["text"]
+        assert point["symbol"] == name
+        assert result["answer_contract"]["status"] != "covered"
+        assert not result["answer_contract"]["matched_relations"]
+>       assert text in result["text"]
+E       assert 'The input voltage of AX920 is 4.1 V unless output current = 17 mA.' in "La grandeur demandée n'est pas établie par les preuves retenues dans le périmètre sélectionné. Je ne peux pas donner ...de cette sélection. Éléments demandés non entièrement établis dans les passages retenus : tension d'entrée pour AX920."
+
+tests/unit/test_i7_property_relations.py:318: AssertionError
+_ test_a_qualified_numeric_condition_keeps_its_exclusion[unless-courant de sortie] _
+
+name = 'courant de sortie', exclusion = 'unless'
+
+    @pytest.mark.parametrize("name", ["output current", "courant de sortie"])
+    @pytest.mark.parametrize("exclusion", ["unless", "except at", "à l’exception de"])
+    def test_a_qualified_numeric_condition_keeps_its_exclusion(name, exclusion):
+        text = f"The input voltage of AX920 is 4.1 V {exclusion} {name} = 17 mA."
+        cat = catalogue(f"What is the input voltage of AX920 at {name} = 17 mA?", [excerpt("R001", text)])
+        result = render(cat, ["R001"])
+        assert not condition_measures(text)
+        point, = condition_measures(text, excluded=True)
+        assert text[point["start"]:point["end"]] == point["text"]
+        assert point["symbol"] == name
+        assert result["answer_contract"]["status"] != "covered"
+        assert not result["answer_contract"]["matched_relations"]
+>       assert text in result["text"]
+E       assert 'The input voltage of AX920 is 4.1 V unless courant de sortie = 17 mA.' in "La grandeur demandée n'est pas établie par les preuves retenues dans le périmètre sélectionné. Je ne peux pas donner ...de cette sélection. Éléments demandés non entièrement établis dans les passages retenus : tension d'entrée pour AX920."
+
+tests/unit/test_i7_property_relations.py:318: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/test_i7_property_relations.py::test_a_qualified_numeric_condition_keeps_its_exclusion[unless-output current]
+FAILED tests/unit/test_i7_property_relations.py::test_a_qualified_numeric_condition_keeps_its_exclusion[unless-courant de sortie]
+2 failed, 70 passed in 1.78s

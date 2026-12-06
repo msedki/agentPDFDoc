@@ -1,0 +1,24 @@
+........................................................................ [ 24%]
+........................................................................ [ 48%]
+........F............................................................... [ 73%]
+........................................................................ [ 97%]
+......                                                                   [100%]
+=================================== FAILURES ===================================
+_ test_distinct_explicit_exception_needs_the_same_variable_to_establish_disjointness[TJ = 25 \xb0C-False] _
+
+excepted = 'TJ = 25 °C', covered = False
+
+    @pytest.mark.parametrize(("excepted", "covered"), [("TA = 85 °C", True), ("TJ = 25 °C", False)])
+    def test_distinct_explicit_exception_needs_the_same_variable_to_establish_disjointness(excepted, covered):
+        text = f"Output current is 8 mA at TA = 25 °C except at {excepted}."
+        cat = catalogue("What output current at TA = 25 °C?", [excerpt("R001", text)])
+        result = render(cat)
+        assert (result["answer_contract"]["status"] == "covered") is covered
+        assert bool(result["answer_contract"]["matched_relations"]) is covered
+>       assert text in result["text"]
+E       assert 'Output current is 8 mA at TA = 25 °C except at TJ = 25 °C.' in "Les preuves retenues n'établissent pas la valeur dans les conditions demandées. Les valeurs associées à d'autres conditions ne sont pas transposées. Éléments demandés non entièrement établis dans les passages retenus : courant de sortie."
+
+tests/unit/test_i5_pj_numeric_semantics.py:162: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/test_i5_pj_numeric_semantics.py::test_distinct_explicit_exception_needs_the_same_variable_to_establish_disjointness[TJ = 25 \xb0C-False]
+1 failed, 293 passed in 3.94s

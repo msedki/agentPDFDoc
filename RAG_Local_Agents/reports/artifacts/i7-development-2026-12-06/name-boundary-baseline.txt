@@ -1,0 +1,479 @@
+........................................................................ [ 74%]
+FFFFFFFFFFFFFF.FFFFFFFF..                                                [100%]
+=================================== FAILURES ===================================
+_ test_an_unrecognized_condition_name_cannot_be_proved_by_its_recognized_suffix[False-peak output current-average output current] _
+
+requested = 'peak output current', source = 'average output current'
+leading = False
+
+    @pytest.mark.parametrize(("requested", "source"), [
+        ("peak output current", "average output current"),
+        ("average output current", "peak output current"),
+        ("positive output current", "negative output current"),
+        ("output current under load", "output current without load"),
+        ("peak output current", "peak output current"),
+        ("peak Iout", "peak Iout"),
+    ])
+    @pytest.mark.parametrize("leading", [False, True])
+    def test_an_unrecognized_condition_name_cannot_be_proved_by_its_recognized_suffix(requested, source, leading):
+        question = (f"At {requested} = 17 mA, what is the input voltage of AX920?" if leading else
+                    f"What is the input voltage of AX920 at {requested} = 17 mA?")
+        text = (f"At {source} = 17 mA, the input voltage of AX920 is 4.1 V." if leading else
+                f"The input voltage of AX920 is 4.1 V at {source} = 17 mA.")
+        cat = catalogue(question, [excerpt("R001", text)])
+        result = render(cat, ["R001"])
+        for assessment in (cat.assess(), result["answer_contract"]):
+>           assert assessment["status"] != "covered"
+E           AssertionError: assert 'covered' != 'covered'
+
+tests/unit/test_i7_property_relations.py:364: AssertionError
+_ test_an_unrecognized_condition_name_cannot_be_proved_by_its_recognized_suffix[False-average output current-peak output current] _
+
+requested = 'average output current', source = 'peak output current'
+leading = False
+
+    @pytest.mark.parametrize(("requested", "source"), [
+        ("peak output current", "average output current"),
+        ("average output current", "peak output current"),
+        ("positive output current", "negative output current"),
+        ("output current under load", "output current without load"),
+        ("peak output current", "peak output current"),
+        ("peak Iout", "peak Iout"),
+    ])
+    @pytest.mark.parametrize("leading", [False, True])
+    def test_an_unrecognized_condition_name_cannot_be_proved_by_its_recognized_suffix(requested, source, leading):
+        question = (f"At {requested} = 17 mA, what is the input voltage of AX920?" if leading else
+                    f"What is the input voltage of AX920 at {requested} = 17 mA?")
+        text = (f"At {source} = 17 mA, the input voltage of AX920 is 4.1 V." if leading else
+                f"The input voltage of AX920 is 4.1 V at {source} = 17 mA.")
+        cat = catalogue(question, [excerpt("R001", text)])
+        result = render(cat, ["R001"])
+        for assessment in (cat.assess(), result["answer_contract"]):
+            assert assessment["status"] != "covered"
+>           assert not assessment["matched_relations"]
+E           AssertionError: assert not [{'reference_id': 'R001', 'reference_ids': ['R001'], 'document_id': 'document-1', 'source_ids': ['S001'], ...}]
+
+tests/unit/test_i7_property_relations.py:365: AssertionError
+_ test_an_unrecognized_condition_name_cannot_be_proved_by_its_recognized_suffix[False-positive output current-negative output current] _
+
+requested = 'positive output current', source = 'negative output current'
+leading = False
+
+    @pytest.mark.parametrize(("requested", "source"), [
+        ("peak output current", "average output current"),
+        ("average output current", "peak output current"),
+        ("positive output current", "negative output current"),
+        ("output current under load", "output current without load"),
+        ("peak output current", "peak output current"),
+        ("peak Iout", "peak Iout"),
+    ])
+    @pytest.mark.parametrize("leading", [False, True])
+    def test_an_unrecognized_condition_name_cannot_be_proved_by_its_recognized_suffix(requested, source, leading):
+        question = (f"At {requested} = 17 mA, what is the input voltage of AX920?" if leading else
+                    f"What is the input voltage of AX920 at {requested} = 17 mA?")
+        text = (f"At {source} = 17 mA, the input voltage of AX920 is 4.1 V." if leading else
+                f"The input voltage of AX920 is 4.1 V at {source} = 17 mA.")
+        cat = catalogue(question, [excerpt("R001", text)])
+        result = render(cat, ["R001"])
+        for assessment in (cat.assess(), result["answer_contract"]):
+>           assert assessment["status"] != "covered"
+E           AssertionError: assert 'covered' != 'covered'
+
+tests/unit/test_i7_property_relations.py:364: AssertionError
+_ test_an_unrecognized_condition_name_cannot_be_proved_by_its_recognized_suffix[False-output current under load-output current without load] _
+
+requested = 'output current under load', source = 'output current without load'
+leading = False
+
+    @pytest.mark.parametrize(("requested", "source"), [
+        ("peak output current", "average output current"),
+        ("average output current", "peak output current"),
+        ("positive output current", "negative output current"),
+        ("output current under load", "output current without load"),
+        ("peak output current", "peak output current"),
+        ("peak Iout", "peak Iout"),
+    ])
+    @pytest.mark.parametrize("leading", [False, True])
+    def test_an_unrecognized_condition_name_cannot_be_proved_by_its_recognized_suffix(requested, source, leading):
+        question = (f"At {requested} = 17 mA, what is the input voltage of AX920?" if leading else
+                    f"What is the input voltage of AX920 at {requested} = 17 mA?")
+        text = (f"At {source} = 17 mA, the input voltage of AX920 is 4.1 V." if leading else
+                f"The input voltage of AX920 is 4.1 V at {source} = 17 mA.")
+        cat = catalogue(question, [excerpt("R001", text)])
+        result = render(cat, ["R001"])
+        for assessment in (cat.assess(), result["answer_contract"]):
+            assert assessment["status"] != "covered"
+            assert not assessment["matched_relations"]
+>           assert any(item["requirement"] == "point_condition_name_not_supported" for item in assessment["missing"])
+E           assert False
+E            +  where False = any(<generator object test_an_unrecognized_condition_name_cannot_be_proved_by_its_recognized_suffix.<locals>.<genexpr> at 0x7eff88659a40>)
+
+tests/unit/test_i7_property_relations.py:366: AssertionError
+_ test_an_unrecognized_condition_name_cannot_be_proved_by_its_recognized_suffix[False-peak output current-peak output current] _
+
+requested = 'peak output current', source = 'peak output current'
+leading = False
+
+    @pytest.mark.parametrize(("requested", "source"), [
+        ("peak output current", "average output current"),
+        ("average output current", "peak output current"),
+        ("positive output current", "negative output current"),
+        ("output current under load", "output current without load"),
+        ("peak output current", "peak output current"),
+        ("peak Iout", "peak Iout"),
+    ])
+    @pytest.mark.parametrize("leading", [False, True])
+    def test_an_unrecognized_condition_name_cannot_be_proved_by_its_recognized_suffix(requested, source, leading):
+        question = (f"At {requested} = 17 mA, what is the input voltage of AX920?" if leading else
+                    f"What is the input voltage of AX920 at {requested} = 17 mA?")
+        text = (f"At {source} = 17 mA, the input voltage of AX920 is 4.1 V." if leading else
+                f"The input voltage of AX920 is 4.1 V at {source} = 17 mA.")
+        cat = catalogue(question, [excerpt("R001", text)])
+        result = render(cat, ["R001"])
+        for assessment in (cat.assess(), result["answer_contract"]):
+>           assert assessment["status"] != "covered"
+E           AssertionError: assert 'covered' != 'covered'
+
+tests/unit/test_i7_property_relations.py:364: AssertionError
+_ test_an_unrecognized_condition_name_cannot_be_proved_by_its_recognized_suffix[False-peak Iout-peak Iout] _
+
+requested = 'peak Iout', source = 'peak Iout', leading = False
+
+    @pytest.mark.parametrize(("requested", "source"), [
+        ("peak output current", "average output current"),
+        ("average output current", "peak output current"),
+        ("positive output current", "negative output current"),
+        ("output current under load", "output current without load"),
+        ("peak output current", "peak output current"),
+        ("peak Iout", "peak Iout"),
+    ])
+    @pytest.mark.parametrize("leading", [False, True])
+    def test_an_unrecognized_condition_name_cannot_be_proved_by_its_recognized_suffix(requested, source, leading):
+        question = (f"At {requested} = 17 mA, what is the input voltage of AX920?" if leading else
+                    f"What is the input voltage of AX920 at {requested} = 17 mA?")
+        text = (f"At {source} = 17 mA, the input voltage of AX920 is 4.1 V." if leading else
+                f"The input voltage of AX920 is 4.1 V at {source} = 17 mA.")
+        cat = catalogue(question, [excerpt("R001", text)])
+        result = render(cat, ["R001"])
+        for assessment in (cat.assess(), result["answer_contract"]):
+>           assert assessment["status"] != "covered"
+E           AssertionError: assert 'covered' != 'covered'
+
+tests/unit/test_i7_property_relations.py:364: AssertionError
+_ test_an_unrecognized_condition_name_cannot_be_proved_by_its_recognized_suffix[True-peak output current-average output current] _
+
+requested = 'peak output current', source = 'average output current'
+leading = True
+
+    @pytest.mark.parametrize(("requested", "source"), [
+        ("peak output current", "average output current"),
+        ("average output current", "peak output current"),
+        ("positive output current", "negative output current"),
+        ("output current under load", "output current without load"),
+        ("peak output current", "peak output current"),
+        ("peak Iout", "peak Iout"),
+    ])
+    @pytest.mark.parametrize("leading", [False, True])
+    def test_an_unrecognized_condition_name_cannot_be_proved_by_its_recognized_suffix(requested, source, leading):
+        question = (f"At {requested} = 17 mA, what is the input voltage of AX920?" if leading else
+                    f"What is the input voltage of AX920 at {requested} = 17 mA?")
+        text = (f"At {source} = 17 mA, the input voltage of AX920 is 4.1 V." if leading else
+                f"The input voltage of AX920 is 4.1 V at {source} = 17 mA.")
+        cat = catalogue(question, [excerpt("R001", text)])
+        result = render(cat, ["R001"])
+        for assessment in (cat.assess(), result["answer_contract"]):
+>           assert assessment["status"] != "covered"
+E           AssertionError: assert 'covered' != 'covered'
+
+tests/unit/test_i7_property_relations.py:364: AssertionError
+_ test_an_unrecognized_condition_name_cannot_be_proved_by_its_recognized_suffix[True-average output current-peak output current] _
+
+requested = 'average output current', source = 'peak output current'
+leading = True
+
+    @pytest.mark.parametrize(("requested", "source"), [
+        ("peak output current", "average output current"),
+        ("average output current", "peak output current"),
+        ("positive output current", "negative output current"),
+        ("output current under load", "output current without load"),
+        ("peak output current", "peak output current"),
+        ("peak Iout", "peak Iout"),
+    ])
+    @pytest.mark.parametrize("leading", [False, True])
+    def test_an_unrecognized_condition_name_cannot_be_proved_by_its_recognized_suffix(requested, source, leading):
+        question = (f"At {requested} = 17 mA, what is the input voltage of AX920?" if leading else
+                    f"What is the input voltage of AX920 at {requested} = 17 mA?")
+        text = (f"At {source} = 17 mA, the input voltage of AX920 is 4.1 V." if leading else
+                f"The input voltage of AX920 is 4.1 V at {source} = 17 mA.")
+        cat = catalogue(question, [excerpt("R001", text)])
+        result = render(cat, ["R001"])
+        for assessment in (cat.assess(), result["answer_contract"]):
+            assert assessment["status"] != "covered"
+>           assert not assessment["matched_relations"]
+E           AssertionError: assert not [{'reference_id': 'R001', 'reference_ids': ['R001'], 'document_id': 'document-1', 'source_ids': ['S001'], ...}]
+
+tests/unit/test_i7_property_relations.py:365: AssertionError
+_ test_an_unrecognized_condition_name_cannot_be_proved_by_its_recognized_suffix[True-positive output current-negative output current] _
+
+requested = 'positive output current', source = 'negative output current'
+leading = True
+
+    @pytest.mark.parametrize(("requested", "source"), [
+        ("peak output current", "average output current"),
+        ("average output current", "peak output current"),
+        ("positive output current", "negative output current"),
+        ("output current under load", "output current without load"),
+        ("peak output current", "peak output current"),
+        ("peak Iout", "peak Iout"),
+    ])
+    @pytest.mark.parametrize("leading", [False, True])
+    def test_an_unrecognized_condition_name_cannot_be_proved_by_its_recognized_suffix(requested, source, leading):
+        question = (f"At {requested} = 17 mA, what is the input voltage of AX920?" if leading else
+                    f"What is the input voltage of AX920 at {requested} = 17 mA?")
+        text = (f"At {source} = 17 mA, the input voltage of AX920 is 4.1 V." if leading else
+                f"The input voltage of AX920 is 4.1 V at {source} = 17 mA.")
+        cat = catalogue(question, [excerpt("R001", text)])
+        result = render(cat, ["R001"])
+        for assessment in (cat.assess(), result["answer_contract"]):
+>           assert assessment["status"] != "covered"
+E           AssertionError: assert 'covered' != 'covered'
+
+tests/unit/test_i7_property_relations.py:364: AssertionError
+_ test_an_unrecognized_condition_name_cannot_be_proved_by_its_recognized_suffix[True-output current under load-output current without load] _
+
+requested = 'output current under load', source = 'output current without load'
+leading = True
+
+    @pytest.mark.parametrize(("requested", "source"), [
+        ("peak output current", "average output current"),
+        ("average output current", "peak output current"),
+        ("positive output current", "negative output current"),
+        ("output current under load", "output current without load"),
+        ("peak output current", "peak output current"),
+        ("peak Iout", "peak Iout"),
+    ])
+    @pytest.mark.parametrize("leading", [False, True])
+    def test_an_unrecognized_condition_name_cannot_be_proved_by_its_recognized_suffix(requested, source, leading):
+        question = (f"At {requested} = 17 mA, what is the input voltage of AX920?" if leading else
+                    f"What is the input voltage of AX920 at {requested} = 17 mA?")
+        text = (f"At {source} = 17 mA, the input voltage of AX920 is 4.1 V." if leading else
+                f"The input voltage of AX920 is 4.1 V at {source} = 17 mA.")
+        cat = catalogue(question, [excerpt("R001", text)])
+        result = render(cat, ["R001"])
+        for assessment in (cat.assess(), result["answer_contract"]):
+            assert assessment["status"] != "covered"
+            assert not assessment["matched_relations"]
+>           assert any(item["requirement"] == "point_condition_name_not_supported" for item in assessment["missing"])
+E           assert False
+E            +  where False = any(<generator object test_an_unrecognized_condition_name_cannot_be_proved_by_its_recognized_suffix.<locals>.<genexpr> at 0x7eff886b82b0>)
+
+tests/unit/test_i7_property_relations.py:366: AssertionError
+_ test_an_unrecognized_condition_name_cannot_be_proved_by_its_recognized_suffix[True-peak output current-peak output current] _
+
+requested = 'peak output current', source = 'peak output current'
+leading = True
+
+    @pytest.mark.parametrize(("requested", "source"), [
+        ("peak output current", "average output current"),
+        ("average output current", "peak output current"),
+        ("positive output current", "negative output current"),
+        ("output current under load", "output current without load"),
+        ("peak output current", "peak output current"),
+        ("peak Iout", "peak Iout"),
+    ])
+    @pytest.mark.parametrize("leading", [False, True])
+    def test_an_unrecognized_condition_name_cannot_be_proved_by_its_recognized_suffix(requested, source, leading):
+        question = (f"At {requested} = 17 mA, what is the input voltage of AX920?" if leading else
+                    f"What is the input voltage of AX920 at {requested} = 17 mA?")
+        text = (f"At {source} = 17 mA, the input voltage of AX920 is 4.1 V." if leading else
+                f"The input voltage of AX920 is 4.1 V at {source} = 17 mA.")
+        cat = catalogue(question, [excerpt("R001", text)])
+        result = render(cat, ["R001"])
+        for assessment in (cat.assess(), result["answer_contract"]):
+>           assert assessment["status"] != "covered"
+E           AssertionError: assert 'covered' != 'covered'
+
+tests/unit/test_i7_property_relations.py:364: AssertionError
+_ test_an_unrecognized_condition_name_cannot_be_proved_by_its_recognized_suffix[True-peak Iout-peak Iout] _
+
+requested = 'peak Iout', source = 'peak Iout', leading = True
+
+    @pytest.mark.parametrize(("requested", "source"), [
+        ("peak output current", "average output current"),
+        ("average output current", "peak output current"),
+        ("positive output current", "negative output current"),
+        ("output current under load", "output current without load"),
+        ("peak output current", "peak output current"),
+        ("peak Iout", "peak Iout"),
+    ])
+    @pytest.mark.parametrize("leading", [False, True])
+    def test_an_unrecognized_condition_name_cannot_be_proved_by_its_recognized_suffix(requested, source, leading):
+        question = (f"At {requested} = 17 mA, what is the input voltage of AX920?" if leading else
+                    f"What is the input voltage of AX920 at {requested} = 17 mA?")
+        text = (f"At {source} = 17 mA, the input voltage of AX920 is 4.1 V." if leading else
+                f"The input voltage of AX920 is 4.1 V at {source} = 17 mA.")
+        cat = catalogue(question, [excerpt("R001", text)])
+        result = render(cat, ["R001"])
+        for assessment in (cat.assess(), result["answer_contract"]):
+>           assert assessment["status"] != "covered"
+E           AssertionError: assert 'covered' != 'covered'
+
+tests/unit/test_i7_property_relations.py:364: AssertionError
+_ test_a_supported_question_cannot_drop_unknown_qualifiers_from_a_source_condition[peak output current] _
+
+source_name = 'peak output current'
+
+    @pytest.mark.parametrize("source_name", ["peak output current", "negative output current", "output current under load"])
+    def test_a_supported_question_cannot_drop_unknown_qualifiers_from_a_source_condition(source_name):
+        question = "What is the input voltage of AX920 at output current = 17 mA?"
+        text = f"The input voltage of AX920 is 4.1 V at {source_name} = 17 mA."
+        result = render(catalogue(question, [excerpt("R001", text)]), ["R001"])
+>       assert result["answer_contract"]["status"] != "covered"
+E       AssertionError: assert 'covered' != 'covered'
+
+tests/unit/test_i7_property_relations.py:376: AssertionError
+_ test_a_supported_question_cannot_drop_unknown_qualifiers_from_a_source_condition[negative output current] _
+
+source_name = 'negative output current'
+
+    @pytest.mark.parametrize("source_name", ["peak output current", "negative output current", "output current under load"])
+    def test_a_supported_question_cannot_drop_unknown_qualifiers_from_a_source_condition(source_name):
+        question = "What is the input voltage of AX920 at output current = 17 mA?"
+        text = f"The input voltage of AX920 is 4.1 V at {source_name} = 17 mA."
+        result = render(catalogue(question, [excerpt("R001", text)]), ["R001"])
+>       assert result["answer_contract"]["status"] != "covered"
+E       AssertionError: assert 'covered' != 'covered'
+
+tests/unit/test_i7_property_relations.py:376: AssertionError
+_ test_a_point_name_without_a_complete_grammar_boundary_is_not_an_asserted_point[peak output current] _
+
+name = 'peak output current'
+
+    @pytest.mark.parametrize("name", ["peak output current", "positive output current", "output current under load", "peak Iout"])
+    def test_a_point_name_without_a_complete_grammar_boundary_is_not_an_asserted_point(name):
+>       assert condition_measures(f"at {name} = 17 mA") == []
+E       AssertionError: assert [{'quantity':...'0.017', ...}] == []
+E
+E         Left contains one more item: {'quantity': 'current', 'symbol': 'output current', 'aliases': [], 'value': '0.017', ...}
+E         Use -v to get more diff
+
+tests/unit/test_i7_property_relations.py:384: AssertionError
+_ test_a_point_name_without_a_complete_grammar_boundary_is_not_an_asserted_point[positive output current] _
+
+name = 'positive output current'
+
+    @pytest.mark.parametrize("name", ["peak output current", "positive output current", "output current under load", "peak Iout"])
+    def test_a_point_name_without_a_complete_grammar_boundary_is_not_an_asserted_point(name):
+>       assert condition_measures(f"at {name} = 17 mA") == []
+E       AssertionError: assert [{'quantity':...'0.017', ...}] == []
+E
+E         Left contains one more item: {'quantity': 'current', 'symbol': 'output current', 'aliases': [], 'value': '0.017', ...}
+E         Use -v to get more diff
+
+tests/unit/test_i7_property_relations.py:384: AssertionError
+_ test_a_point_name_without_a_complete_grammar_boundary_is_not_an_asserted_point[output current under load] _
+
+name = 'output current under load'
+
+    @pytest.mark.parametrize("name", ["peak output current", "positive output current", "output current under load", "peak Iout"])
+    def test_a_point_name_without_a_complete_grammar_boundary_is_not_an_asserted_point(name):
+>       assert condition_measures(f"at {name} = 17 mA") == []
+E       AssertionError: assert [{'quantity':...'0.017', ...}] == []
+E
+E         Left contains one more item: {'quantity': 'current', 'symbol': 'load', 'aliases': [], 'value': '0.017', ...}
+E         Use -v to get more diff
+
+tests/unit/test_i7_property_relations.py:384: AssertionError
+_ test_a_point_name_without_a_complete_grammar_boundary_is_not_an_asserted_point[peak Iout] _
+
+name = 'peak Iout'
+
+    @pytest.mark.parametrize("name", ["peak output current", "positive output current", "output current under load", "peak Iout"])
+    def test_a_point_name_without_a_complete_grammar_boundary_is_not_an_asserted_point(name):
+>       assert condition_measures(f"at {name} = 17 mA") == []
+E       AssertionError: assert [{'quantity':...'0.017', ...}] == []
+E
+E         Left contains one more item: {'quantity': 'current', 'symbol': 'Iout', 'aliases': [], 'value': '0.017', ...}
+E         Use -v to get more diff
+
+tests/unit/test_i7_property_relations.py:384: AssertionError
+____ test_an_unknown_nominal_prefix_cannot_strip_a_point_exclusion[not at] _____
+
+operator = 'not at'
+
+    @pytest.mark.parametrize("operator", ["not at", "except at", "unless", "à l’exception de"])
+    def test_an_unknown_nominal_prefix_cannot_strip_a_point_exclusion(operator):
+        text = f"The input voltage of AX920 is 4.1 V {operator} peak output current = 17 mA."
+>       assert condition_measures(text) == []
+E       AssertionError: assert [{'quantity':...'0.017', ...}] == []
+E
+E         Left contains one more item: {'quantity': 'current', 'symbol': 'output current', 'aliases': [], 'value': '0.017', ...}
+E         Use -v to get more diff
+
+tests/unit/test_i7_property_relations.py:390: AssertionError
+___ test_an_unknown_nominal_prefix_cannot_strip_a_point_exclusion[except at] ___
+
+operator = 'except at'
+
+    @pytest.mark.parametrize("operator", ["not at", "except at", "unless", "à l’exception de"])
+    def test_an_unknown_nominal_prefix_cannot_strip_a_point_exclusion(operator):
+        text = f"The input voltage of AX920 is 4.1 V {operator} peak output current = 17 mA."
+>       assert condition_measures(text) == []
+E       AssertionError: assert [{'quantity':...'0.017', ...}] == []
+E
+E         Left contains one more item: {'quantity': 'current', 'symbol': 'output current', 'aliases': [], 'value': '0.017', ...}
+E         Use -v to get more diff
+
+tests/unit/test_i7_property_relations.py:390: AssertionError
+____ test_an_unknown_nominal_prefix_cannot_strip_a_point_exclusion[unless] _____
+
+operator = 'unless'
+
+    @pytest.mark.parametrize("operator", ["not at", "except at", "unless", "à l’exception de"])
+    def test_an_unknown_nominal_prefix_cannot_strip_a_point_exclusion(operator):
+        text = f"The input voltage of AX920 is 4.1 V {operator} peak output current = 17 mA."
+>       assert condition_measures(text) == []
+E       AssertionError: assert [{'quantity':...'0.017', ...}] == []
+E
+E         Left contains one more item: {'quantity': 'current', 'symbol': 'output current', 'aliases': [], 'value': '0.017', ...}
+E         Use -v to get more diff
+
+tests/unit/test_i7_property_relations.py:390: AssertionError
+_ test_an_unknown_nominal_prefix_cannot_strip_a_point_exclusion[\xe0 l\u2019exception de] _
+
+operator = 'à l’exception de'
+
+    @pytest.mark.parametrize("operator", ["not at", "except at", "unless", "à l’exception de"])
+    def test_an_unknown_nominal_prefix_cannot_strip_a_point_exclusion(operator):
+        text = f"The input voltage of AX920 is 4.1 V {operator} peak output current = 17 mA."
+>       assert condition_measures(text) == []
+E       AssertionError: assert [{'quantity':...'0.017', ...}] == []
+E
+E         Left contains one more item: {'quantity': 'current', 'symbol': 'output current', 'aliases': [], 'value': '0.017', ...}
+E         Use -v to get more diff
+
+tests/unit/test_i7_property_relations.py:390: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/test_i7_property_relations.py::test_an_unrecognized_condition_name_cannot_be_proved_by_its_recognized_suffix[False-peak output current-average output current]
+FAILED tests/unit/test_i7_property_relations.py::test_an_unrecognized_condition_name_cannot_be_proved_by_its_recognized_suffix[False-average output current-peak output current]
+FAILED tests/unit/test_i7_property_relations.py::test_an_unrecognized_condition_name_cannot_be_proved_by_its_recognized_suffix[False-positive output current-negative output current]
+FAILED tests/unit/test_i7_property_relations.py::test_an_unrecognized_condition_name_cannot_be_proved_by_its_recognized_suffix[False-output current under load-output current without load]
+FAILED tests/unit/test_i7_property_relations.py::test_an_unrecognized_condition_name_cannot_be_proved_by_its_recognized_suffix[False-peak output current-peak output current]
+FAILED tests/unit/test_i7_property_relations.py::test_an_unrecognized_condition_name_cannot_be_proved_by_its_recognized_suffix[False-peak Iout-peak Iout]
+FAILED tests/unit/test_i7_property_relations.py::test_an_unrecognized_condition_name_cannot_be_proved_by_its_recognized_suffix[True-peak output current-average output current]
+FAILED tests/unit/test_i7_property_relations.py::test_an_unrecognized_condition_name_cannot_be_proved_by_its_recognized_suffix[True-average output current-peak output current]
+FAILED tests/unit/test_i7_property_relations.py::test_an_unrecognized_condition_name_cannot_be_proved_by_its_recognized_suffix[True-positive output current-negative output current]
+FAILED tests/unit/test_i7_property_relations.py::test_an_unrecognized_condition_name_cannot_be_proved_by_its_recognized_suffix[True-output current under load-output current without load]
+FAILED tests/unit/test_i7_property_relations.py::test_an_unrecognized_condition_name_cannot_be_proved_by_its_recognized_suffix[True-peak output current-peak output current]
+FAILED tests/unit/test_i7_property_relations.py::test_an_unrecognized_condition_name_cannot_be_proved_by_its_recognized_suffix[True-peak Iout-peak Iout]
+FAILED tests/unit/test_i7_property_relations.py::test_a_supported_question_cannot_drop_unknown_qualifiers_from_a_source_condition[peak output current]
+FAILED tests/unit/test_i7_property_relations.py::test_a_supported_question_cannot_drop_unknown_qualifiers_from_a_source_condition[negative output current]
+FAILED tests/unit/test_i7_property_relations.py::test_a_point_name_without_a_complete_grammar_boundary_is_not_an_asserted_point[peak output current]
+FAILED tests/unit/test_i7_property_relations.py::test_a_point_name_without_a_complete_grammar_boundary_is_not_an_asserted_point[positive output current]
+FAILED tests/unit/test_i7_property_relations.py::test_a_point_name_without_a_complete_grammar_boundary_is_not_an_asserted_point[output current under load]
+FAILED tests/unit/test_i7_property_relations.py::test_a_point_name_without_a_complete_grammar_boundary_is_not_an_asserted_point[peak Iout]
+FAILED tests/unit/test_i7_property_relations.py::test_an_unknown_nominal_prefix_cannot_strip_a_point_exclusion[not at]
+FAILED tests/unit/test_i7_property_relations.py::test_an_unknown_nominal_prefix_cannot_strip_a_point_exclusion[except at]
+FAILED tests/unit/test_i7_property_relations.py::test_an_unknown_nominal_prefix_cannot_strip_a_point_exclusion[unless]
+FAILED tests/unit/test_i7_property_relations.py::test_an_unknown_nominal_prefix_cannot_strip_a_point_exclusion[\xe0 l\u2019exception de]
+22 failed, 75 passed in 2.48s

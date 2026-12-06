@@ -1,0 +1,358 @@
+{
+  "scope": "paired_development_contracts_only",
+  "reference_commit": "9930d5b434ad23c9f6b2b3e16ce36fda7f0c417c",
+  "product_sha256": {
+    "services/api/answer_contract.py": "f3965a1456706a2a8d42b184d5cf28908462d1cc7feb305dcdf84ffba5a0fd93",
+    "services/api/point_conditions.py": "bfcd1feee6de55380702f02e3f478efdd61f40b692b344a25f4ce51932224921",
+    "tests/unit/test_i7_property_relations.py": "c0942c1df9b46ae1ccfad218f1a171c7f48ade0cd1ab8c328795185632e3fff1",
+    "tests/unit/test_i5_pj_numeric_semantics.py": "55bf43d99c0656a9436ab227c99e6dd6dac5a5368343995c8bf3a10bf9c875ab"
+  },
+  "categories": {
+    "Noms nominaux connus": {
+      "total": 5,
+      "positives": 3,
+      "limits": 2,
+      "reference_correct": 2,
+      "candidate_correct": 5
+    },
+    "Noms littéraux opaques": {
+      "total": 12,
+      "positives": 6,
+      "limits": 6,
+      "reference_correct": 5,
+      "candidate_correct": 12
+    },
+    "Virgule et nom long": {
+      "total": 3,
+      "positives": 2,
+      "limits": 1,
+      "reference_correct": 2,
+      "candidate_correct": 3
+    },
+    "Rôle de la condition": {
+      "total": 1,
+      "positives": 1,
+      "limits": 0,
+      "reference_correct": 0,
+      "candidate_correct": 1
+    },
+    "Exceptions et disjonction": {
+      "total": 5,
+      "positives": 2,
+      "limits": 3,
+      "reference_correct": 2,
+      "candidate_correct": 5
+    }
+  },
+  "cases": [
+    {
+      "id": "known_input_exact",
+      "category": "Noms nominaux connus",
+      "expected_covered": true,
+      "reference_status": "covered",
+      "candidate_status": "covered",
+      "candidate_full_quote": true,
+      "candidate_support": "passed"
+    },
+    {
+      "id": "known_output_exact",
+      "category": "Noms nominaux connus",
+      "expected_covered": true,
+      "reference_status": "partial",
+      "candidate_status": "covered",
+      "candidate_full_quote": true,
+      "candidate_support": "passed"
+    },
+    {
+      "id": "known_input_vs_output",
+      "category": "Noms nominaux connus",
+      "expected_covered": false,
+      "reference_status": "covered",
+      "candidate_status": "partial",
+      "candidate_full_quote": true,
+      "candidate_support": "passed"
+    },
+    {
+      "id": "known_output_vs_input",
+      "category": "Noms nominaux connus",
+      "expected_covered": false,
+      "reference_status": "partial",
+      "candidate_status": "partial",
+      "candidate_full_quote": true,
+      "candidate_support": "passed"
+    },
+    {
+      "id": "literal_peak_input_exact",
+      "category": "Noms littéraux opaques",
+      "expected_covered": true,
+      "reference_status": "covered",
+      "candidate_status": "covered",
+      "candidate_full_quote": true,
+      "candidate_support": "passed"
+    },
+    {
+      "id": "literal_peak_output_exact",
+      "category": "Noms littéraux opaques",
+      "expected_covered": true,
+      "reference_status": "partial",
+      "candidate_status": "covered",
+      "candidate_full_quote": true,
+      "candidate_support": "passed"
+    },
+    {
+      "id": "literal_peak_symbol_exact",
+      "category": "Noms littéraux opaques",
+      "expected_covered": true,
+      "reference_status": "covered",
+      "candidate_status": "covered",
+      "candidate_full_quote": true,
+      "candidate_support": "passed"
+    },
+    {
+      "id": "literal_under_load_exact",
+      "category": "Noms littéraux opaques",
+      "expected_covered": true,
+      "reference_status": "partial",
+      "candidate_status": "covered",
+      "candidate_full_quote": true,
+      "candidate_support": "passed"
+    },
+    {
+      "id": "literal_peak_vs_average_input",
+      "category": "Noms littéraux opaques",
+      "expected_covered": false,
+      "reference_status": "covered",
+      "candidate_status": "partial",
+      "candidate_full_quote": true,
+      "candidate_support": "passed"
+    },
+    {
+      "id": "literal_peak_vs_average_output",
+      "category": "Noms littéraux opaques",
+      "expected_covered": false,
+      "reference_status": "partial",
+      "candidate_status": "partial",
+      "candidate_full_quote": true,
+      "candidate_support": "passed"
+    },
+    {
+      "id": "literal_positive_vs_negative_input",
+      "category": "Noms littéraux opaques",
+      "expected_covered": false,
+      "reference_status": "covered",
+      "candidate_status": "partial",
+      "candidate_full_quote": true,
+      "candidate_support": "passed"
+    },
+    {
+      "id": "literal_source_modifier_only",
+      "category": "Noms littéraux opaques",
+      "expected_covered": false,
+      "reference_status": "covered",
+      "candidate_status": "partial",
+      "candidate_full_quote": true,
+      "candidate_support": "passed"
+    },
+    {
+      "id": "literal_source_suffix_only",
+      "category": "Noms littéraux opaques",
+      "expected_covered": false,
+      "reference_status": "partial",
+      "candidate_status": "partial",
+      "candidate_full_quote": true,
+      "candidate_support": "passed"
+    },
+    {
+      "id": "literal_oversized_exact",
+      "category": "Virgule et nom long",
+      "expected_covered": true,
+      "reference_status": "covered",
+      "candidate_status": "covered",
+      "candidate_full_quote": true,
+      "candidate_support": "passed"
+    },
+    {
+      "id": "known_leading_exact",
+      "category": "Noms nominaux connus",
+      "expected_covered": true,
+      "reference_status": "partial",
+      "candidate_status": "covered",
+      "candidate_full_quote": true,
+      "candidate_support": "passed"
+    },
+    {
+      "id": "literal_leading_exact",
+      "category": "Noms littéraux opaques",
+      "expected_covered": true,
+      "reference_status": "covered",
+      "candidate_status": "covered",
+      "candidate_full_quote": true,
+      "candidate_support": "passed"
+    },
+    {
+      "id": "literal_leading_mismatch",
+      "category": "Noms littéraux opaques",
+      "expected_covered": false,
+      "reference_status": "covered",
+      "candidate_status": "partial",
+      "candidate_full_quote": true,
+      "candidate_support": "passed"
+    },
+    {
+      "id": "bound_condition_maximum_exact",
+      "category": "Rôle de la condition",
+      "expected_covered": true,
+      "reference_status": "partial",
+      "candidate_status": "covered",
+      "candidate_full_quote": true,
+      "candidate_support": "passed"
+    },
+    {
+      "id": "literal_bare_exact",
+      "category": "Virgule et nom long",
+      "expected_covered": true,
+      "reference_status": "covered",
+      "candidate_status": "covered",
+      "candidate_full_quote": true,
+      "candidate_support": "passed"
+    },
+    {
+      "id": "literal_bare_mismatch",
+      "category": "Virgule et nom long",
+      "expected_covered": false,
+      "reference_status": "covered",
+      "candidate_status": "partial",
+      "candidate_full_quote": true,
+      "candidate_support": "passed"
+    },
+    {
+      "id": "literal_french_exact",
+      "category": "Noms littéraux opaques",
+      "expected_covered": true,
+      "reference_status": "partial",
+      "candidate_status": "covered",
+      "candidate_full_quote": true,
+      "candidate_support": "passed"
+    },
+    {
+      "id": "exception_other_variable_equal",
+      "category": "Exceptions et disjonction",
+      "expected_covered": false,
+      "reference_status": "covered",
+      "candidate_status": "partial",
+      "candidate_full_quote": true,
+      "candidate_support": "passed"
+    },
+    {
+      "id": "exception_other_variable_different",
+      "category": "Exceptions et disjonction",
+      "expected_covered": false,
+      "reference_status": "covered",
+      "candidate_status": "partial",
+      "candidate_full_quote": true,
+      "candidate_support": "passed"
+    },
+    {
+      "id": "exception_same_variable_equal",
+      "category": "Exceptions et disjonction",
+      "expected_covered": false,
+      "reference_status": "covered",
+      "candidate_status": "partial",
+      "candidate_full_quote": true,
+      "candidate_support": "passed"
+    },
+    {
+      "id": "exception_same_variable_different",
+      "category": "Exceptions et disjonction",
+      "expected_covered": true,
+      "reference_status": "covered",
+      "candidate_status": "covered",
+      "candidate_full_quote": true,
+      "candidate_support": "passed"
+    },
+    {
+      "id": "exception_other_variable_disjoint_established",
+      "category": "Exceptions et disjonction",
+      "expected_covered": true,
+      "reference_status": "covered",
+      "candidate_status": "covered",
+      "candidate_full_quote": true,
+      "candidate_support": "passed"
+    }
+  ],
+  "raw_logs": [
+    {
+      "file": "baseline.txt",
+      "origin_log": "baseline.txt"
+    },
+    {
+      "file": "candidate.txt",
+      "origin_log": "candidate.txt"
+    },
+    {
+      "file": "condition-baseline.txt",
+      "origin_log": "condition-baseline.txt"
+    },
+    {
+      "file": "condition-candidate.txt",
+      "origin_log": "condition-candidate.txt"
+    },
+    {
+      "file": "condition-regression.txt",
+      "origin_log": "condition-regression.txt"
+    },
+    {
+      "file": "intermediate-567-regression.txt",
+      "origin_log": "final-regression.txt"
+    },
+    {
+      "file": "full-name-candidate.txt",
+      "origin_log": "full-name-candidate.txt"
+    },
+    {
+      "file": "full-name-candidate2.txt",
+      "origin_log": "full-name-candidate2.txt"
+    },
+    {
+      "file": "full-name-regression.txt",
+      "origin_log": "full-name-regression.txt"
+    },
+    {
+      "file": "identity-baseline.txt",
+      "origin_log": "identity-baseline.txt"
+    },
+    {
+      "file": "identity-candidate.txt",
+      "origin_log": "identity-candidate.txt"
+    },
+    {
+      "file": "identity-candidate2.txt",
+      "origin_log": "identity-candidate2.txt"
+    },
+    {
+      "file": "literal-name-candidate.txt",
+      "origin_log": "literal-name-candidate.txt"
+    },
+    {
+      "file": "literal-name-candidate2.txt",
+      "origin_log": "literal-name-candidate2.txt"
+    },
+    {
+      "file": "literal-name-candidate3.txt",
+      "origin_log": "literal-name-candidate3.txt"
+    },
+    {
+      "file": "name-boundary-baseline.txt",
+      "origin_log": "name-boundary-baseline.txt"
+    },
+    {
+      "file": "name-boundary-candidate.txt",
+      "origin_log": "name-boundary-candidate.txt"
+    },
+    {
+      "file": "regression.txt",
+      "origin_log": "regression.txt"
+    }
+  ],
+  "source_paths_sanitized": true
+}

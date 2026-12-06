@@ -1,0 +1,359 @@
+{
+  "repo": "frozen_candidate",
+  "cases": [
+    {
+      "id": "known_input_exact",
+      "question": "What is the input voltage of AX920 at input current = 17 mA?",
+      "text": "The input voltage of AX920 is 4.1 V at input current = 17 mA.",
+      "expected_covered": true,
+      "status": "covered",
+      "matched": 1,
+      "missing": [],
+      "full_quote": true,
+      "support": "passed"
+    },
+    {
+      "id": "known_output_exact",
+      "question": "What is the input voltage of AX920 at output current = 17 mA?",
+      "text": "The input voltage of AX920 is 4.1 V at output current = 17 mA.",
+      "expected_covered": true,
+      "status": "covered",
+      "matched": 1,
+      "missing": [],
+      "full_quote": true,
+      "support": "passed"
+    },
+    {
+      "id": "known_input_vs_output",
+      "question": "What is the input voltage of AX920 at input current = 17 mA?",
+      "text": "The input voltage of AX920 is 4.1 V at output current = 17 mA.",
+      "expected_covered": false,
+      "status": "partial",
+      "matched": 0,
+      "missing": [
+        "requested_condition_not_established",
+        "requested_property_document",
+        "quantity_value_unit",
+        "requested_subject_quantity"
+      ],
+      "full_quote": true,
+      "support": "passed"
+    },
+    {
+      "id": "known_output_vs_input",
+      "question": "What is the input voltage of AX920 at output current = 17 mA?",
+      "text": "The input voltage of AX920 is 4.1 V at input current = 17 mA.",
+      "expected_covered": false,
+      "status": "partial",
+      "matched": 0,
+      "missing": [
+        "requested_condition_not_established",
+        "requested_property_document",
+        "quantity_value_unit",
+        "requested_subject_quantity"
+      ],
+      "full_quote": true,
+      "support": "passed"
+    },
+    {
+      "id": "literal_peak_input_exact",
+      "question": "What is the input voltage of AX920 at peak input current = 17 mA?",
+      "text": "The input voltage of AX920 is 4.1 V at peak input current = 17 mA.",
+      "expected_covered": true,
+      "status": "covered",
+      "matched": 1,
+      "missing": [],
+      "full_quote": true,
+      "support": "passed"
+    },
+    {
+      "id": "literal_peak_output_exact",
+      "question": "What is the input voltage of AX920 at peak output current = 17 mA?",
+      "text": "The input voltage of AX920 is 4.1 V at peak output current = 17 mA.",
+      "expected_covered": true,
+      "status": "covered",
+      "matched": 1,
+      "missing": [],
+      "full_quote": true,
+      "support": "passed"
+    },
+    {
+      "id": "literal_peak_symbol_exact",
+      "question": "What is the input voltage of AX920 at peak Iout = 17 mA?",
+      "text": "The input voltage of AX920 is 4.1 V at peak Iout = 17 mA.",
+      "expected_covered": true,
+      "status": "covered",
+      "matched": 1,
+      "missing": [],
+      "full_quote": true,
+      "support": "passed"
+    },
+    {
+      "id": "literal_under_load_exact",
+      "question": "What is the input voltage of AX920 at output current under load = 17 mA?",
+      "text": "The input voltage of AX920 is 4.1 V at output current under load = 17 mA.",
+      "expected_covered": true,
+      "status": "covered",
+      "matched": 1,
+      "missing": [],
+      "full_quote": true,
+      "support": "passed"
+    },
+    {
+      "id": "literal_peak_vs_average_input",
+      "question": "What is the input voltage of AX920 at peak input current = 17 mA?",
+      "text": "The input voltage of AX920 is 4.1 V at average input current = 17 mA.",
+      "expected_covered": false,
+      "status": "partial",
+      "matched": 0,
+      "missing": [
+        "requested_condition_not_established",
+        "requested_property_document",
+        "quantity_value_unit",
+        "requested_subject_quantity"
+      ],
+      "full_quote": true,
+      "support": "passed"
+    },
+    {
+      "id": "literal_peak_vs_average_output",
+      "question": "What is the input voltage of AX920 at peak output current = 17 mA?",
+      "text": "The input voltage of AX920 is 4.1 V at average output current = 17 mA.",
+      "expected_covered": false,
+      "status": "partial",
+      "matched": 0,
+      "missing": [
+        "requested_condition_not_established",
+        "requested_property_document",
+        "quantity_value_unit",
+        "requested_subject_quantity"
+      ],
+      "full_quote": true,
+      "support": "passed"
+    },
+    {
+      "id": "literal_positive_vs_negative_input",
+      "question": "What is the input voltage of AX920 at positive input current = 17 mA?",
+      "text": "The input voltage of AX920 is 4.1 V at negative input current = 17 mA.",
+      "expected_covered": false,
+      "status": "partial",
+      "matched": 0,
+      "missing": [
+        "requested_condition_not_established",
+        "requested_property_document",
+        "quantity_value_unit",
+        "requested_subject_quantity"
+      ],
+      "full_quote": true,
+      "support": "passed"
+    },
+    {
+      "id": "literal_source_modifier_only",
+      "question": "What is the input voltage of AX920 at input current = 17 mA?",
+      "text": "The input voltage of AX920 is 4.1 V at peak input current = 17 mA.",
+      "expected_covered": false,
+      "status": "partial",
+      "matched": 0,
+      "missing": [
+        "requested_condition_not_established",
+        "requested_property_document",
+        "quantity_value_unit",
+        "requested_subject_quantity"
+      ],
+      "full_quote": true,
+      "support": "passed"
+    },
+    {
+      "id": "literal_source_suffix_only",
+      "question": "What is the input voltage of AX920 at output current = 17 mA?",
+      "text": "The input voltage of AX920 is 4.1 V at output current under load = 17 mA.",
+      "expected_covered": false,
+      "status": "partial",
+      "matched": 0,
+      "missing": [
+        "requested_condition_not_established",
+        "requested_property_document",
+        "quantity_value_unit",
+        "requested_subject_quantity"
+      ],
+      "full_quote": true,
+      "support": "passed"
+    },
+    {
+      "id": "literal_oversized_exact",
+      "question": "What is the input voltage of AX920 at one two three four five six seven eight input current = 17 mA?",
+      "text": "The input voltage of AX920 is 4.1 V at one two three four five six seven eight input current = 17 mA.",
+      "expected_covered": true,
+      "status": "covered",
+      "matched": 1,
+      "missing": [],
+      "full_quote": true,
+      "support": "passed"
+    },
+    {
+      "id": "known_leading_exact",
+      "question": "At output current = 17 mA, what is the input voltage of AX920?",
+      "text": "At output current = 17 mA, the input voltage of AX920 is 4.1 V.",
+      "expected_covered": true,
+      "status": "covered",
+      "matched": 1,
+      "missing": [],
+      "full_quote": true,
+      "support": "passed"
+    },
+    {
+      "id": "literal_leading_exact",
+      "question": "At peak Iout = 17 mA, what is the input voltage of AX920?",
+      "text": "At peak Iout = 17 mA, the input voltage of AX920 is 4.1 V.",
+      "expected_covered": true,
+      "status": "covered",
+      "matched": 1,
+      "missing": [],
+      "full_quote": true,
+      "support": "passed"
+    },
+    {
+      "id": "literal_leading_mismatch",
+      "question": "At peak input current = 17 mA, what is the input voltage of AX920?",
+      "text": "At average input current = 17 mA, the input voltage of AX920 is 4.1 V.",
+      "expected_covered": false,
+      "status": "partial",
+      "matched": 0,
+      "missing": [
+        "requested_condition_not_established",
+        "requested_property_document",
+        "quantity_value_unit",
+        "requested_subject_quantity"
+      ],
+      "full_quote": true,
+      "support": "passed"
+    },
+    {
+      "id": "bound_condition_maximum_exact",
+      "question": "What is the input voltage of AX920 at maximum current = 17 mA?",
+      "text": "The input voltage of AX920 is 4.1 V at maximum current = 17 mA.",
+      "expected_covered": true,
+      "status": "covered",
+      "matched": 1,
+      "missing": [],
+      "full_quote": true,
+      "support": "passed"
+    },
+    {
+      "id": "literal_bare_exact",
+      "question": "What is the input voltage of AX920, peak Iout = 17 mA?",
+      "text": "The input voltage of AX920 is 4.1 V, peak Iout = 17 mA.",
+      "expected_covered": true,
+      "status": "covered",
+      "matched": 1,
+      "missing": [],
+      "full_quote": true,
+      "support": "passed"
+    },
+    {
+      "id": "literal_bare_mismatch",
+      "question": "What is the input voltage of AX920, peak Iout = 17 mA?",
+      "text": "The input voltage of AX920 is 4.1 V, average Iout = 17 mA.",
+      "expected_covered": false,
+      "status": "partial",
+      "matched": 0,
+      "missing": [
+        "requested_condition_not_established",
+        "requested_property_document",
+        "quantity_value_unit",
+        "requested_subject_quantity"
+      ],
+      "full_quote": true,
+      "support": "passed"
+    },
+    {
+      "id": "literal_french_exact",
+      "question": "Quelle est la tension d’entrée du AX920 à courant de crête de sortie = 17 mA ?",
+      "text": "La tension d’entrée du AX920 est de 4.1 V à courant de crête de sortie = 17 mA.",
+      "expected_covered": true,
+      "status": "covered",
+      "matched": 1,
+      "missing": [],
+      "full_quote": true,
+      "support": "passed"
+    },
+    {
+      "id": "exception_other_variable_equal",
+      "question": "What is the input voltage of AX920 at input current = 17 mA?",
+      "text": "The input voltage of AX920 is 4.1 V at input current = 17 mA except at output current = 17 mA.",
+      "expected_covered": false,
+      "status": "partial",
+      "matched": 0,
+      "missing": [
+        "requested_condition_not_established",
+        "requested_property_document",
+        "quantity_value_unit",
+        "requested_subject_quantity"
+      ],
+      "full_quote": true,
+      "support": "passed"
+    },
+    {
+      "id": "exception_other_variable_different",
+      "question": "What is the input voltage of AX920 at input current = 17 mA?",
+      "text": "The input voltage of AX920 is 4.1 V at input current = 17 mA except at output current = 19 mA.",
+      "expected_covered": false,
+      "status": "partial",
+      "matched": 0,
+      "missing": [
+        "requested_condition_not_established",
+        "requested_property_document",
+        "quantity_value_unit",
+        "requested_subject_quantity"
+      ],
+      "full_quote": true,
+      "support": "passed"
+    },
+    {
+      "id": "exception_same_variable_equal",
+      "question": "What is the input voltage of AX920 at input current = 17 mA?",
+      "text": "The input voltage of AX920 is 4.1 V at input current = 17 mA except at input current = 17 mA.",
+      "expected_covered": false,
+      "status": "partial",
+      "matched": 0,
+      "missing": [
+        "requested_condition_not_established",
+        "requested_property_document",
+        "quantity_value_unit",
+        "requested_subject_quantity"
+      ],
+      "full_quote": true,
+      "support": "passed"
+    },
+    {
+      "id": "exception_same_variable_different",
+      "question": "What is the input voltage of AX920 at input current = 17 mA?",
+      "text": "The input voltage of AX920 is 4.1 V at input current = 17 mA except at input current = 19 mA.",
+      "expected_covered": true,
+      "status": "covered",
+      "matched": 1,
+      "missing": [],
+      "full_quote": true,
+      "support": "passed"
+    },
+    {
+      "id": "exception_other_variable_disjoint_established",
+      "question": "What is the input voltage of AX920 at input current = 17 mA?",
+      "text": "The input voltage of AX920 is 4.1 V at input current = 17 mA and output current = 17 mA except at output current = 19 mA.",
+      "expected_covered": true,
+      "status": "covered",
+      "matched": 1,
+      "missing": [],
+      "full_quote": true,
+      "support": "passed"
+    }
+  ],
+  "reference_commit": "9930d5b434ad23c9f6b2b3e16ce36fda7f0c417c",
+  "qualification_scope": "development_contracts_only",
+  "product_sha256": {
+    "services/api/answer_contract.py": "f3965a1456706a2a8d42b184d5cf28908462d1cc7feb305dcdf84ffba5a0fd93",
+    "services/api/point_conditions.py": "bfcd1feee6de55380702f02e3f478efdd61f40b692b344a25f4ce51932224921",
+    "tests/unit/test_i7_property_relations.py": "c0942c1df9b46ae1ccfad218f1a171c7f48ade0cd1ab8c328795185632e3fff1",
+    "tests/unit/test_i5_pj_numeric_semantics.py": "55bf43d99c0656a9436ab227c99e6dd6dac5a5368343995c8bf3a10bf9c875ab"
+  }
+}

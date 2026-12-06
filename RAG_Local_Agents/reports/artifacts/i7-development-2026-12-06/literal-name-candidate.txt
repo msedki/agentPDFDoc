@@ -1,0 +1,219 @@
+...............................................................FF....... [ 24%]
+......................F...F........................................F.... [ 49%]
+.......F..................FFFF..............F........................... [ 73%]
+........................................................................ [ 98%]
+.....                                                                    [100%]
+=================================== FAILURES ===================================
+_ test_a_qualified_numeric_condition_keeps_its_exclusion[\xe0 l\u2019exception de-output current] _
+
+name = 'output current', exclusion = 'à l’exception de'
+
+    @pytest.mark.parametrize("name", ["output current", "courant de sortie"])
+    @pytest.mark.parametrize("exclusion", ["unless", "except at", "à l’exception de"])
+    def test_a_qualified_numeric_condition_keeps_its_exclusion(name, exclusion):
+        text = f"The input voltage of AX920 is 4.1 V {exclusion} {name} = 17 mA."
+        cat = catalogue(f"What is the input voltage of AX920 at {name} = 17 mA?", [excerpt("R001", text)])
+        result = render(cat, ["R001"])
+>       assert not condition_measures(text)
+E       assert not [{'quantity': 'current', 'symbol': "l'exception de output current", 'aliases': [], 'value': '0.017', ...}]
+E        +  where [{'quantity': 'current', 'symbol': "l'exception de output current", 'aliases': [], 'value': '0.017', ...}] = condition_measures('The input voltage of AX920 is 4.1 V à l’exception de output current = 17 mA.')
+
+tests/unit/test_i7_property_relations.py:313: AssertionError
+_ test_a_qualified_numeric_condition_keeps_its_exclusion[\xe0 l\u2019exception de-courant de sortie] _
+
+name = 'courant de sortie', exclusion = 'à l’exception de'
+
+    @pytest.mark.parametrize("name", ["output current", "courant de sortie"])
+    @pytest.mark.parametrize("exclusion", ["unless", "except at", "à l’exception de"])
+    def test_a_qualified_numeric_condition_keeps_its_exclusion(name, exclusion):
+        text = f"The input voltage of AX920 is 4.1 V {exclusion} {name} = 17 mA."
+        cat = catalogue(f"What is the input voltage of AX920 at {name} = 17 mA?", [excerpt("R001", text)])
+        result = render(cat, ["R001"])
+>       assert not condition_measures(text)
+E       assert not [{'quantity': 'current', 'symbol': "l'exception de courant de sortie", 'aliases': [], 'value': '0.017', ...}]
+E        +  where [{'quantity': 'current', 'symbol': "l'exception de courant de sortie", 'aliases': [], 'value': '0.017', ...}] = condition_measures('The input voltage of AX920 is 4.1 V à l’exception de courant de sortie = 17 mA.')
+
+tests/unit/test_i7_property_relations.py:313: AssertionError
+_ test_an_unknown_nominal_prefix_cannot_strip_a_point_exclusion[\xe0 l\u2019exception de] _
+
+operator = 'à l’exception de'
+
+    @pytest.mark.parametrize("operator", ["not at", "except at", "unless", "à l’exception de"])
+    def test_an_unknown_nominal_prefix_cannot_strip_a_point_exclusion(operator):
+        text = f"The input voltage of AX920 is 4.1 V {operator} peak output current = 17 mA."
+>       assert condition_measures(text) == []
+E       assert [{'quantity':...'0.017', ...}] == []
+E
+E         Left contains one more item: {'quantity': 'current', 'symbol': "l'exception de peak output current", 'aliases': [], 'value': '0.017', ...}
+E         Use -v to get more diff
+
+tests/unit/test_i7_property_relations.py:392: AssertionError
+_ test_a_condition_outside_the_bounded_name_grammar_remains_an_explicit_limit[peak output current = 17 mA] _
+
+condition = 'peak output current = 17 mA'
+
+    @pytest.mark.parametrize("condition", [
+        "at output current is enabled = 17 mA",
+        "peak output current = 17 mA",
+        "at one two three four five six seven eight output current = 17 mA",
+    ])
+    def test_a_condition_outside_the_bounded_name_grammar_remains_an_explicit_limit(condition):
+        question = f"What is the input voltage of AX920, {condition}?"
+        text = f"The input voltage of AX920 is 4.1 V, {condition}."
+        assert condition_measures(condition) == []
+        result = render(catalogue(question, [excerpt("R001", text)]), ["R001"])
+        assert result["answer_contract"]["status"] != "covered"
+        assert not result["answer_contract"]["matched_relations"]
+        assert any(item["requirement"] == "point_condition_name_not_supported"
+                   for item in result["answer_contract"]["missing"])
+>       assert text in result["text"] and result["citation_spans"]
+E       AssertionError: assert ('The input voltage of AX920 is 4.1 V, peak output current = 17 mA.' in 'L’analyse littérale ne relie pas toute la demande à une relation vérifiable dans les passages retenus. Cette limite d’analyse ne démontre pas l’absence de l’information dans les documents.')
+
+tests/unit/test_i7_property_relations.py:423: AssertionError
+_ test_positive_point_condition_remains_available[Output current is 8 mA at TA = 25 \xb0C, except at VDD = 0 V.] _
+
+text = 'Output current is 8 mA at TA = 25 °C, except at VDD = 0 V.'
+
+    @pytest.mark.parametrize("text", [
+        "Output current is 8 mA at TA = 25 °C.",
+        "Output current is 8 mA when TA = 25 °C.",
+        "Output current is 8 mA at TA = 25 °C, except at VDD = 0 V.",
+    ])
+    def test_positive_point_condition_remains_available(text):
+        assessment = AnswerContract("What output current at TA = 25 °C?", "question").assess([excerpt("R001", text)])
+>       assert assessment["status"] == "covered"
+E       AssertionError: assert 'partial' == 'covered'
+E
+E         - covered
+E         + partial
+
+tests/unit/test_i5_pj_numeric_semantics.py:95: AssertionError
+_ test_distinct_explicit_exception_does_not_replace_the_positive_point[TJ = 25 \xb0C] _
+
+excepted = 'TJ = 25 °C'
+
+    @pytest.mark.parametrize("excepted", ["TA = 85 °C", "TJ = 25 °C"])
+    def test_distinct_explicit_exception_does_not_replace_the_positive_point(excepted):
+        text = f"Output current is 8 mA at TA = 25 °C except at {excepted}."
+        cat = catalogue("What output current at TA = 25 °C?", [excerpt("R001", text)])
+        result = render(cat)
+>       assert result["answer_contract"]["status"] == "covered"
+E       AssertionError: assert 'partial' == 'covered'
+E
+E         - covered
+E         + partial
+
+tests/unit/test_i5_pj_numeric_semantics.py:156: AssertionError
+_ test_nominal_exclusion_is_a_point_operator_not_an_included_condition[\xe0 l'exception de] _
+
+prefix = "à l'exception de"
+
+    @pytest.mark.parametrize("prefix", [
+        "à l'exception de",
+        "à l’exception de",
+        "à l'exclusion de",
+        "à l’exclusion de",
+        "with the exception of",
+        "with exception of",
+    ])
+    def test_nominal_exclusion_is_a_point_operator_not_an_included_condition(prefix):
+        text = "Output current is 17 mA " + prefix + " TA = 32 °C."
+>       assert condition_measures(text) == []
+E       assert [{'quantity':...305.15', ...}] == []
+E
+E         Left contains one more item: {'quantity': 'temperature', 'symbol': "l'exception de ta", 'aliases': [], 'value': '305.15', ...}
+E         Use -v to get more diff
+
+tests/unit/test_i6_relations_scope.py:31: AssertionError
+_ test_nominal_exclusion_is_a_point_operator_not_an_included_condition[\xe0 l\u2019exception de] _
+
+prefix = 'à l’exception de'
+
+    @pytest.mark.parametrize("prefix", [
+        "à l'exception de",
+        "à l’exception de",
+        "à l'exclusion de",
+        "à l’exclusion de",
+        "with the exception of",
+        "with exception of",
+    ])
+    def test_nominal_exclusion_is_a_point_operator_not_an_included_condition(prefix):
+        text = "Output current is 17 mA " + prefix + " TA = 32 °C."
+>       assert condition_measures(text) == []
+E       assert [{'quantity':...305.15', ...}] == []
+E
+E         Left contains one more item: {'quantity': 'temperature', 'symbol': "l'exception de ta", 'aliases': [], 'value': '305.15', ...}
+E         Use -v to get more diff
+
+tests/unit/test_i6_relations_scope.py:31: AssertionError
+_ test_nominal_exclusion_is_a_point_operator_not_an_included_condition[\xe0 l'exclusion de] _
+
+prefix = "à l'exclusion de"
+
+    @pytest.mark.parametrize("prefix", [
+        "à l'exception de",
+        "à l’exception de",
+        "à l'exclusion de",
+        "à l’exclusion de",
+        "with the exception of",
+        "with exception of",
+    ])
+    def test_nominal_exclusion_is_a_point_operator_not_an_included_condition(prefix):
+        text = "Output current is 17 mA " + prefix + " TA = 32 °C."
+>       assert condition_measures(text) == []
+E       assert [{'quantity':...305.15', ...}] == []
+E
+E         Left contains one more item: {'quantity': 'temperature', 'symbol': "l'exclusion de ta", 'aliases': [], 'value': '305.15', ...}
+E         Use -v to get more diff
+
+tests/unit/test_i6_relations_scope.py:31: AssertionError
+_ test_nominal_exclusion_is_a_point_operator_not_an_included_condition[\xe0 l\u2019exclusion de] _
+
+prefix = 'à l’exclusion de'
+
+    @pytest.mark.parametrize("prefix", [
+        "à l'exception de",
+        "à l’exception de",
+        "à l'exclusion de",
+        "à l’exclusion de",
+        "with the exception of",
+        "with exception of",
+    ])
+    def test_nominal_exclusion_is_a_point_operator_not_an_included_condition(prefix):
+        text = "Output current is 17 mA " + prefix + " TA = 32 °C."
+>       assert condition_measures(text) == []
+E       assert [{'quantity':...305.15', ...}] == []
+E
+E         Left contains one more item: {'quantity': 'temperature', 'symbol': "l'exclusion de ta", 'aliases': [], 'value': '305.15', ...}
+E         Use -v to get more diff
+
+tests/unit/test_i6_relations_scope.py:31: AssertionError
+_ test_question_exclusion_cannot_disappear_into_an_unrestricted_lookup[Quel courant de sortie \xe0 l\u2019exception de TA = 32 \xb0C ?] _
+
+question = 'Quel courant de sortie à l’exception de TA = 32 °C ?'
+
+    @pytest.mark.parametrize("question", [
+        "Quel courant de sortie à l’exception de TA = 32 °C ?",
+        "What output current with the exception of TA = 32 °C?",
+    ])
+    def test_question_exclusion_cannot_disappear_into_an_unrestricted_lookup(question):
+        cat, result = assess_source(question, "Output current is 17 mA at TA = 32 °C.")
+>       assert "excluded_point_condition_not_supported" in cat.contract.parse_failures
+E       AssertionError: assert 'excluded_point_condition_not_supported' in []
+E        +  where [] = AnswerContract(question='Quel courant de sortie à l’exception de TA = 32 °C ?', mode='question', scope={}, cell_contex...ption de TA = 32 °C', 'start': 23, 'end': 50}]], request_clause='Quel courant de sortie à l’exception de TA = 32 °C ?').parse_failures
+E        +    where AnswerContract(question='Quel courant de sortie à l’exception de TA = 32 °C ?', mode='question', scope={}, cell_contex...ption de TA = 32 °C', 'start': 23, 'end': 50}]], request_clause='Quel courant de sortie à l’exception de TA = 32 °C ?') = Catalogue(mode='question', references=[{'id': 'R001', 'kind': 'excerpt', 'document_id': 'document-1', 'document_name':...equest_clause='Quel courant de sortie à l’exception de TA = 32 °C ?'), retrieval_limitations=[], required_documents=()).contract
+
+tests/unit/test_i6_relations_scope.py:90: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/test_i7_property_relations.py::test_a_qualified_numeric_condition_keeps_its_exclusion[\xe0 l\u2019exception de-output current]
+FAILED tests/unit/test_i7_property_relations.py::test_a_qualified_numeric_condition_keeps_its_exclusion[\xe0 l\u2019exception de-courant de sortie]
+FAILED tests/unit/test_i7_property_relations.py::test_an_unknown_nominal_prefix_cannot_strip_a_point_exclusion[\xe0 l\u2019exception de]
+FAILED tests/unit/test_i7_property_relations.py::test_a_condition_outside_the_bounded_name_grammar_remains_an_explicit_limit[peak output current = 17 mA]
+FAILED tests/unit/test_i5_pj_numeric_semantics.py::test_positive_point_condition_remains_available[Output current is 8 mA at TA = 25 \xb0C, except at VDD = 0 V.]
+FAILED tests/unit/test_i5_pj_numeric_semantics.py::test_distinct_explicit_exception_does_not_replace_the_positive_point[TJ = 25 \xb0C]
+FAILED tests/unit/test_i6_relations_scope.py::test_nominal_exclusion_is_a_point_operator_not_an_included_condition[\xe0 l'exception de]
+FAILED tests/unit/test_i6_relations_scope.py::test_nominal_exclusion_is_a_point_operator_not_an_included_condition[\xe0 l\u2019exception de]
+FAILED tests/unit/test_i6_relations_scope.py::test_nominal_exclusion_is_a_point_operator_not_an_included_condition[\xe0 l'exclusion de]
+FAILED tests/unit/test_i6_relations_scope.py::test_nominal_exclusion_is_a_point_operator_not_an_included_condition[\xe0 l\u2019exclusion de]
+FAILED tests/unit/test_i6_relations_scope.py::test_question_exclusion_cannot_disappear_into_an_unrestricted_lookup[Quel courant de sortie \xe0 l\u2019exception de TA = 32 \xb0C ?]
+11 failed, 282 passed in 4.47s

@@ -1,0 +1,21 @@
+........................................................................ [ 23%]
+........................................................................ [ 47%]
+.................................................F...................... [ 70%]
+........................................................................ [ 94%]
+.................                                                        [100%]
+=================================== FAILURES ===================================
+__ test_nominal_exclusion_propagates_only_across_explicit_point_coordination ___
+
+    def test_nominal_exclusion_propagates_only_across_explicit_point_coordination():
+        text = "Output current is 17 mA à l’exception de (TA = 32 °C) ou TA = 43 °C."
+        assert condition_measures(text) == []
+>       assert [point["value"] for point in condition_measures(text, excluded=True)] == ["305.15", "316.15"]
+E       AssertionError: assert ['305.15'] == ['305.15', '316.15']
+E
+E         Right contains one more item: '316.15'
+E         Use -v to get more diff
+
+tests/unit/test_i6_relations_scope.py:58: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/test_i6_relations_scope.py::test_nominal_exclusion_propagates_only_across_explicit_point_coordination
+1 failed, 304 passed in 4.63s

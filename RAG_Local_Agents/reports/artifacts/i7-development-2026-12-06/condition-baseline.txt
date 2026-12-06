@@ -1,0 +1,226 @@
+..................................FFFFFFFFF                              [100%]
+=================================== FAILURES ===================================
+_ test_a_condition_descriptor_does_not_become_a_requested_property[What is the input voltage of AX920 at output current = 17 mA?-at output current = 17 mA-False] _
+
+question = 'What is the input voltage of AX920 at output current = 17 mA?'
+condition = 'at output current = 17 mA', french = False
+
+    @pytest.mark.parametrize(("question", "condition", "french"), [
+        ("What is the input voltage of AX920 at output current = 17 mA?", "at output current = 17 mA", False),
+        ("At output current = 17 mA, what is the input voltage of AX920?", "at output current = 17 mA", False),
+        ("What is the input voltage of AX920 when the output is enabled?", "when the output is enabled", False),
+        ("When the output is enabled, what is the input voltage of AX920?", "when the output is enabled", False),
+        ("Quelle est la tension d’entrée du AX920 lorsque la sortie est activée ?", "lorsque la sortie est activée", True),
+        ("Lorsque la sortie est activée, quelle est la tension d’entrée du AX920 ?", "lorsque la sortie est activée", True),
+    ])
+    def test_a_condition_descriptor_does_not_become_a_requested_property(question, condition, french):
+        clauses = ([f"La tension d’entrée du AX920 est de 4.1 V {condition}.",
+                    f"La tension de sortie du AX920 est de 8.3 V {condition}."] if french else
+                   [f"The input voltage of AX920 is 4.1 V {condition}.",
+                    f"The output voltage of AX920 is 8.3 V {condition}."])
+        cat = catalogue(question, [excerpt("R001", " ".join(clauses))])
+>       assert cat.contract.requested_properties == ["input"]
+E       AssertionError: assert ['input', 'output'] == ['input']
+E
+E         Left contains one more item: 'output'
+E         Use -v to get more diff
+
+tests/unit/test_i7_property_relations.py:225: AssertionError
+_ test_a_condition_descriptor_does_not_become_a_requested_property[At output current = 17 mA, what is the input voltage of AX920?-at output current = 17 mA-False] _
+
+question = 'At output current = 17 mA, what is the input voltage of AX920?'
+condition = 'at output current = 17 mA', french = False
+
+    @pytest.mark.parametrize(("question", "condition", "french"), [
+        ("What is the input voltage of AX920 at output current = 17 mA?", "at output current = 17 mA", False),
+        ("At output current = 17 mA, what is the input voltage of AX920?", "at output current = 17 mA", False),
+        ("What is the input voltage of AX920 when the output is enabled?", "when the output is enabled", False),
+        ("When the output is enabled, what is the input voltage of AX920?", "when the output is enabled", False),
+        ("Quelle est la tension d’entrée du AX920 lorsque la sortie est activée ?", "lorsque la sortie est activée", True),
+        ("Lorsque la sortie est activée, quelle est la tension d’entrée du AX920 ?", "lorsque la sortie est activée", True),
+    ])
+    def test_a_condition_descriptor_does_not_become_a_requested_property(question, condition, french):
+        clauses = ([f"La tension d’entrée du AX920 est de 4.1 V {condition}.",
+                    f"La tension de sortie du AX920 est de 8.3 V {condition}."] if french else
+                   [f"The input voltage of AX920 is 4.1 V {condition}.",
+                    f"The output voltage of AX920 is 8.3 V {condition}."])
+        cat = catalogue(question, [excerpt("R001", " ".join(clauses))])
+>       assert cat.contract.requested_properties == ["input"]
+E       AssertionError: assert ['input', 'output'] == ['input']
+E
+E         Left contains one more item: 'output'
+E         Use -v to get more diff
+
+tests/unit/test_i7_property_relations.py:225: AssertionError
+_ test_a_condition_descriptor_does_not_become_a_requested_property[What is the input voltage of AX920 when the output is enabled?-when the output is enabled-False] _
+
+question = 'What is the input voltage of AX920 when the output is enabled?'
+condition = 'when the output is enabled', french = False
+
+    @pytest.mark.parametrize(("question", "condition", "french"), [
+        ("What is the input voltage of AX920 at output current = 17 mA?", "at output current = 17 mA", False),
+        ("At output current = 17 mA, what is the input voltage of AX920?", "at output current = 17 mA", False),
+        ("What is the input voltage of AX920 when the output is enabled?", "when the output is enabled", False),
+        ("When the output is enabled, what is the input voltage of AX920?", "when the output is enabled", False),
+        ("Quelle est la tension d’entrée du AX920 lorsque la sortie est activée ?", "lorsque la sortie est activée", True),
+        ("Lorsque la sortie est activée, quelle est la tension d’entrée du AX920 ?", "lorsque la sortie est activée", True),
+    ])
+    def test_a_condition_descriptor_does_not_become_a_requested_property(question, condition, french):
+        clauses = ([f"La tension d’entrée du AX920 est de 4.1 V {condition}.",
+                    f"La tension de sortie du AX920 est de 8.3 V {condition}."] if french else
+                   [f"The input voltage of AX920 is 4.1 V {condition}.",
+                    f"The output voltage of AX920 is 8.3 V {condition}."])
+        cat = catalogue(question, [excerpt("R001", " ".join(clauses))])
+>       assert cat.contract.requested_properties == ["input"]
+E       AssertionError: assert ['input', 'output'] == ['input']
+E
+E         Left contains one more item: 'output'
+E         Use -v to get more diff
+
+tests/unit/test_i7_property_relations.py:225: AssertionError
+_ test_a_condition_descriptor_does_not_become_a_requested_property[When the output is enabled, what is the input voltage of AX920?-when the output is enabled-False] _
+
+question = 'When the output is enabled, what is the input voltage of AX920?'
+condition = 'when the output is enabled', french = False
+
+    @pytest.mark.parametrize(("question", "condition", "french"), [
+        ("What is the input voltage of AX920 at output current = 17 mA?", "at output current = 17 mA", False),
+        ("At output current = 17 mA, what is the input voltage of AX920?", "at output current = 17 mA", False),
+        ("What is the input voltage of AX920 when the output is enabled?", "when the output is enabled", False),
+        ("When the output is enabled, what is the input voltage of AX920?", "when the output is enabled", False),
+        ("Quelle est la tension d’entrée du AX920 lorsque la sortie est activée ?", "lorsque la sortie est activée", True),
+        ("Lorsque la sortie est activée, quelle est la tension d’entrée du AX920 ?", "lorsque la sortie est activée", True),
+    ])
+    def test_a_condition_descriptor_does_not_become_a_requested_property(question, condition, french):
+        clauses = ([f"La tension d’entrée du AX920 est de 4.1 V {condition}.",
+                    f"La tension de sortie du AX920 est de 8.3 V {condition}."] if french else
+                   [f"The input voltage of AX920 is 4.1 V {condition}.",
+                    f"The output voltage of AX920 is 8.3 V {condition}."])
+        cat = catalogue(question, [excerpt("R001", " ".join(clauses))])
+>       assert cat.contract.requested_properties == ["input"]
+E       AssertionError: assert ['input', 'output'] == ['input']
+E
+E         Left contains one more item: 'output'
+E         Use -v to get more diff
+
+tests/unit/test_i7_property_relations.py:225: AssertionError
+_ test_a_condition_descriptor_does_not_become_a_requested_property[Quelle est la tension d\u2019entr\xe9e du AX920 lorsque la sortie est activ\xe9e ?-lorsque la sortie est activ\xe9e-True] _
+
+question = 'Quelle est la tension d’entrée du AX920 lorsque la sortie est activée ?'
+condition = 'lorsque la sortie est activée', french = True
+
+    @pytest.mark.parametrize(("question", "condition", "french"), [
+        ("What is the input voltage of AX920 at output current = 17 mA?", "at output current = 17 mA", False),
+        ("At output current = 17 mA, what is the input voltage of AX920?", "at output current = 17 mA", False),
+        ("What is the input voltage of AX920 when the output is enabled?", "when the output is enabled", False),
+        ("When the output is enabled, what is the input voltage of AX920?", "when the output is enabled", False),
+        ("Quelle est la tension d’entrée du AX920 lorsque la sortie est activée ?", "lorsque la sortie est activée", True),
+        ("Lorsque la sortie est activée, quelle est la tension d’entrée du AX920 ?", "lorsque la sortie est activée", True),
+    ])
+    def test_a_condition_descriptor_does_not_become_a_requested_property(question, condition, french):
+        clauses = ([f"La tension d’entrée du AX920 est de 4.1 V {condition}.",
+                    f"La tension de sortie du AX920 est de 8.3 V {condition}."] if french else
+                   [f"The input voltage of AX920 is 4.1 V {condition}.",
+                    f"The output voltage of AX920 is 8.3 V {condition}."])
+        cat = catalogue(question, [excerpt("R001", " ".join(clauses))])
+>       assert cat.contract.requested_properties == ["input"]
+E       AssertionError: assert ['input', 'output'] == ['input']
+E
+E         Left contains one more item: 'output'
+E         Use -v to get more diff
+
+tests/unit/test_i7_property_relations.py:225: AssertionError
+_ test_a_condition_descriptor_does_not_become_a_requested_property[Lorsque la sortie est activ\xe9e, quelle est la tension d\u2019entr\xe9e du AX920 ?-lorsque la sortie est activ\xe9e-True] _
+
+question = 'Lorsque la sortie est activée, quelle est la tension d’entrée du AX920 ?'
+condition = 'lorsque la sortie est activée', french = True
+
+    @pytest.mark.parametrize(("question", "condition", "french"), [
+        ("What is the input voltage of AX920 at output current = 17 mA?", "at output current = 17 mA", False),
+        ("At output current = 17 mA, what is the input voltage of AX920?", "at output current = 17 mA", False),
+        ("What is the input voltage of AX920 when the output is enabled?", "when the output is enabled", False),
+        ("When the output is enabled, what is the input voltage of AX920?", "when the output is enabled", False),
+        ("Quelle est la tension d’entrée du AX920 lorsque la sortie est activée ?", "lorsque la sortie est activée", True),
+        ("Lorsque la sortie est activée, quelle est la tension d’entrée du AX920 ?", "lorsque la sortie est activée", True),
+    ])
+    def test_a_condition_descriptor_does_not_become_a_requested_property(question, condition, french):
+        clauses = ([f"La tension d’entrée du AX920 est de 4.1 V {condition}.",
+                    f"La tension de sortie du AX920 est de 8.3 V {condition}."] if french else
+                   [f"The input voltage of AX920 is 4.1 V {condition}.",
+                    f"The output voltage of AX920 is 8.3 V {condition}."])
+        cat = catalogue(question, [excerpt("R001", " ".join(clauses))])
+>       assert cat.contract.requested_properties == ["input"]
+E       AssertionError: assert ['input', 'output'] == ['input']
+E
+E         Left contains one more item: 'output'
+E         Use -v to get more diff
+
+tests/unit/test_i7_property_relations.py:225: AssertionError
+_ test_a_generic_request_stays_generic_when_a_condition_names_an_output[What are the voltages of AX920 when the output is enabled?] _
+
+question = 'What are the voltages of AX920 when the output is enabled?'
+
+    @pytest.mark.parametrize("question", [
+        "What are the voltages of AX920 when the output is enabled?",
+        "Quelles sont les tensions du AX920 lorsque la sortie est activée ?",
+    ])
+    def test_a_generic_request_stays_generic_when_a_condition_names_an_output(question):
+        condition = "lorsque la sortie est activée" if question.startswith("Quelles") else "when the output is enabled"
+        text = (f"The input voltage of AX920 is 4.1 V {condition}. "
+                f"The output voltage of AX920 is 8.3 V {condition}.")
+        cat = catalogue(question, [excerpt("R001", text)])
+>       assert cat.contract.requested_properties == []
+E       AssertionError: assert ['output'] == []
+E
+E         Left contains one more item: 'output'
+E         Use -v to get more diff
+
+tests/unit/test_i7_property_relations.py:245: AssertionError
+_ test_a_generic_request_stays_generic_when_a_condition_names_an_output[Quelles sont les tensions du AX920 lorsque la sortie est activ\xe9e ?] _
+
+question = 'Quelles sont les tensions du AX920 lorsque la sortie est activée ?'
+
+    @pytest.mark.parametrize("question", [
+        "What are the voltages of AX920 when the output is enabled?",
+        "Quelles sont les tensions du AX920 lorsque la sortie est activée ?",
+    ])
+    def test_a_generic_request_stays_generic_when_a_condition_names_an_output(question):
+        condition = "lorsque la sortie est activée" if question.startswith("Quelles") else "when the output is enabled"
+        text = (f"The input voltage of AX920 is 4.1 V {condition}. "
+                f"The output voltage of AX920 is 8.3 V {condition}.")
+        cat = catalogue(question, [excerpt("R001", text)])
+>       assert cat.contract.requested_properties == []
+E       AssertionError: assert ['output'] == []
+E
+E         Left contains one more item: 'output'
+E         Use -v to get more diff
+
+tests/unit/test_i7_property_relations.py:245: AssertionError
+_______ test_compound_component_does_not_borrow_its_conditions_property ________
+
+    def test_compound_component_does_not_borrow_its_conditions_property():
+        text = ("The input voltage of AX920 is 4.1 V. "
+                "The input current of AX920 is 7 mA when the input is enabled. "
+                "The output current of AX920 is 19 mA when the input is enabled.")
+        cat = catalogue("What are the input voltage and output current of AX920 when the input is enabled?",
+                        [excerpt("R001", text)])
+>       assert [(part.quantity, part.requested_properties) for part in cat.contract.components] == [
+            ("voltage", ["input"]), ("current", ["output"]),
+        ]
+E       AssertionError: assert [('voltage', ...', 'output'])] == [('voltage', ..., ['output'])]
+E
+E         At index 1 diff: ('current', ['input', 'output']) != ('current', ['output'])
+E         Use -v to get more diff
+
+tests/unit/test_i7_property_relations.py:258: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/test_i7_property_relations.py::test_a_condition_descriptor_does_not_become_a_requested_property[What is the input voltage of AX920 at output current = 17 mA?-at output current = 17 mA-False]
+FAILED tests/unit/test_i7_property_relations.py::test_a_condition_descriptor_does_not_become_a_requested_property[At output current = 17 mA, what is the input voltage of AX920?-at output current = 17 mA-False]
+FAILED tests/unit/test_i7_property_relations.py::test_a_condition_descriptor_does_not_become_a_requested_property[What is the input voltage of AX920 when the output is enabled?-when the output is enabled-False]
+FAILED tests/unit/test_i7_property_relations.py::test_a_condition_descriptor_does_not_become_a_requested_property[When the output is enabled, what is the input voltage of AX920?-when the output is enabled-False]
+FAILED tests/unit/test_i7_property_relations.py::test_a_condition_descriptor_does_not_become_a_requested_property[Quelle est la tension d\u2019entr\xe9e du AX920 lorsque la sortie est activ\xe9e ?-lorsque la sortie est activ\xe9e-True]
+FAILED tests/unit/test_i7_property_relations.py::test_a_condition_descriptor_does_not_become_a_requested_property[Lorsque la sortie est activ\xe9e, quelle est la tension d\u2019entr\xe9e du AX920 ?-lorsque la sortie est activ\xe9e-True]
+FAILED tests/unit/test_i7_property_relations.py::test_a_generic_request_stays_generic_when_a_condition_names_an_output[What are the voltages of AX920 when the output is enabled?]
+FAILED tests/unit/test_i7_property_relations.py::test_a_generic_request_stays_generic_when_a_condition_names_an_output[Quelles sont les tensions du AX920 lorsque la sortie est activ\xe9e ?]
+FAILED tests/unit/test_i7_property_relations.py::test_compound_component_does_not_borrow_its_conditions_property
+9 failed, 34 passed in 1.01s

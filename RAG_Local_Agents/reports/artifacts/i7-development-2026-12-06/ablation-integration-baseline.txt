@@ -1,0 +1,24 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____ test_exception_ablation_really_restores_the_excluded_point_acceptance _____
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f2e0b9d4320>
+
+    def test_exception_ablation_really_restores_the_excluded_point_acceptance(monkeypatch):
+        from services.api import point_conditions
+
+        question = "What is the output current at TA = 25 °C?"
+        text = "Output current is 8 mA unless TA = 25 °C."
+        assert product_assessment(question, text)["status"] != "covered"
+        monkeypatch.setattr(point_conditions, "point_is_excluded", point_conditions.point_is_excluded)
+        apply_ablation("exception_guard")
+>       assert product_assessment(question, text)["status"] == "covered"
+E       AssertionError: assert 'partial' == 'covered'
+E
+E         - covered
+E         + partial
+
+tests/unit/test_support_benchmark.py:197: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/test_support_benchmark.py::test_exception_ablation_really_restores_the_excluded_point_acceptance
+1 failed in 0.55s

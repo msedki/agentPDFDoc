@@ -48,7 +48,7 @@ from .literal_evidence import (
 )
 from .numeric_semantics import has_nonexact_numeric_modifier
 from .point_conditions import condition_measures as _condition_measures
-from .point_conditions import has_excluded_point_condition
+from .point_conditions import has_excluded_point_condition, unsupported_point_conditions
 from .predicate_conditions import CONNECTOR as PREDICATE_CONDITION_CONNECTOR
 from .predicate_conditions import predicate_conditions, predicates_established
 
@@ -579,7 +579,7 @@ def _local_condition(line, start, end):
     # A preceding assertion separated by a semicolon cannot donate its own
     # temperature condition to the next quantity.
     prefix = line[:start].rsplit(";", 1)[-1]
-    before = ([prefix.strip()] if has_excluded_point_condition(prefix)
+    before = ([prefix.strip()] if has_excluded_point_condition(prefix) or unsupported_point_conditions(prefix)
               else [item["text"] for item in _condition_measures(prefix)])
     after = line[end:].strip()
     return " ; ".join([*before, *([after] if after.strip(" .;") else [])])
@@ -740,6 +740,41 @@ def _properties(text: str, quantity: str) -> list[str]:
     if quantity == "voltage" and re.search(r"\bVS\b|(?<!\w)V\+(?!\w)", text) and "supply" not in properties:
         properties.append("supply")
     return properties
+
+
+def _requested_quantity_text(text: str, quantity: str) -> str:
+    """Keep explicit conditions out of the requested property's descriptors.
+
+    This is a lexical view of the question only. Conditions, source evidence
+    and offsets retain their original text. A condition is removed only when
+    the requested quantity still has its own written anchor outside it.
+    """
+    if not quantity:
+        return text
+    visible = list(text)
+
+    def mask_condition(start, end):
+        remaining = folded(text[:start] + " " + text[end:])
+        if (re.search(QUANTITIES[quantity], remaining)
+                or quantity == "voltage" and SUPPLY_RANGE_LANGUAGE.search(remaining)):
+            visible[start:end] = " " * (end - start)
+
+    for marker in PREDICATE_CONDITION_CONNECTOR.finditer(text):
+        boundary = re.search(r"(?<!\d)[;,](?!\d)|[!?]|\n", text[marker.end():])
+        end = marker.end() + boundary.start() if boundary else len(text)
+        mask_condition(marker.start(), end)
+    for point in [*_condition_measures(text), *_condition_measures(text, excluded=True),
+                  *unsupported_point_conditions(text)]:
+        mask_condition(point["start"], point["end"])
+    requested = "".join(visible)
+    if (not re.search(QUANTITIES[quantity], folded(requested))
+            and not (quantity == "voltage" and SUPPLY_RANGE_LANGUAGE.search(folded(requested)))):
+        return text
+    return requested
+
+
+def _requested_properties(text: str, quantity: str) -> list[str]:
+    return _properties(_requested_quantity_text(text, quantity), quantity) if quantity else []
 
 
 def _requested_quantities(normalized: str) -> list[str]:
@@ -1257,13 +1292,14 @@ def _quantity_lines(reference: dict[str, Any], quantity: str, requested_role: st
             relative_start = match.start() - clause_start
             relative_end = match.end() - clause_start
             prefix, suffix = line[clause_start:match.start()], line[match.end():clause_end]
-            suffix_label = re.split(r"[,;]|\b(?:at|when|for|pour|lorsque|a|à)\b", suffix, maxsplit=1, flags=re.IGNORECASE)[0]
+            suffix_label = re.split(r"[,;]|\b(?:at|when|for|pour|lorsque|a|à|unless|except|sauf|if|si|quand)\b",
+                                    suffix, maxsplit=1, flags=re.IGNORECASE)[0]
             if clause_scopes:
                 suffix_label = suffix_label.rstrip(" .!?")
             local_label = prefix + " " + suffix_label
             for low, high, local_quantity in qualifier_scopes:
                 if local_quantity == quantity and low <= match.start() <= match.end() <= high:
-                    qualifier_suffix = re.split(r"[,;]|\b(?:at|when|for|pour|lorsque|a|à)\b",
+                    qualifier_suffix = re.split(r"[,;]|\b(?:at|when|for|pour|lorsque|a|à|unless|except|sauf|if|si|quand)\b",
                                                 line[match.end():high], maxsplit=1, flags=re.IGNORECASE)[0]
                     local_label = line[low:match.start()] + " " + qualifier_suffix
                     break
@@ -1710,7 +1746,8 @@ class AnswerContract:
         # requested output quantity. Preserve its original spelling for parsing
         # units (mA/MA, °C, V); normalization is used only for routing words.
         quantity_question = list(self.question)
-        for point in [*_condition_measures(self.question), *_condition_measures(self.question, excluded=True)]:
+        for point in [*_condition_measures(self.question), *_condition_measures(self.question, excluded=True),
+                      *unsupported_point_conditions(self.question)]:
             quantity_question[point["start"]:point["end"]] = " " * (point["end"] - point["start"])
         quantities = _requested_quantities(folded("".join(quantity_question)))
         self.quantity = quantities[0] if len(quantities) == 1 else None
@@ -1725,8 +1762,10 @@ class AnswerContract:
         self.requested_temperature_conditions = (self.quantity == "voltage"
                                                  and bool(TEMPERATURE_CONDITION_ATTACHMENT.search(normalized)))
         self.requested_general_conditions = bool(re.search(r"\b(?:conditions?\s+generales?|general\s+(?:test\s+)?conditions?)\b", normalized))
-        self.requested_properties = _properties(self.question, self.quantity or "")
-        self.requested_bound = _bound_role(self.question)
+        requested_quantity_text = _requested_quantity_text(self.question, self.quantity or "")
+        requested_quantity_normalized = folded(requested_quantity_text)
+        self.requested_properties = _requested_properties(self.question, self.quantity or "")
+        self.requested_bound = _bound_role(requested_quantity_text)
         self.requested_point_conditions = _condition_measures(self.question)
         self.requested_predicate_conditions = predicate_conditions(self.question)
         self.requested_condition_alternatives = _point_condition_alternatives(self.question, self.requested_point_conditions)
@@ -1734,9 +1773,9 @@ class AnswerContract:
                                                if re.search(pattern, normalized)] if re.search(r"\b(?:supply|alimentation)\b", normalized) else []
         self.scope_read_requested = bool(SCOPE_READ_LANGUAGE.search(normalized))
         self.unit_requested = bool(UNIT_LANGUAGE.search(normalized))
-        self.requested_role = _role(self.question)
-        self.guarantee_required = bool(GUARANTEE_LANGUAGE.search(normalized))
-        self.requested_roles = [role for role, pattern in ROLES.items() if re.search(pattern, normalized)]
+        self.requested_role = _role(requested_quantity_text)
+        self.guarantee_required = bool(GUARANTEE_LANGUAGE.search(requested_quantity_normalized))
+        self.requested_roles = [role for role, pattern in ROLES.items() if re.search(pattern, requested_quantity_normalized)]
         # Asking for the conditions attached to typical values does not request
         # a second value whose role would be "characterization".
         if ("characterization" in self.requested_roles and len(self.requested_roles) > 1
@@ -1776,6 +1815,8 @@ class AnswerContract:
             self.question, enabled=bool(explicit_cell_language or cell_context and CELL_LANGUAGE.search(normalized)))
         if has_excluded_point_condition(self.question):
             self.parse_failures.append("excluded_point_condition_not_supported")
+        if unsupported_point_conditions(self.question):
+            self.parse_failures.append("point_condition_name_not_supported")
         mentioned_cells = set(self.requested_cells)
         if self.quantity and not self.operation and not self.parse_failures and self.scope.get("kind") == "cell_range":
             scoped_range = CELL_RANGE.search(self.question)
@@ -1862,17 +1903,18 @@ class AnswerContract:
                 shared_predicates = predicate_conditions(shared_condition)
                 shared_points = _condition_measures(shared_condition)
                 for quantity, clause in clauses:
-                    normalized_clause = folded(clause)
+                    requested_clause = _requested_quantity_text(clause, quantity)
+                    normalized_clause = folded(requested_clause)
                     component = copy.copy(self)
                     component.components = []
                     component.request_clause = clause
                     component.quantity = quantity
                     component.kind = "comparison" if self.comparison_requested else "interval" if INTERVAL_LANGUAGE.search(normalized) else "value"
-                    component.requested_properties = _properties(clause, quantity)
+                    component.requested_properties = _requested_properties(clause, quantity)
                     component.requested_roles = [role for role, pattern in ROLES.items() if re.search(pattern, normalized_clause)]
                     component.requested_role = component.requested_roles[0] if len(component.requested_roles) == 1 else None
-                    component.guarantee_required = bool(GUARANTEE_LANGUAGE.search(folded(clause)))
-                    component.requested_bound = _bound_role(clause)
+                    component.guarantee_required = bool(GUARANTEE_LANGUAGE.search(normalized_clause))
+                    component.requested_bound = _bound_role(requested_clause)
                     component.requested_point_conditions = _condition_measures(clause)
                     for point in shared_points:
                         if point not in component.requested_point_conditions:
@@ -1892,6 +1934,8 @@ class AnswerContract:
                     component.parse_failures = (["excluded_point_condition_not_supported"]
                                                 if has_excluded_point_condition(clause)
                                                 or has_excluded_point_condition(shared_condition) else [])
+                    if "point_condition_name_not_supported" in self.parse_failures:
+                        component.parse_failures.append("point_condition_name_not_supported")
                     if predicate_scope_incomplete:
                         component.parse_failures.append("shared_predicate_scope_not_established")
                     self.components.append(component)
@@ -1989,8 +2033,18 @@ class AnswerContract:
 
     def _relation_rejections(self, fact):
         reasons = list(fact.get("note_issues", []))
+        # Admission uses the same explicit property as the obligations. A
+        # faithful quote can contain other properties of this quantity, but
+        # their relations do not answer this component's request. Keep the
+        # source span intact; generic and multi-property requests stay open
+        # to every property they actually request.
+        if self.requested_properties and fact.get("property") not in self.requested_properties:
+            reasons.append("requested_property_not_established")
         if "excluded_point_condition_not_supported" in self.parse_failures:
             reasons.append("excluded_point_condition_not_supported")
+        if ("point_condition_name_not_supported" in self.parse_failures
+                or unsupported_point_conditions(fact["condition"])):
+            reasons.append("point_condition_name_not_supported")
         if "shared_predicate_scope_not_established" in self.parse_failures:
             reasons.append("shared_predicate_scope_not_established")
         if fact.get("assertion_status", "asserted") != "asserted":
@@ -2023,6 +2077,8 @@ class AnswerContract:
 
     @staticmethod
     def _matches_points(fact, requested_points):
+        if unsupported_point_conditions(fact["condition"]):
+            return False
         available = _condition_measures(fact["condition"])
         excluded = _condition_measures(fact["condition"], excluded=True)
         def overlaps(left, right):
@@ -2043,6 +2099,17 @@ class AnswerContract:
                 # Only the same named test variable is overridden. Distinct
                 # variables/quantities cannot substitute for one another.
                 available = [*local, *(item for item in general if (item["quantity"], item["symbol"]) not in local_keys)]
+        def disjoint(left, right):
+            left_symbols = {name for name in [left.get("symbol"), *left.get("aliases", [])] if name}
+            right_symbols = {name for name in [right.get("symbol"), *right.get("aliases", [])] if name}
+            return (left["quantity"] == right["quantity"] and left["value"] != right["value"]
+                    and (bool(left_symbols & right_symbols) or not left_symbols and not right_symbols))
+        # Distinct variable names are not evidence of mutually exclusive
+        # states: input and output may simultaneously have the same current.
+        # Every exception needs a different point of that same asserted
+        # variable before it can be treated as inapplicable here.
+        if any(not any(disjoint(point, exception) for point in available) for exception in excluded):
+            return False
         return all(any(point["quantity"] == requested["quantity"] and point["value"] == requested["value"]
                        and (not requested.get("symbol") or requested["symbol"] in [point["symbol"], *point.get("aliases", [])])
                        and (not requested.get("label") or requested["label"] == folded(point.get("symbol") or ""))
@@ -2906,6 +2973,9 @@ def _assessment_notice(assessment: dict[str, Any]) -> str | None:
             return "La source qualifie une donnée d'incertaine ou d'approximative. Cette réserve est conservée ; aucune valeur certaine n'en est déduite."
         return "Une ambiguïté subsiste dans les preuves retenues (lecture, adresse ou rôle de la grandeur). Les données brutes sont conservées ; aucune correction n'est supposée."
     if status == "partial":
+        if any(item["requirement"] == "point_condition_name_not_supported" for item in assessment["missing"]):
+            return ("Le nom complet d’une condition chiffrée n’est pas reconnu par l’analyse littérale. "
+                    "Les citations sont conservées ; aucune valeur n’est certifiée à partir d’une partie de ce nom.")
         if any(item["requirement"] == "excluded_point_condition_not_supported" for item in assessment["missing"]):
             return ("La demande exclut une condition chiffrée. L’analyse littérale ne détermine pas les autres "
                     "conditions auxquelles la valeur s’applique ; les extraits cités ne valent pas réponse à ce complément.")
