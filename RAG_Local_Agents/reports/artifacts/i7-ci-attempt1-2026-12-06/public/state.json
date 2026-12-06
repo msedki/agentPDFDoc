@@ -1,0 +1,80 @@
+{
+  "protocol_id": "I7-PROP-independent-20261206-v1",
+  "baseline": "/home/runner/work/agentPDFDoc/agentPDFDoc/baseline",
+  "candidate": "/home/runner/work/agentPDFDoc/agentPDFDoc/candidate",
+  "candidate_sha": "efdfea2903587011672513f3e553e45d77768bc5",
+  "identities": {
+    "baseline": {
+      "git_head": "9930d5b434ad23c9f6b2b3e16ce36fda7f0c417c",
+      "source_manifest_sha256": "4e25dceaf9c1b5334d096c99cb2eda46b13932576658c9857cc92bc2dc8dcee6",
+      "common_files": {
+        "config/enhanced-4b.yaml": "092da8f90103654027cee93ce0edcc9a312f45b70078047cfe4c1eeebdcf5716",
+        "config/enhanced-4b.lock.json": "a54216caeb794243fbb7e35118ade70a533fe25db4f4eea73c1b673aaff24f88",
+        "config/artifacts.lock.json": "6df70192fbaab2857048236638f0c0e2a70c480f8fa796afa2924fe8836dae7d",
+        "pyproject.toml": "703cc511f399c458b0d55ee7d70e9c2d7abf80204352dd00b3af130ee754d5e8",
+        "uv.lock": "898b33d18e9ba76ccfabdf255cb2faa71df7c3cbd41321ed0fc7643e82c3ae37",
+        "bootstrap.sh": "146d1b118ce9f961d9830b17f155b0d1896470cab4f5b8effac4b1616c7401bb"
+      }
+    },
+    "candidate": {
+      "git_head": "efdfea2903587011672513f3e553e45d77768bc5",
+      "source_manifest_sha256": "455d949dff6edea9be2c7b118b7d9833d6d506360f72d30974ae412d96e6f43d",
+      "common_files": {
+        "config/enhanced-4b.yaml": "092da8f90103654027cee93ce0edcc9a312f45b70078047cfe4c1eeebdcf5716",
+        "config/enhanced-4b.lock.json": "a54216caeb794243fbb7e35118ade70a533fe25db4f4eea73c1b673aaff24f88",
+        "config/artifacts.lock.json": "6df70192fbaab2857048236638f0c0e2a70c480f8fa796afa2924fe8836dae7d",
+        "pyproject.toml": "703cc511f399c458b0d55ee7d70e9c2d7abf80204352dd00b3af130ee754d5e8",
+        "uv.lock": "898b33d18e9ba76ccfabdf255cb2faa71df7c3cbd41321ed0fc7643e82c3ae37",
+        "bootstrap.sh": "146d1b118ce9f961d9830b17f155b0d1896470cab4f5b8effac4b1616c7401bb"
+      }
+    },
+    "harness_files": {
+      "tools/qualification/run_grounded_native.py": "b6a443645962a030d699905d6e6b4b623cbbfc06166dc5f991a115ba9f07c397",
+      "tools/qualification/revision_campaign.py": "68664200e2beead94cfb4ab4420eb4915830e7da49e1ec63296f1f01e8eedbe4",
+      "tools/qualification/enhanced_campaign.py": "71ee1beb3e382f1bff3224ba05e1d507bc594a33b3156dd798a7cb9f84be08f2",
+      "tools/qualification/provision_enhanced_4b.py": "65c2a5b17002ca35b799e38dad07c7437250cbe403db31c7118656dcfb55bdc3",
+      "tools/qualification/i7_evaluation.py": "6da763ddcc9dddee3ea62e092abfd282a30a4d917940c0e276887805179ed9b6",
+      "tools/qualification/i7_native_ci.py": "870c314484ad0f17685aab1f603711cd7a94446dab4e27aa03e1b0e211f626bb"
+    }
+  },
+  "inputs_sha256": "4d5d36933f00896f91e2a0324d7601c86b0bbab649ee4824ee8241f6287e072a",
+  "archive_sha256": "8bd7aa3cbf2d9fca1cace28a9e6b87e2514ad4c1474b69cb2ce970b9ed8522b8",
+  "final_evaluation": "NOT_RUN",
+  "opening_authorized": false,
+  "case_order": [
+    "I7-N01",
+    "I7-N02",
+    "I7-N03",
+    "I7-N04"
+  ],
+  "positions_per_arm": 4,
+  "ci": {
+    "GITHUB_RUN_ID": "47718013328",
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_SHA": "efdfea2903587011672513f3e553e45d77768bc5",
+    "GITHUB_REPOSITORY": "msedki/agentPDFDoc"
+  },
+  "prepared_environment": {
+    "utc": "2026-12-06T23:44:50.897191+00:00",
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "logical_cpus": 4,
+    "affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "memory": {
+      "MemTotal_mib": 15701.55859375,
+      "MemAvailable_mib": 14807.03515625,
+      "SwapTotal_mib": 0.0,
+      "SwapFree_mib": 0.0
+    },
+    "cgroup_memory_max": null,
+    "disk_free_bytes": 94231724032,
+    "github_hosted_ci": true,
+    "physical_16gb_qualification": false,
+    "d07_eligible": false
+  }
+}

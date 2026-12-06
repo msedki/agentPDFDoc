@@ -4,7 +4,7 @@
 **Propriétaire logique :** revue indépendante ; intégration et publication restent à l'intégrateur.
 **Date :** 6 décembre 2026 (UTC).
 **Référence :** `9930d5b434ad23c9f6b2b3e16ce36fda7f0c417c`.
-**Statut :** revue terminée, avis favorable au gel de la proposition sur le périmètre décrit. Aucun lancement natif n'est attesté par ce document.
+**Statut :** revue initiale et reprise du chemin CI terminées, avis favorable au gel sur le périmètre décrit. Aucun lancement natif n'est attesté par ce document.
 
 ## Périmètre et méthode
 
@@ -263,7 +263,7 @@ elles ne prouvent pas l'exécution de ce workflow.
 - [Linux man-pages 6.19 : `PR_SET_PDEATHSIG`](https://man7.org/linux/man-pages/man2/PR_SET_PDEATHSIG.2const.html), portée sur le processus et effacement au `fork`.
 - [Release officielle `actions/checkout` v7.0.1](https://github.com/actions/checkout/releases/tag/v7.0.1) et [release officielle `actions/upload-artifact` v7.0.2](https://github.com/actions/upload-artifact/releases/tag/v7.0.2), provenance des révisions épinglées dans le workflow.
 
-## Identité des fichiers à la clôture
+## Identité des fichiers à la clôture initiale
 
 Empreintes SHA-256 recalculées sur les fichiers relus ; elles identifient
 la proposition avant le commit d'intégration, sans inventer un SHA candidat.
@@ -288,3 +288,52 @@ demeure incomplet, jamais une preuve d'arrêt ou de succès inventée.
 
 La revue du contrat documentaire reste consignée séparément dans
 [son rapport indépendant](trust-i7-independent-review-2026-12-06.md).
+
+## Reprise après le premier essai CI — I7-CI-R4
+
+Le [run `47718013328`](https://github.com/msedki/agentPDFDoc/actions/runs/47718013328)
+a révélé un défaut de chemin, avant toute mesure native. Les reçus publics
+récupérés par l'intégrateur indiquent Ruff et Mypy à zéro, puis pytest à un,
+sans timeout ni exception du contrôleur. `portable-gates.json` indique
+`passed: false`, et `native-proof.json` conserve `INCOMPLETE_OR_FAILED` et
+FINAL `NOT_RUN`. Le premier échec reste conservé ; il n'est pas reclassé.
+
+La garde existante de [tests/unit/conftest.py](../../tests/unit/conftest.py)
+interdit les écritures dans le dossier réel du compte, hormis le dépôt et
+le temporaire système. Le dossier choisi initialement sous `RUNNER_TEMP`
+était `/home/runner/work/_temp/i7-native`, sous le compte `/home/runner`.
+Le journal public confirme notamment le refus d'écrire `portable-junit.xml`
+à cet emplacement. La revue locale initiale n'avait pas exercé ce placement
+propre au runner GitHub.
+
+Le correctif de l'intégrateur est limité aux trois fichiers CI :
+
+- le workflow fixe une racine dédiée `/tmp/agentpdfdoc-i7-${run_id}-${run_attempt}`,
+  partagée par la préparation, les contrôles, le provisionnement, les mesures,
+  la collecte et l'upload public ;
+- `require_test_safe_output()` lit le dossier réel via
+  `pwd.getpwuid(os.getuid()).pw_dir`, indépendamment de `HOME`, et compare les
+  chemins résolus, y compris les alias symboliques ;
+- `prepare()` refuse cette mauvaise cible avant le gel des identités ou la
+  création d'une sortie ; les restrictions sur les checkouts restent en place.
+
+La garde des essais a été relue et son diff vérifié vide. Aucun test, seuil,
+budget, oracle ou contrôle d'isolement n'est désactivé pour permettre la
+reprise. Deux tests sélectionnés par le réviseur — refus du compte réel et
+contrat du workflow — donnent **2 PASS, 20 deselected, 0,55 seconde** :
+
+```bash
+.venv/bin/python -m pytest tests/unit/test_i7_native_ci.py -q -k 'preparation_rejects_real_account_home or workflow_is'
+```
+
+Le test discriminant vérifie le refus avant gel et écriture, l'alias vers le
+dossier interdit et l'admission d'un dossier séparé. Les assertions YAML
+vérifient que toutes les étapes et l'upload utilisent la même racine.
+**Avis favorable à la publication de cette reprise**, après les gates de
+l'intégrateur ; la nouvelle exécution CI reste une preuve à produire.
+
+| Fichier à la reprise | SHA-256 |
+| --- | --- |
+| `tools/qualification/i7_native_ci.py` | `74c966c3af3565033ef700e7c9929cf950ea0d0e6784a602a3dc8cf8cedecade` |
+| `tests/unit/test_i7_native_ci.py` | `2a41596082cfdc0871cc42dd2d95ed1684f66805b2e6d0d19034ae0a91f404f3` |
+| `.github/workflows/i7-native.yml` | `88d34ec56d750ebadb63356a9e482ed354994f1a21314f764e0a71209ac61703` |

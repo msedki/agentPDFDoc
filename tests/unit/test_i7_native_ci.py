@@ -17,6 +17,7 @@ import subprocess
 import sys
 import tarfile
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 import yaml
@@ -184,6 +185,30 @@ def test_same_checkout_and_mismatched_profile_are_rejected(checkouts):
     (roots[1] / "profile.json").write_text('{"model": "other"}\n')
     with pytest.raises(ValueError, match="working-tree changes"):
         ci.identities(*roots, heads[1])
+
+
+@pytest.mark.skipif(not sys.platform.startswith("linux"), reason="CI preparation uses the Linux account database")
+def test_preparation_rejects_real_account_home_before_freezing_or_writing(tmp_path, monkeypatch):
+    import pwd
+
+    account = tmp_path / "account"
+    account.mkdir()
+    baseline, candidate = tmp_path / "baseline", tmp_path / "candidate"
+    baseline.mkdir()
+    candidate.mkdir()
+    monkeypatch.setattr(pwd, "getpwuid", lambda _: SimpleNamespace(pw_dir=str(account)))
+    monkeypatch.setattr(ci, "ROOT", candidate)
+    monkeypatch.setattr(ci, "identities", lambda *a: pytest.fail("Freeze must not start under the real account"))
+    output = account / "work/_temp/evidence"
+    args = SimpleNamespace(baseline=baseline, candidate=candidate, output=output, candidate_sha="a" * 40)
+    with pytest.raises(ValueError, match="real account home"):
+        ci.prepare(args)
+    assert not output.exists()
+    alias = tmp_path / "account-link"
+    alias.symlink_to(account, target_is_directory=True)
+    with pytest.raises(ValueError, match="real account home"):
+        ci.require_test_safe_output(alias / "evidence")
+    ci.require_test_safe_output(tmp_path / "separate-private-evidence")
 
 
 def test_profile_normalizes_only_isolation_paths_not_budgets_or_models():
@@ -391,6 +416,10 @@ def test_workflow_is_minimal_scoped_immutable_and_public_artifact_only():
         "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"]
     assert all(step["with"]["persist-credentials"] == "false" for step in uses[:2])
     assert uses[1]["with"]["ref"] == ci.REFERENCE
-    assert uses[-1]["with"]["path"].endswith("/i7-native/public/")
+    assert job["env"]["I7_OUTPUT"] == "/tmp/agentpdfdoc-i7-${{ github.run_id }}-${{ github.run_attempt }}"
+    assert uses[-1]["with"]["path"] == "${{ env.I7_OUTPUT }}/public/"
+    runs = [step["run"] for step in job["steps"] if "run" in step]
+    assert all("$RUNNER_TEMP" not in command for command in runs)
+    assert all('--output "$I7_OUTPUT"' in command for command in runs if "i7_native_ci.py" in command)
     assert uses[-1]["with"]["retention-days"] == "1" and uses[-1]["with"]["overwrite"] == "false"
     assert ci.GROUPS == ("e5", "qwen-tokenizer", "qwen-4b-gguf", "qdrant", "ollama")

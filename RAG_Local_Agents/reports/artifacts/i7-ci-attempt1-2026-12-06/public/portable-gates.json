@@ -1,0 +1,96 @@
+{
+  "passed": false,
+  "results": [
+    {
+      "name": "ruff",
+      "command": [
+        "/home/runner/work/agentPDFDoc/agentPDFDoc/candidate/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "services",
+        "tools",
+        "tests",
+        "RAG_Local_Agents/tools"
+      ],
+      "returncode": 0,
+      "outer_timeout": false,
+      "driver_forced_stop": false,
+      "interrupted": false,
+      "exception_type": null,
+      "outer_deadline_seconds": 300,
+      "owned_cleanup_verified": true,
+      "fallback_targeted_processes": [],
+      "remaining_owned_processes": [],
+      "timeout": false,
+      "deadline_seconds": 300,
+      "log": "portable-ruff.log",
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "bytes": 19
+    },
+    {
+      "name": "mypy",
+      "command": [
+        "/home/runner/work/agentPDFDoc/agentPDFDoc/candidate/.venv/bin/python",
+        "-m",
+        "mypy"
+      ],
+      "returncode": 0,
+      "outer_timeout": false,
+      "driver_forced_stop": false,
+      "interrupted": false,
+      "exception_type": null,
+      "outer_deadline_seconds": 600,
+      "owned_cleanup_verified": true,
+      "fallback_targeted_processes": [],
+      "remaining_owned_processes": [],
+      "timeout": false,
+      "deadline_seconds": 600,
+      "log": "portable-mypy.log",
+      "sha256": "1d5254de1f5cd2b65e2840c11867898bbc80efbab98f343299c70e0beddce4cc",
+      "bytes": 45
+    },
+    {
+      "name": "pytest",
+      "command": [
+        "/home/runner/work/agentPDFDoc/agentPDFDoc/candidate/.venv/bin/python",
+        "-m",
+        "pytest",
+        "tests",
+        "-q",
+        "-ra",
+        "-m",
+        "not integration and not slow and not acceptance",
+        "--basetemp",
+        "/home/runner/work/_temp/i7-portable-tests-9ob4djbt",
+        "--junitxml",
+        "/home/runner/work/_temp/i7-native/portable-junit.xml"
+      ],
+      "returncode": 1,
+      "outer_timeout": false,
+      "driver_forced_stop": false,
+      "interrupted": false,
+      "exception_type": null,
+      "outer_deadline_seconds": 1800,
+      "owned_cleanup_verified": true,
+      "fallback_targeted_processes": [],
+      "remaining_owned_processes": [],
+      "timeout": false,
+      "deadline_seconds": 1800,
+      "log": "portable-pytest.log",
+      "sha256": "4ee9d3786d185500a68a472b0e20f2c2d3d03b354fd45320b4198cf98ae6ef3e",
+      "bytes": 11403
+    }
+  ],
+  "identity_sha256": "ab37f2ab0ee0c30f38864f7f8cfa9be778342ad2f978dd8f95a81333a1afe096",
+  "junit_sha256": null,
+  "owned_test_fixtures_removed": true,
+  "native_qualification": false,
+  "ruff_roots": [
+    "services",
+    "tools",
+    "tests",
+    "RAG_Local_Agents/tools"
+  ],
+  "archived_scripts": "Preserved byte-for-byte as historical evidence, outside active-code lint roots."
+}

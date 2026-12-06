@@ -1,6 +1,6 @@
 # I7 — recette native appariée sur runner GitHub
 
-**Rôle :** protocole d’exécution et suivi de la recette native connue · **Propriétaire :** intégration et qualification · **Statut :** préparé, contrôles locaux réussis, lancement distant à constater · **Référence :** `enhanced_version`, baseline `9930d5b434ad23c9f6b2b3e16ce36fda7f0c417c` · **Mis à jour :** 2026-12-06 (UTC) · **Source de vérité :** reçus de chaque exécution ; critères du [protocole I7](trust-i7-property-protocol-2026-11-10.md)
+**Rôle :** protocole d’exécution et suivi de la recette native connue · **Propriétaire :** intégration et qualification · **Statut :** premier essai arrêté au gate portable ; emplacement corrigé avant reprise · **Référence :** `enhanced_version`, baseline `9930d5b434ad23c9f6b2b3e16ce36fda7f0c417c` · **Mis à jour :** 2026-12-06 (UTC) · **Source de vérité :** reçus de chaque exécution ; critères du [protocole I7](trust-i7-property-protocol-2026-11-10.md)
 
 ## Objet et limites
 
@@ -107,3 +107,37 @@ Consultées le 6 décembre 2026 :
 - [Facturation Actions](https://docs.github.com/en/billing/concepts/product-billing/github-actions), distinction entre calcul standard d’un dépôt public et stockage des artefacts.
 - [Permissions d’écriture des workflows](https://docs.github.com/en/rest/repos/contents#create-or-update-file-contents), capacité distincte du simple droit d’écriture du code.
 - [Annulation des workflows](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-cancellation), signaux et limites de fermeture.
+
+## Premier essai distant — arrêt avant le natif
+
+Le [run 47718013328, tentative 1](https://github.com/msedki/agentPDFDoc/actions/runs/47718013328)
+exécute le commit `efdfea2903587011672513f3e553e45d77768bc5`.
+La publication du workflow et son déclenchement sont acquis. Les checkouts,
+le gel, le bootstrap verrouillé, Ruff et Mypy (157 fichiers) réussissent.
+
+Pytest rencontre ensuite des erreurs d’initialisation, puis ne peut pas écrire
+son JUnit. La [garde du compte réel](../../tests/unit/conftest.py) refuse les
+chemins sous `/home/runner/work/_temp`, car `RUNNER_TEMP` est sous le compte
+réel `/home/runner`. Ses seules zones autorisées sont le checkout et le dossier
+temporaire système. Aucun bilan final de pytest ni JUnit n’est donc disponible ;
+les marqueurs `E` ne sont pas présentés comme des assertions produit évaluées.
+
+Les [preuves originales de cet essai](artifacts/i7-ci-attempt1-2026-12-06/receipt.json)
+incluent l’archive GitHub vérifiée, ses membres publics, les retours des trois
+travailleurs et le journal du job. Les processus de contrôle sont fermés et
+leurs retours conservés. Aucun téléchargement de moteur, aucune position
+native et aucune ouverture FINAL n’ont eu lieu. Les huit positions prévues
+restent au dénominateur, toutes non exécutées.
+
+La correction utilise un répertoire privé et exclusif
+`/tmp/agentpdfdoc-i7-<run_id>-<run_attempt>` pour les preuves et fixtures.
+La préparation refuse désormais, avant gel ou écriture, une sortie résolue
+sous le compte réel, y compris par un lien symbolique. La base des comptes
+est interrogée directement ; modifier `HOME` ne contourne pas ce contrôle.
+La garde de la suite, ses zones autorisées, ses assertions et les tests produit
+restent inchangés.
+
+Après correction : **22 tests du contrôleur PASS en 2,74 s**, Ruff et Mypy
+ciblés conformes. Ces tests vérifient le refus préalable et le placement du
+workflow ; la nouvelle exécution distante doit encore confirmer la reprise
+effective de la suite puis des huit positions natives.

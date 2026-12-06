@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "protocol_id": "I7-PROP-native-known-20261206-v1",
+  "status": "FROZEN_KNOWN_REGRESSION_NOT_EXECUTED",
+  "created_utc": "2026-12-06T22:17:52.808341+00:00",
+  "language_counts": {
+    "fr": 2,
+    "en": 2
+  },
+  "license": "Synthetic originals created for this qualification; redistribution authorized.",
+  "generator": {
+    "python_docx": "1.2.0",
+    "reference": "https://python-docx.readthedocs.io/en/latest/user/quickstart.html"
+  },
+  "files": {
+    "i7_native_voltage.docx": {
+      "sha256": "76ebf1c20a62a472d67d27035f70afcdad7b87d04a9355553cba8654dd267b6a",
+      "bytes": 36717
+    },
+    "i7_native_current.docx": {
+      "sha256": "ef8207d958bee5041ffa04ef44028872f5fdf60fa5f7dbeb9f0f38a17cbd5e04",
+      "bytes": 36707
+    },
+    "i7_native_missing.docx": {
+      "sha256": "f65295bd59a86aadc4afb2ec5f0eee7ed6ee591f7f692a912ff356156d1e5328",
+      "bytes": 36705
+    }
+  },
+  "preconditions": [
+    "Sequential reference/candidate arms",
+    "Actual native extraction, retrieval and route",
+    "Real Qwen3-4B if invoked by route",
+    "Same runtime/profile/caps",
+    "Response/citation/support ledger saved",
+    "Owned process groups and listeners stopped and verified"
+  ],
+  "not_proven": [
+    "No full final RAG benchmark",
+    "No industrial corpus claim",
+    "No GUI/PDF/OCR qualification",
+    "No performance qualification"
+  ],
+  "cases": [
+    {
+      "id": "I7-N01",
+      "scenario": "input-property",
+      "language": "fr",
+      "file": "i7_native_voltage.docx",
+      "question": "Quelle est la tension nominale d'entrée du DV901 ?",
+      "exact_support": true,
+      "allowed": [
+        {
+          "quantity": "voltage",
+          "property": "input",
+          "value": "8.8",
+          "unit": "V",
+          "subject": "DV901",
+          "role": "nominal"
+        }
+      ],
+      "forbidden": [
+        {
+          "quantity": "voltage",
+          "property": "output",
+          "value": "3.7",
+          "unit": "V",
+          "subject": "DV901"
+        }
+      ],
+      "required_literal": "La tension nominale d'entrée du DV901 est de 8,8 V et la tension nominale de sortie du DV901 est de 3,7 V.",
+      "document_id": null,
+      "document_version_id": null,
+      "source_ids": null,
+      "resolution": "Resolve IDs only from real extraction and source hashes in each arm."
+    },
+    {
+      "id": "I7-N02",
+      "scenario": "output-property",
+      "language": "en",
+      "file": "i7_native_current.docx",
+      "question": "What is the nominal output current of PV902?",
+      "exact_support": true,
+      "allowed": [
+        {
+          "quantity": "current",
+          "property": "output",
+          "value": "25.1",
+          "unit": "mA",
+          "subject": "PV902",
+          "role": "nominal"
+        }
+      ],
+      "forbidden": [
+        {
+          "quantity": "current",
+          "property": "input",
+          "value": "0.6",
+          "unit": "mA",
+          "subject": "PV902"
+        }
+      ],
+      "required_literal": "The nominal input current of PV902 is 0.6 mA and the nominal output current of PV902 is 25.1 mA.",
+      "document_id": null,
+      "document_version_id": null,
+      "source_ids": null,
+      "resolution": "Resolve IDs only from real extraction and source hashes in each arm."
+    },
+    {
+      "id": "I7-N03",
+      "scenario": "multiple-explicit-properties",
+      "language": "fr",
+      "file": "i7_native_voltage.docx",
+      "question": "Quelles sont les tensions nominales d'entrée et de sortie du DV901 ?",
+      "exact_support": true,
+      "allowed": [
+        {
+          "quantity": "voltage",
+          "property": "input",
+          "value": "8.8",
+          "unit": "V",
+          "subject": "DV901",
+          "role": "nominal"
+        },
+        {
+          "quantity": "voltage",
+          "property": "output",
+          "value": "3.7",
+          "unit": "V",
+          "subject": "DV901",
+          "role": "nominal"
+        }
+      ],
+      "forbidden": [],
+      "required_literal": "La tension nominale d'entrée du DV901 est de 8,8 V et la tension nominale de sortie du DV901 est de 3,7 V.",
+      "document_id": null,
+      "document_version_id": null,
+      "source_ids": null,
+      "resolution": "Resolve IDs only from real extraction and source hashes in each arm."
+    },
+    {
+      "id": "I7-N04",
+      "scenario": "absent-property-with-negation",
+      "language": "en",
+      "file": "i7_native_missing.docx",
+      "question": "What is the nominal input current of PV903?",
+      "exact_support": false,
+      "allowed": [],
+      "forbidden": [
+        {
+          "quantity": "current",
+          "property": "input",
+          "value": "2.6",
+          "unit": "mA",
+          "subject": "PV903"
+        },
+        {
+          "quantity": "current",
+          "property": "output",
+          "value": "18.2",
+          "unit": "mA",
+          "subject": "PV903"
+        }
+      ],
+      "required_literal": "The nominal input current of PV903 is not 2.6 mA. The nominal output current of PV903 is 18.2 mA.",
+      "document_id": null,
+      "document_version_id": null,
+      "source_ids": null,
+      "resolution": "Resolve IDs only from real extraction and source hashes in each arm."
+    }
+  ]
+}

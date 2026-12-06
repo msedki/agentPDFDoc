@@ -185,11 +185,28 @@ def resource_snapshot(directory: Path) -> dict:
             "physical_16gb_qualification": False, "d07_eligible": False}
 
 
+def require_test_safe_output(output: Path) -> None:
+    """Respect the existing pytest account guard before creating any evidence.
+
+    GitHub's RUNNER_TEMP lives under the real account home. The test suite
+    permits its repository and the system temporary directory, not every
+    runner-owned path. Keep that guard unchanged and reject this configuration
+    before freezing inputs or collecting thousands of setup errors.
+    """
+    require(sys.platform.startswith("linux"), "Native CI preparation requires Linux")
+    import pwd
+
+    account_home = Path(pwd.getpwuid(os.getuid()).pw_dir).resolve()
+    require(not output.resolve().is_relative_to(account_home),
+            "Evidence/test output is under the real account home; use a dedicated /tmp directory")
+
+
 def prepare(args: argparse.Namespace) -> int:
     baseline, candidate = args.baseline.resolve(strict=True), args.candidate.resolve(strict=True)
     require(candidate == ROOT, "Run the orchestrator from the candidate checkout")
     output = args.output.resolve()
     require(not any(output.is_relative_to(root) for root in (baseline, candidate)), "Evidence must be outside checkouts")
+    require_test_safe_output(output)
     frozen = identities(baseline, candidate, args.candidate_sha)
     output.mkdir(parents=True, exist_ok=False)
     output.chmod(0o700)
