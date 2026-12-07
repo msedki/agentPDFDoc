@@ -1,0 +1,111 @@
+name: Firefox nominal DOCX demonstration
+run-name: Firefox nominal ${{ github.sha }} / attempt ${{ github.run_attempt }}
+
+# Deliberately changing this file starts this separate UI observation. There is
+# no I7 baseline checkout, case extraction or repetition of its native positions.
+on:
+  push:
+    branches: [enhanced_version]
+    paths: [.github/workflows/firefox-nominal-demo.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Shared with I7: only one expensive native recipe at a time, never cancel it.
+concurrency:
+  group: agentpdfdoc-native-validation
+  cancel-in-progress: false
+
+jobs:
+  firefox:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 195
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUNBUFFERED: '1'
+      UV_NO_PROGRESS: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      FIREFOX_DEMO_OUTPUT: /tmp/agentpdfdoc-firefox-${{ github.run_id }}-${{ github.run_attempt }}
+      COREPACK_HOME: /tmp/agentpdfdoc-firefox-${{ github.run_id }}-${{ github.run_attempt }}/corepack
+      PLAYWRIGHT_BROWSERS_PATH: /tmp/agentpdfdoc-firefox-${{ github.run_id }}-${{ github.run_attempt }}/browsers
+      PLAYWRIGHT_SKIP_BROWSER_GC: '1'
+    steps:
+      # Same pinned official action releases as the separately reviewed I7 job.
+      - name: Checkout the exact demonstration source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          path: candidate
+          fetch-depth: 1
+          persist-credentials: false
+          set-safe-directory: false
+      - name: Bind the reviewed source and create a private disk directory
+        timeout-minutes: 5
+        run: >-
+          exec python3 candidate/tools/qualification/firefox_nominal_ci.py prepare
+          --output "$FIREFOX_DEMO_OUTPUT" --commit "$GITHUB_SHA"
+      - name: Install the existing locked Python environment
+        timeout-minutes: 35
+        working-directory: candidate
+        run: |
+          ./bootstrap.sh
+          .runtime/bootstrap/bin/uv cache clean --cache-dir .runtime/cache/uv
+      - name: Check the demonstration harness without invoking I7
+        timeout-minutes: 10
+        working-directory: candidate
+        run: |
+          .venv/bin/python -m ruff check tools/qualification/firefox_nominal_ci.py tests/unit/test_firefox_nominal_ci.py
+          .venv/bin/python -m mypy tools/qualification/firefox_nominal_ci.py
+          .venv/bin/python -m pytest -q tests/unit/test_firefox_nominal_ci.py --basetemp "$FIREFOX_DEMO_OUTPUT/development-tests"
+          node --check tools/qualification/record_firefox_nominal.mjs
+      - name: Build the locked web application and provision its Firefox
+        timeout-minutes: 20
+        working-directory: candidate/apps/web
+        env:
+          NODE_OPTIONS: --max-old-space-size=2048
+        run: |
+          node -e 'const [major,minor]=process.versions.node.split(".").map(Number); if (major<22 || major===22 && minor<13) throw new Error("Node >=22.13 is required by package.json");'
+          command -v corepack
+          corepack pnpm --version
+          corepack pnpm install --frozen-lockfile --store-dir "$FIREFOX_DEMO_OUTPUT/pnpm-store"
+          corepack pnpm exec playwright install --with-deps firefox
+          corepack pnpm run build
+      - name: Provision video encoding on this authorized ephemeral runner
+        timeout-minutes: 10
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core
+      - name: Provision only the locked DOCX native dependencies
+        timeout-minutes: 35
+        run: >-
+          exec candidate/.venv/bin/python candidate/tools/qualification/firefox_nominal_ci.py provision
+          --output "$FIREFOX_DEMO_OUTPUT"
+      - name: Record the real isolated Firefox journey
+        timeout-minutes: 65
+        run: >-
+          exec candidate/.venv/bin/python candidate/tools/qualification/firefox_nominal_ci.py run
+          --output "$FIREFOX_DEMO_OUTPUT"
+      - name: Collect complete or partial observations with explicit status
+        if: always()
+        timeout-minutes: 5
+        run: |
+          demo_python="$GITHUB_WORKSPACE/candidate/.venv/bin/python"
+          if [ ! -x "$demo_python" ]; then demo_python=python3; fi
+          exec "$demo_python" candidate/tools/qualification/firefox_nominal_ci.py collect --output "$FIREFOX_DEMO_OUTPUT"
+      # No configurations, cookies, tokens, SQLite/Qdrant stores, raw service
+      # logs, model weights or reserved evaluation files enter this directory.
+      - name: Upload only this attempt's bounded public observations
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: firefox-nominal-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: /tmp/agentpdfdoc-firefox-${{ github.run_id }}-${{ github.run_attempt }}/public/
+          retention-days: 1
+          if-no-files-found: error
+          include-hidden-files: false
+          overwrite: false
+          compression-level: 0
