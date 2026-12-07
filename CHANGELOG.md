@@ -26,6 +26,26 @@ une autorité unique, également atteinte par l’ablation de contrôle.
 - Les validations globales, recettes natives et résultats réservés restent
   des preuves séparées ; aucun résultat I6 n’est réécrit.
 
+### Documentation, Firefox et orchestration de qualification, 6 décembre 2026
+
+- [Démonstrations réelles](docs/demonstrations/README.md), sous-titres et
+  originaux W3C publiés à [6b49c8d](https://github.com/msedki/agentPDFDoc/commit/6b49c8d5e10a097611db58768d42defafccc5a02).
+  La hauteur des consignes est corrigée et vérifiée de 320 à 1 920 pixels.
+  Ces vidéos documentent l’import, la lecture et les refus observés ; elles
+  ne montrent pas une indexation ou une génération réussie.
+- [Recette CI appariée](RAG_Local_Agents/reports/trust-i7-native-ci-2026-12-06.md)
+  publiée à [efdfea29](https://github.com/msedki/agentPDFDoc/commit/efdfea2903587011672513f3e553e45d77768bc5),
+  avec checkouts exacts, gate portable, actifs verrouillés et arrêts contrôlés.
+  Le placement des preuves hors compte réel est corrigé à
+  [e43fd33](https://github.com/msedki/agentPDFDoc/commit/e43fd33a1486a1944cab4c3a9c94f883ee17b2e0)
+  après le premier échec conservé ; aucune garde des tests n’est retirée.
+- Références actives, plan unique, DoD et brief généré alignés sur le profil
+  Qwen3-4B. Les campagnes historiques restent datées et distinctes.
+- Une réduction de citation préexistante est observée dans le
+  [diagnostic N04 avec doubles](RAG_Local_Agents/reports/trust-i7-n04-unit-diagnostic-2026-12-06.md).
+  Elle reste un échec du littéral requis ; aucun résultat natif ou final
+  n’est déduit de ce diagnostic.
+
 ### I6 — diagnostics et registre rendu, 10 novembre 2026
 
 Commit technique [522d868](https://github.com/msedki/agentPDFDoc/commit/522d86839d5c803c57daec0e799bfa48ee5aa8e7),

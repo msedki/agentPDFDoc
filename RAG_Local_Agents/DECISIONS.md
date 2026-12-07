@@ -1,6 +1,6 @@
 # Registre des décisions — V2.1
 
-**Rôle :** registre des décisions acquises et propositions · **Propriétaire :** intégration du chantier · **Statut :** Vivant · **Référence :** base historique `75df760` ; décisions W050–W054 du 9 octobre, W055 Office et W056 références ; source publiée `18dc8f8` et modifications locales R28-RAG-01, historique conservé ; historique des questions C05 sur base `16690eb` et sources locales gelées, API/lecteurs natifs Linux aarch64 et conservation vérifiés le 10 octobre, revue indépendante finale acquise `520fe2a4` · **Mis à jour :** 2026-10-11 17:13 (UTC) · **Source de vérité :** ce registre pour les choix ; PLAN pour les actions et rapports pour les exécutions
+**Rôle :** registre des décisions acquises et propositions · **Propriétaire :** intégration du chantier · **Statut :** Vivant · **Référence :** base historique `75df760` ; décisions W050–W054 du 9 octobre, W055 Office et W056 références ; source publiée `18dc8f8` et modifications locales R28-RAG-01, historique conservé ; historique des questions C05 sur base `16690eb` et sources locales gelées, API/lecteurs natifs Linux aarch64 et conservation vérifiés le 10 octobre, revue indépendante finale acquise `520fe2a4` · **Mis à jour :** 2026-12-06 (UTC) · **Source de vérité :** ce registre pour les choix ; PLAN pour les actions et rapports pour les exécutions
 
 **Statut :** registre vivant. Le tableau D-01 et suivants reprend les décisions de conception et les règles de qualification du pack V2.1 (29/09/2026), sans mesure ; les décisions W001 et suivantes, datées, ajoutent les choix du chantier et les mesures qui les fondent (par exemple W007, W015, W016). Une mesure citée ici ne coche à elle seule aucun critère de [DEFINITION_OF_DONE.md](DEFINITION_OF_DONE.md).
 
@@ -2766,3 +2766,53 @@ restent ouvertes ; la recette R4 ne requalifie pas les campagnes antérieures.
 
 Source : [bilan I6R-06](reports/trust-i6-diagnostics-results-2026-11-10.md) et
 [protocole I7](reports/trust-i7-property-protocol-2026-11-10.md).
+
+## I7 — reprise, identité de mesure et conservation, 6 décembre 2026
+
+La référence du chantier est `enhanced_version`, reprise à `9930d5b`. Les branches
+ont été lues dans le dépôt et sur GitHub ; le dernier plan publié ouvre I7.
+L’absence de branche API distante n’autorise ni migration d’architecture ni
+changement de générateur : Qwen3-4B Q4_K_M reste imposé avec ses budgets.
+
+La propriété demandée doit être liée à sa grandeur. Les conditions de mesure
+conservent leur identité complète ; la présence d’une autre variable dans une
+exception ne prouve pas sa disjonction. Les citations intégrales et leurs offsets
+restent des preuves à conserver, même si une relation n’est pas admise pour répondre.
+Les corrections, contre-exemples et contrôles positifs sont des données de développement.
+
+Le FINAL16 I7 reste réservé. Sa conservation durable et la protection du lanceur
+contre une référence localement modifiée ne valent pas autorisation d’ouverture.
+Le [paquet et sa procédure](reports/artifacts/i7-evaluation-2026-12-06/README.md)
+exigent les contrôles de développement, quatre positions natives par bras,
+le moteur réel lorsqu’appelé, les arrêts et identités vérifiés avant libération.
+Les ressources indisponibles ne conduisent à aucun remplacement du moteur ni
+abaissement de réserve.
+
+La documentation de référence décrit le produit ; les états datés restent dans
+le plan, le journal et les rapports. Les anciennes références sont archivées
+intégralement. La QA Firefox de cette reprise utilise une API et Qdrant réels
+avec le moteur absent : elle prouve les parcours et refus observés, sans
+qualifier la génération, l’extraction ou la qualité des réponses.
+
+La reprise globale confirme que `point_is_excluded` doit rester l’autorité
+directe unique de classification des exclusions. Les noms complets et leurs
+offsets alimentent ce prédicat ; aucun second booléen ne doit court-circuiter
+la garde ni rendre une ablation annoncée inefficace. L’oracle historique reste
+inchangé et les résultats normaux sont vérifiés après cette centralisation.
+
+La recette CI conserve le calcul local aux services du runner et n’utilise
+aucun fournisseur d’inférence. Les seuls documents transférés sont les
+originaux synthétiques connus. Le job n’ouvre pas le FINAL, n’élargit pas
+les budgets et distingue une machine virtuelle de la cible physique D07.
+Le bootstrap neuf et les tests qui y passent restent des observations de
+CI ; leur succès ne ferme pas les recettes utilisateur et hors ligne.
+Les critères d’exécution, la possession des processus et l’export borné
+sont décrits dans le [protocole CI](reports/trust-i7-native-ci-2026-12-06.md).
+
+Le refus des écritures de tests sous le compte réel reste applicable sur
+un runner éphémère. `RUNNER_TEMP` ne constitue pas une permission générale
+d’écriture : son emplacement sous `/home/runner` a été refusé au premier
+essai. Le workflow place ses preuves dans un dossier privé de `/tmp` ;
+le précontrôle résout les liens et lit la base des comptes avant le gel.
+Aucun changement de la garde de tests ou de la variable HOME ne remplace
+ce choix d’emplacement.

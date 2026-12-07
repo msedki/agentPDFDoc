@@ -1,6 +1,40 @@
 # Definition of Done — RAG-LOCAL-16 V2.1
 
-**Rôle :** critères canoniques de fin et état de leur qualification par plateforme · **Propriétaire :** qualification du produit · **Statut :** Vivant pour les preuves et statuts ; qualification intégrale en attente, seuils de référence inchangés · **Référence :** exigences V2.1, décisions W001/W018/W038 ; notes et preuves datées ci-dessous, compléments R27 sur produits `5204d2e`/`aabb9808`, historique conservé · **Mis à jour :** 2026-11-09 (UTC ; complément I5, preuves historiques conservées) · **Source de vérité :** ce fichier pour les critères ; [QUALIFICATION.md](QUALIFICATION.md) pour le protocole, [journal](journal/README.md) et rapports cités pour les exécutions
+**Rôle :** critères canoniques de fin et état de leur qualification par plateforme · **Propriétaire :** qualification du produit · **Statut :** Vivant pour les preuves et statuts ; qualification intégrale en attente, seuils de référence inchangés · **Référence :** exigences V2.1, décisions W001/W018/W038 ; notes et preuves datées ci-dessous, compléments R27 sur produits `5204d2e`/`aabb9808`, historique conservé · **Mis à jour :** 2026-12-06 (UTC ; états historiques conservés) · **Source de vérité :** ce fichier pour les critères ; [QUALIFICATION.md](QUALIFICATION.md) pour le protocole, [journal](journal/README.md) et rapports cités pour les exécutions
+
+## État de reprise — 6 décembre 2026
+
+La qualification intégrale reste **NON ACQUISE**. I7 reprend les critères
+PROP-01 à PROP-08 du [protocole du 10 novembre](reports/trust-i7-property-protocol-2026-11-10.md).
+Son final indépendant est préparé et conservé sans ouverture ; la recette native
+appariée exige toujours quatre positions par bras, le modèle réel lorsque la
+route l’appelle, puis les arrêts vérifiés. Les contrôles logiciels, documents et
+parcours dégradés ne ferment pas ces critères. Le [plan unique](PLAN.md) suit
+les actions et le [journal du 6 décembre](journal/2026-12-06.md) leurs preuves.
+
+Les contrôles locaux I7 ont abouti à **5 653 tests portables réussis**,
+25 sautés et 48 désélectionnés selon les marqueurs, puis **41 contrôles
+ciblés** après le dernier ajustement du contrôleur. Les ensembles se
+recouvrent. Ruff et Mypy (157 fichiers) sont conformes. Le
+[reçu local](reports/artifacts/i7-ci-local-gates-2026-12-06/gate-receipt.json)
+précise les identités et limites. La première recette distante sur
+`efdfea29` réussit son bootstrap verrouillé et ses contrôles statiques,
+puis s’arrête avant le natif : le chemin temporaire du runner est refusé
+par la garde du compte réel. Le placement est corrigé sans changer la
+garde. Cette installation CI ne ferme pas la recette utilisateur, le kit
+hors ligne ou les critères matériels.
+
+Pour I6, distinguer les deux campagnes : l’ancien FINAL48 introuvable reste
+sans résultat ; le nouveau final I6R06-F48 a été exécuté après son propre gel,
+avec **39/48 pour la référence et 47/48 pour le candidat**, et **68/68 citations
+et littéraux** dans les deux bras. La suite portable historique compte 5 480
+réussites ; la recette R4 compte 20/20 positions techniques. Ces résultats sont
+ceux du [bilan du 10 novembre](reports/trust-i6-diagnostics-results-2026-11-10.md)
+et de ses preuves, avec leurs limites ; ils ne sont pas des mesures I7.
+
+La section suivante conserve l’état intermédiaire du 9 novembre, avant ces
+compléments. Ses mentions `NOT_RUN` et `EN COURS` doivent être lues à cette date,
+sans remplacer le bilan ultérieur ni faire disparaître les anciens échecs.
 
 ## I6 — portée des relations, 9 novembre 2026
 

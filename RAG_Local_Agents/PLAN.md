@@ -1,6 +1,37 @@
 # Plan de réalisation vivant — livraison locale avec réserves, qualification intégrale en attente
 
-**Rôle :** suivi canonique des travaux autorisés, résultats, blocages et prochaines actions · **Propriétaire :** intégration du chantier · **Statut :** vivant, complément I6 livré avec réserves ; I7 sur la pertinence des propriétés en cours ; qualification de diffusion non acquise · **Référence :** branche `enhanced_version`, base I4 publiée `41857e17a438fe43123e4ef8274d9d2d446bfbc2` ; historiques R27/R28 et I1–I4 dans leurs sections · **Mis à jour :** 2026-11-10 (UTC) · **Source de vérité :** ce plan pour les actions ; [DoD](DEFINITION_OF_DONE.md) pour les critères et [journal](journal/README.md) pour les exécutions
+**Rôle :** suivi canonique des travaux autorisés, résultats, blocages et prochaines actions · **Propriétaire :** intégration du chantier · **Statut :** vivant, reprise I7 et documentation en cours ; qualification de diffusion non acquise · **Référence :** branche `enhanced_version`, reprise sur `9930d5b434ad23c9f6b2b3e16ce36fda7f0c417c` ; historiques R27/R28 et I1–I6 conservés ci-dessous · **Mis à jour :** 2026-12-06 (UTC) · **Source de vérité :** ce plan pour les actions ; [DoD](DEFINITION_OF_DONE.md) pour les critères et [journal](journal/README.md) pour les exécutions
+
+## Reprise du 6 décembre 2026 — I7, documentation et parcours réels
+
+**Objectif :** poursuivre le dernier chantier publié, corriger les écarts prouvés,
+valider les parcours exécutables et rendre la documentation navigable, sans
+réattribuer les résultats historiques au nouveau candidat.
+**État distant vérifié au départ :** `main` à `09f6ee43f82f3e397ae98633843cacf1857f66bb` ;
+`enhanced_version` à `9930d5b434ad23c9f6b2b3e16ce36fda7f0c417c`, avec huit commits
+supplémentaires. Le plan I7 et ses décisions se trouvent sur cette dernière
+branche. Aucune branche API distante n'est exposée par le dépôt à la reprise.
+La présente exécution conserve donc son architecture publiée et ses verrous.
+**Résultat attendu :** correctif I7 vérifié, preuves reproductibles, guides et
+démonstrations des comportements effectivement observés, publications contrôlées.
+Les critères PROP-01 à PROP-08 et les réserves de la DoD restent applicables.
+
+| Action | Dépendances, livrable et critère | État / preuve |
+|---|---|---|
+| RDEC-01 | Référence locale/distante, instructions, dernier plan et décisions | VÉRIFIÉ : clone propre, deux branches lues par Git et connecteur, plan I7 repris ; [journal](journal/2026-12-06.md) |
+| RDEC-02 | I7-01 à I7-04 ; propriété demandée par grandeur, citations inchangées, régressions, final indépendant et natif | IMPLÉMENTÉ ET VÉRIFIÉ EN DEV : 592 ciblés, matrice 11/26 → 26/26, revue indépendante ; [rapport](reports/trust-i7-development-2026-12-06.md). Final16 fermé ; natif distinct |
+| RDEC-03 | README pérenne, index documentaire, guides et MODOP ; conservation de l'historique, liens valides | RÉORGANISÉ ET PUBLIÉ : README, six références techniques, guides, MODOP, explication scientifique, archives intégrales ; médias réels ajoutés à la reprise |
+| RDEC-04 | Services isolés, Firefox, import/lecture/recherche/questions/preuves/erreurs ; captures et vidéos sous-titrées | PARCOURS DÉGRADÉS EXÉCUTÉS : 2 vidéos sous-titrées, 14 contrôles dans leur portée, correction de lisibilité vérifiée à 5 largeurs ; [preuves](reports/artifacts/firefox-reprise-2026-12-06/README.md). Ingestion réussie, réponses/citations/abstention documentaire non démontrées |
+| RDEC-05 | Contrôles logiciels/documentaires, revue indépendante, qualification applicable | PORTABLE CONFORME : 5 653 PASS/25 SKIP/48 désélectionnés, puis 41 ciblés après ajustement CI ; Ruff/Mypy 157 conformes. Frontend 487 PASS, build et QA Firefox. Première CI arrêtée avant le natif ; placement des preuves corrigé. [Bilan](reports/reprise-validation-2026-12-06.md) ; aucune qualification d’installation déduite |
+| RDEC-06 | RDEC-02 à RDEC-05 ; bilans exacts, commits atomiques, publication et contrôle de la tête distante | PUBLICATIONS PROGRESSIVES : sept lots distants vérifiés, dont produit I7, médias Firefox et contrôleur CI ; [reçus](reports/reprise-publications-2026-12-06.json). Bilan et références canoniques en intégration |
+
+**Points vérifiés et conformes :** continuité avec I6, identité de la branche,
+préservation des sources et corpus ; aucune donnée interne transmise à un service
+d'inférence externe. Le final I7 est préparé par un évaluateur distinct des auteurs.
+**Points à résoudre :** disponibilité et ressources des moteurs natifs, recette
+de génération, qualification OCR/corpus/cibles selon leurs propres critères.
+**Suivi :** [journal de reprise](journal/2026-12-06.md). Les sections suivantes
+conservent les résultats antérieurs ; leurs scores ne changent pas avec I7.
 
 ## I7 — pertinence de la propriété demandée, 10 novembre 2026 (UTC)
 
@@ -12,10 +43,10 @@ propriété demandée observée au nouveau FINAL I6 F05. Le résultat I6 de
 
 | Action | Dépendance, livrable et critère | État / preuve |
 |---|---|---|
-| I7-01 | Diagnostic et protocole séparé, nouveaux jeux annotés avant code | EN COURS ; critères fixés, évaluateur distinct, candidat I6 inchangé |
-| I7-02 | I7-01 ; filtrage des seules relations non demandées, citation intégrale, régressions | À IMPLÉMENTER dans un worktree isolé |
-| I7-03 | I7-02 ; contrôles logiciels, quatre positions natives par bras, nouveau final16 | À EXÉCUTER après la recette native I6, sans concurrence lourde |
-| I7-04 | I7-03 ; revue, bilan, documentation et publication sans force | À LIVRER ; historique I6 et limites de qualification conservés |
+| I7-01 | Diagnostic et protocole séparé, nouveaux jeux annotés avant code | PRÉPARÉ ET GELÉ : protocole inchangé, évaluateur distinct, final16 scellé le 06/12 à 22:16 UTC ; candidat I6 inchangé |
+| I7-02 | I7-01 ; filtrage des seules relations non demandées, citation intégrale, régressions | IMPLÉMENTÉ, DEV VÉRIFIÉ : propriété par grandeur, noms complets, exceptions et autorité d’ablation unique ; 592 ciblés, 26/26 DEV, [revue](reports/trust-i7-independent-review-2026-12-06.md). Critères globaux distincts |
+| I7-03 | I7-02 ; contrôles logiciels, quatre positions natives par bras, nouveau final16 | REPRISE CI : premier run 47718013328 arrêté au gate portable après bootstrap/Ruff/Mypy conformes ; placement sous compte réel refusé, corrigé sans modifier la garde. Reprise publiée `e43fd33`, run 47718994573 en cours ; huit positions initiales non exécutées. Final16 NON OUVERT ; aucune recette simulée substituée au natif |
+| I7-04 | I7-03 ; revue, bilan, documentation et publication sans force | LIVRAISON PROGRESSIVE ; harnais/gels et produit publiés, revue DEV acquise, contrôleur CI publié, bilan en intégration. Historique I6 et limites de qualification conservés |
 
 ## I6 — exceptions, négations et comparaisons, 9 novembre 2026 (UTC)
 

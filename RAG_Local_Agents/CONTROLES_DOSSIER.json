@@ -1,17 +1,17 @@
 {
   "pack": "RAG-LOCAL-16-v2.1",
-  "checked_at_utc": "2026-10-02T16:20:46.205615+00:00",
+  "checked_at_utc": "2026-12-07T00:00:21.529482+00:00",
   "overall_status": "PASS",
   "scope": "Documentation, configuration syntax, runtime profile copy, skill format/registry, SQLite reference and deterministic examples ONLY",
-  "python_version": "3.12.14",
+  "python_version": "3.12.16",
   "pyyaml_version": "6.0.3",
   "results": [
     {
       "id": "markdown_links",
       "status": "PASS",
       "detail": {
-        "local_links_checked": 845,
-        "links_to_project_outside_pack": 169,
+        "local_links_checked": 2767,
+        "links_to_project_outside_pack": 408,
         "git_ignore_check": "PASS",
         "external_urls_fetched": false
       }
@@ -23,6 +23,7 @@
         "configuration_files": [
           "app.env",
           "lexical.sql",
+          "local16-4b.yaml",
           "local16.yaml",
           "next.config.mjs",
           "ollama.chat.smoke.json",
@@ -38,7 +39,7 @@
       "status": "PASS",
       "detail": {
         "embedding_dimensions": 384,
-        "max_declared_tokens_with_output": 7680,
+        "max_declared_tokens_with_output": 8192,
         "parameters_are_unqualified_design_targets": true
       }
     },
@@ -48,8 +49,16 @@
       "detail": {
         "runtime_profile": "config/local16.yaml",
         "documentary_copy": "RAG_Local_Agents/config/local16.yaml",
-        "sha256": "44a4b00f1d4293ab5a3a8150ce28a543c35260292ee362bb3a930f1822f28db6",
+        "sha256": "6d51003d32df8c4d765ee31d58fad98dd4216911f2e78f4ccf2f4b787e05c212",
         "byte_identical": true,
+        "additional_profiles": {
+          "local16-4b.yaml": {
+            "runtime": "config/local16-4b.yaml",
+            "documentary_copy": "RAG_Local_Agents/config/local16-4b.yaml",
+            "sha256": "7f8743656a250a0a3d1d487b9d97b5e7b73f8b4a1edcf0db4b7c496a0b5e49da",
+            "byte_identical": true
+          }
+        },
         "collection_config": {
           "runtime": "config/qdrant.collection.json",
           "documentary_copy": "RAG_Local_Agents/config/qdrant.collection.json",
@@ -99,10 +108,15 @@
           "frontend-design",
           "frontend-skill",
           "hybrid-rag-api",
+          "linux-offline-kit",
           "linux-rag-runtime",
+          "local-llm-qualification",
+          "office-document-ingestion",
           "pdf-ingestion-windows",
           "pdf-workspace-web",
+          "project-documentation",
           "rag-qualification-fixtures",
+          "tesseract-lstm-extension",
           "windows-rag-runtime"
         ],
         "warnings": [
@@ -137,10 +151,15 @@
         "project": [
           "embedding-comparison-windows",
           "hybrid-rag-api",
+          "linux-offline-kit",
           "linux-rag-runtime",
+          "local-llm-qualification",
+          "office-document-ingestion",
           "pdf-ingestion-windows",
           "pdf-workspace-web",
+          "project-documentation",
           "rag-qualification-fixtures",
+          "tesseract-lstm-extension",
           "windows-rag-runtime"
         ],
         "third_party": [
@@ -161,7 +180,7 @@
           "frontend-design",
           "frontend-skill"
         ],
-        "sha256_checked": 28,
+        "sha256_checked": 33,
         "behavior_tested": false
       }
     },

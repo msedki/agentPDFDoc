@@ -1,0 +1,128 @@
+{
+  "observed_utc": "2026-12-06T23:04:01.197534+00:00",
+  "status": "BLOCKED_LOCAL_NOT_RUN",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "architecture": "x86_64",
+  "profile": "config/enhanced-4b.yaml",
+  "profile_sha256": "092da8f90103654027cee93ce0edcc9a312f45b70078047cfe4c1eeebdcf5716",
+  "memory_sample_context": "Portable pytest is running; this is a local preflight, not an inference measurement.",
+  "host_sample": {
+    "utc": "2026-12-06T23:04:01.199429+00:00",
+    "available_mib": 2593.76,
+    "total_mib": 9967.23,
+    "cpu_percent": 22.6,
+    "disk_free_mib": 660.5,
+    "swap_free_mib": 0.0,
+    "process_rss_mib": 31.06,
+    "process_private_mib": null,
+    "process_uss_mib": 26.45,
+    "process_pss_mib": 28.28,
+    "memory_method": "Linux RSS/USS/PSS"
+  },
+  "cold_generation_admission": {
+    "owner": "generation",
+    "resident_model": false,
+    "additional_peak_estimate_mib": 4352,
+    "host_reserve_mib": 1536,
+    "required_available_mib": 5888
+  },
+  "parser_admission": {
+    "owner": "ingestion",
+    "resident_model": false,
+    "additional_peak_estimate_mib": 2304,
+    "host_reserve_mib": 1536,
+    "required_available_mib": 3840
+  },
+  "workspace_filesystem": "ext4 19.5G 660.5M",
+  "runtime_filesystem": "tmpfs  4.9G  2.6G",
+  "tmpfs_caveat": "The runtime directory is memory-backed, not additional persistent disk.",
+  "gguf": {
+    "path": ".runtime/models/Qwen3-4B-Q4_K_M.gguf",
+    "present": false,
+    "required_bytes": 2497280256,
+    "expected_sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5"
+  },
+  "download_disk_reserve_bytes": 2147483648,
+  "minimum_bytes_gguf_plus_reserve": 4644763904,
+  "ollama_executable_present": false,
+  "qwen_model_manifest_present": false,
+  "verified_available_artifacts": [
+    {
+      "group": "e5",
+      "path": ".runtime/models/e5-small-int8/model.onnx",
+      "bytes": 118346824,
+      "expected_sha256": "dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88",
+      "observed_sha256": "dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88",
+      "matches": true
+    },
+    {
+      "group": "e5",
+      "path": ".runtime/models/e5-small-int8/tokenizer.json",
+      "bytes": 17082730,
+      "expected_sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+      "observed_sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+      "matches": true
+    },
+    {
+      "group": "e5",
+      "path": ".runtime/models/e5-small-int8/tokenizer_config.json",
+      "bytes": 443,
+      "expected_sha256": "a1d6bc8734a6f635dc158508bef000f8e2e5a759c7d92f984b2c86e5ff53425b",
+      "observed_sha256": "a1d6bc8734a6f635dc158508bef000f8e2e5a759c7d92f984b2c86e5ff53425b",
+      "matches": true
+    },
+    {
+      "group": "e5",
+      "path": ".runtime/models/e5-small-int8/special_tokens_map.json",
+      "bytes": 167,
+      "expected_sha256": "d05497f1da52c5e09554c0cd874037a083e1dc1b9cfd48034d1c717f1afc07a7",
+      "observed_sha256": "d05497f1da52c5e09554c0cd874037a083e1dc1b9cfd48034d1c717f1afc07a7",
+      "matches": true
+    },
+    {
+      "group": "e5",
+      "path": ".runtime/models/e5-small-int8/config.json",
+      "bytes": 653,
+      "expected_sha256": "bbb7c1333fc4b3e27fbc9cd5d2070aabcc1d4dfb99917c3633e772f97545a6b6",
+      "observed_sha256": "bbb7c1333fc4b3e27fbc9cd5d2070aabcc1d4dfb99917c3633e772f97545a6b6",
+      "matches": true
+    },
+    {
+      "group": "e5",
+      "path": ".runtime/models/e5-small-int8/README.md",
+      "bytes": 497538,
+      "expected_sha256": "0038de97aee16258cecbad7ffda4b4febd6953e747a00e0ddbc8e6ed241e9c1c",
+      "observed_sha256": "0038de97aee16258cecbad7ffda4b4febd6953e747a00e0ddbc8e6ed241e9c1c",
+      "matches": true
+    },
+    {
+      "group": "qdrant",
+      "path": ".runtime/bin/qdrant-1.19.1/qdrant",
+      "bytes": 89698104,
+      "expected_sha256": "7951936099f2bdc05776f875f5b683fe49beeb8c8ad71e4ff7ae042e984efc83",
+      "observed_sha256": "7951936099f2bdc05776f875f5b683fe49beeb8c8ad71e4ff7ae042e984efc83",
+      "matches": true
+    },
+    {
+      "group": "qwen-tokenizer",
+      "path": ".runtime/models/qwen3-4b-tokenizer/tokenizer.json",
+      "bytes": 11422654,
+      "expected_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "observed_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "matches": true
+    },
+    {
+      "group": "qwen-tokenizer",
+      "path": ".runtime/models/qwen3-4b-tokenizer/tokenizer_config.json",
+      "bytes": 9732,
+      "expected_sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+      "observed_sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+      "matches": true
+    }
+  ],
+  "native_positions_executed": 0,
+  "final_cases_opened": 0,
+  "budgets_changed": false,
+  "models_substituted": false,
+  "remote_alternative": "Assessment pending; no remote runner assumed or triggered."
+}

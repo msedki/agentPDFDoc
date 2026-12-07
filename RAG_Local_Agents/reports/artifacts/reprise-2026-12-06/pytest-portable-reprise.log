@@ -1,0 +1,436 @@
+........................s..s............................................ [  1%]
+........................................................................ [  2%]
+........................................................................ [  3%]
+........................................................................ [  5%]
+........................................................................ [  6%]
+........................................................................ [  7%]
+........................................................................ [  8%]
+........................................................................ [ 10%]
+........................................................................ [ 11%]
+........................................................................ [ 12%]
+........................................................................ [ 14%]
+...ssss................................................................. [ 15%]
+........................................................................ [ 16%]
+........................................................................ [ 17%]
+........................................................................ [ 19%]
+........................................................................ [ 20%]
+..............................................................FF........ [ 21%]
+........................................................................ [ 22%]
+........................................................................ [ 24%]
+............................................................sssss....... [ 25%]
+........................................................................ [ 26%]
+........................................................................ [ 28%]
+........................................................................ [ 29%]
+........................................................................ [ 30%]
+........................................................................ [ 31%]
+........................................................................ [ 33%]
+........................................................................ [ 34%]
+........................................................................ [ 35%]
+........................................................................ [ 36%]
+........................................................................ [ 38%]
+........................................................................ [ 39%]
+........................................................................ [ 40%]
+........................................................................ [ 42%]
+........................................................................ [ 43%]
+........................................................................ [ 44%]
+........................................................................ [ 45%]
+........................................................................ [ 47%]
+........................................................................ [ 48%]
+........................................................................ [ 49%]
+........................................................................ [ 50%]
+........................................................................ [ 52%]
+........................................................................ [ 53%]
+........................................................................ [ 54%]
+........................................................................ [ 56%]
+........................................................................ [ 57%]
+........................................................................ [ 58%]
+........................................................................ [ 59%]
+........................................................................ [ 61%]
+........................................................................ [ 62%]
+........................................................................ [ 63%]
+........................................................................ [ 64%]
+........................................................................ [ 66%]
+........................................................................ [ 67%]
+........................................................................ [ 68%]
+........................................................................ [ 70%]
+........................................................................ [ 71%]
+........................................................................ [ 72%]
+........................ssssssssss...................................... [ 73%]
+........................................................................ [ 75%]
+........................................................................ [ 76%]
+........................................................................ [ 77%]
+........................................................................ [ 78%]
+........................................................................ [ 80%]
+........................................................................ [ 81%]
+........................................................................ [ 82%]
+........................................................................ [ 84%]
+........................................................................ [ 85%]
+.....................................................FFF................ [ 86%]
+.....................................s.................................. [ 87%]
+........................................................................ [ 89%]
+........................................................................ [ 90%]
+........................................................................ [ 91%]
+.............FFF........................................................ [ 92%]
+............s........................................................... [ 94%]
+........................................................................ [ 95%]
+.....s.................................................................. [ 96%]
+........................................................................ [ 98%]
+........................................................................ [ 99%]
+.......................................                                  [100%]
+=================================== FAILURES ===================================
+________ test_offline_trial_runs_bootstrap_offline_in_a_temporary_copy _________
+
+repository = PosixPath('<temporary>/pytest-portable-reprise/test_offline_trial_runs_bootst0/depot')
+tmp_path = PosixPath('<temporary>/pytest-portable-reprise/test_offline_trial_runs_bootst0')
+
+    def test_offline_trial_runs_bootstrap_offline_in_a_temporary_copy(repository, tmp_path):
+        from tools.dist.linux_install import Completed
+
+        kit, manifest = build(repository, tmp_path)
+        work = tmp_path / "essais"
+        work.mkdir()
+        runner = TrialRunner(Completed(0, "Environnement Python isolé prêt.\n"))
+>       result = linux_kit.offline_trial(kit, work=work, runner=runner)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_dist_linux_kit.py:1506:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+kit = PosixPath('<temporary>/pytest-portable-reprise/test_offline_trial_runs_bootst0/kit')
+work = PosixPath('<temporary>/pytest-portable-reprise/test_offline_trial_runs_bootst0/essais')
+runner = <test_dist_linux_kit.TrialRunner object at 0x7fc9adc7a6c0>
+root = PosixPath('<repo>')
+
+    def offline_trial(kit: Path, *, work: Path | None = None, runner: Any = None, root: Path = ROOT) -> dict[str, Any]:
+        """Copie vérifiée du kit dans un dossier temporaire hors du dépôt et du kit, préfixe de CPython réécrit, puis la commande
+        de l'installateur `bootstrap.sh --offline --no-dev`, réseau coupé par `unshare -r -n` quand le noyau le permet. La copie
+        est toujours retirée. Rapport : réussite, ou paquets absents du cache nommés."""
+        import tempfile
+        import time
+
+        from tools.dist import linux_install
+
+        kit = kit.resolve()
+        manifest = json.loads((kit / MANIFEST).read_text(encoding="utf-8"))
+        parent = Path(work if work is not None else tempfile.gettempdir()).resolve()
+        if parent.is_relative_to(root.resolve()) or parent.is_relative_to(kit):
+            raise KitError(f"Dossier d'essai {parent} refusé : il doit être hors du dépôt et du kit")
+        needed = int(manifest["requirements"]["install_bytes_min"])
+        free = shutil.disk_usage(parent).free
+        if free < needed:
+>           raise KitError(f"Place insuffisante pour l'essai hors ligne dans {parent} : {free} octets libres, {needed} nécessaires "
+                           "(copie du kit et environnement isolé) ; indiquer un autre dossier (--dossier-essai)")
+E           tools.dist.linux_kit.KitError: Place insuffisante pour l'essai hors ligne dans <temporary>/pytest-portable-reprise/test_offline_trial_runs_bootst0/essais : 2102661120 octets libres, 3221311343 nécessaires (copie du kit et environnement isolé) ; indiquer un autre dossier (--dossier-essai)
+
+tools/dist/linux_kit.py:1469: KitError
+________________ test_offline_trial_reports_the_missing_package ________________
+
+repository = PosixPath('<temporary>/pytest-portable-reprise/test_offline_trial_reports_the0/depot')
+tmp_path = PosixPath('<temporary>/pytest-portable-reprise/test_offline_trial_reports_the0')
+
+    def test_offline_trial_reports_the_missing_package(repository, tmp_path):
+        from tools.dist.linux_install import Completed
+
+        kit, _ = build(repository, tmp_path)
+        work = tmp_path / "essais"
+        work.mkdir()
+        runner = TrialRunner(Completed(1, "", UV_MISSING_WHEEL), isolation=False)
+>       result = linux_kit.offline_trial(kit, work=work, runner=runner)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_dist_linux_kit.py:1527:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+kit = PosixPath('<temporary>/pytest-portable-reprise/test_offline_trial_reports_the0/kit')
+work = PosixPath('<temporary>/pytest-portable-reprise/test_offline_trial_reports_the0/essais')
+runner = <test_dist_linux_kit.TrialRunner object at 0x7fc9ad461e20>
+root = PosixPath('<repo>')
+
+    def offline_trial(kit: Path, *, work: Path | None = None, runner: Any = None, root: Path = ROOT) -> dict[str, Any]:
+        """Copie vérifiée du kit dans un dossier temporaire hors du dépôt et du kit, préfixe de CPython réécrit, puis la commande
+        de l'installateur `bootstrap.sh --offline --no-dev`, réseau coupé par `unshare -r -n` quand le noyau le permet. La copie
+        est toujours retirée. Rapport : réussite, ou paquets absents du cache nommés."""
+        import tempfile
+        import time
+
+        from tools.dist import linux_install
+
+        kit = kit.resolve()
+        manifest = json.loads((kit / MANIFEST).read_text(encoding="utf-8"))
+        parent = Path(work if work is not None else tempfile.gettempdir()).resolve()
+        if parent.is_relative_to(root.resolve()) or parent.is_relative_to(kit):
+            raise KitError(f"Dossier d'essai {parent} refusé : il doit être hors du dépôt et du kit")
+        needed = int(manifest["requirements"]["install_bytes_min"])
+        free = shutil.disk_usage(parent).free
+        if free < needed:
+>           raise KitError(f"Place insuffisante pour l'essai hors ligne dans {parent} : {free} octets libres, {needed} nécessaires "
+                           "(copie du kit et environnement isolé) ; indiquer un autre dossier (--dossier-essai)")
+E           tools.dist.linux_kit.KitError: Place insuffisante pour l'essai hors ligne dans <temporary>/pytest-portable-reprise/test_offline_trial_reports_the0/essais : 2101514240 octets libres, 3221311343 nécessaires (copie du kit et environnement isolé) ; indiquer un autre dossier (--dossier-essai)
+
+tools/dist/linux_kit.py:1469: KitError
+____ test_backup_preserves_the_primary_failure_and_records_a_failed_resume _____
+
+tmp_path = PosixPath('<temporary>/pytest-portable-reprise/test_backup_preserves_the_prim0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fc9acc9b920>
+
+    def test_backup_preserves_the_primary_failure_and_records_a_failed_resume(tmp_path, monkeypatch):
+        from services.runtime import backup
+
+        primary, resume = ValueError("sauvegarde double en panne"), RuntimeError("reprise double en panne")
+        transport = BackupTransportDouble(primary=primary, resume=resume)
+        profile, _ = backup_target(tmp_path, monkeypatch, transport)
+        output = tmp_path / "sauvegarde"
+        with pytest.raises(ValueError) as caught:
+>           backup.create_backup(profile, output)
+
+tests/unit/test_runtime_backup.py:112:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+profile_path = PosixPath('<temporary>/pytest-portable-reprise/test_backup_preserves_the_prim0/programme/profil.yaml')
+output = PosixPath('<temporary>/pytest-portable-reprise/test_backup_preserves_the_prim0/sauvegarde')
+
+    def create_backup(profile_path: Path, output: Path | None = None) -> dict:
+        profile = load_profile(profile_path)
+        directory = data_path(profile)
+        current = status(profile_path)
+        if current.get("status") != "running" or not current.get("supervisor_identity_valid"):
+            raise RuntimeError("Sauvegarde : démarrer l'instance propriétaire avec rag up")
+        if not all(item.get("identity_valid") for item in current["services"].values()):
+            raise RuntimeError("Identité des services invalide")
+        token = (directory / "control/admin-token").read_text(encoding="ascii")
+        key_path = directory / "control/qdrant-api-key"
+        qdrant_headers = {"api-key": key_path.read_text(encoding="ascii")} if key_path.exists() else {}
+        stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
+        identifier = f"{stamp}-{uuid.uuid4().hex[:8]}"
+        output = (output or runtime_location(profile, "backups_dir") / identifier).resolve()
+        if output.exists() or output.is_relative_to(directory):
+            raise ValueError("La sauvegarde exige un chemin neuf hors données actives")
+        existing = next(parent for parent in (output.parent, *output.parent.parents) if parent.exists())
+        if shutil.disk_usage(existing).free < 2 * 1024**3:
+>           raise RuntimeError("Réserve disque de 2 Gio insuffisante avant sauvegarde")
+E           RuntimeError: Réserve disque de 2 Gio insuffisante avant sauvegarde
+
+services/runtime/backup.py:150: RuntimeError
+___________ test_a_failed_resume_is_reported_after_a_verified_backup ___________
+
+tmp_path = PosixPath('<temporary>/pytest-portable-reprise/test_a_failed_resume_is_report0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fc9acd80f20>
+
+    def test_a_failed_resume_is_reported_after_a_verified_backup(tmp_path, monkeypatch):
+        from services.runtime import backup
+
+        resume = RuntimeError("reprise double en panne")
+        transport = BackupTransportDouble(resume=resume)
+        profile, _ = backup_target(tmp_path, monkeypatch, transport)
+        output = tmp_path / "sauvegarde"
+        with pytest.raises(RuntimeError) as caught:
+            backup.create_backup(profile, output)
+>       assert caught.value is resume
+E       AssertionError: assert RuntimeError('Réserve disque de 2 Gio insuffisante avant sauvegarde') is RuntimeError('reprise double en panne')
+E        +  where RuntimeError('Réserve disque de 2 Gio insuffisante avant sauvegarde') = <ExceptionInfo RuntimeError('Réserve disque de 2 Gio insuffisante avant sauvegarde') tblen=2>.value
+
+tests/unit/test_runtime_backup.py:129: AssertionError
+________ test_backup_cli_reports_the_primary_error_and_the_resume_error ________
+
+tmp_path = PosixPath('<temporary>/pytest-portable-reprise/test_backup_cli_reports_the_pr0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fc9acdda510>
+capsys = <_pytest.capture.CaptureFixture object at 0x7fc9acdd91c0>
+
+    def test_backup_cli_reports_the_primary_error_and_the_resume_error(tmp_path, monkeypatch, capsys):
+        from services.runtime import cli
+
+        primary, resume = ValueError("sauvegarde double en panne"), RuntimeError("reprise double en panne")
+        transport = BackupTransportDouble(primary=primary, resume=resume)
+        profile, _ = backup_target(tmp_path, monkeypatch, transport)
+        output, report = tmp_path / "sauvegarde", tmp_path / "rapport.json"
+        monkeypatch.setattr(sys, "argv", ["rag", "backup", "--profile", str(profile), "--path", str(output), "--report", str(report)])
+        assert cli.main() == 1
+        observed = json.loads(capsys.readouterr().out)
+>       assert observed["error"] == "ValueError" and observed["message"] == "sauvegarde double en panne"
+E       AssertionError: assert ('RuntimeError' == 'ValueError'
+E
+E         - ValueError
+E         + RuntimeError)
+
+tests/unit/test_runtime_backup.py:145: AssertionError
+___ test_backup_root_is_private_before_quiesce_in_success_and_failure[False] ___
+
+tmp_path = PosixPath('<temporary>/pytest-portable-reprise/test_backup_root_is_private_be0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fc9ad5d7860>
+permissive_umask = None, failed = False
+
+    @pytest.mark.parametrize("failed", [False, True])
+    def test_backup_root_is_private_before_quiesce_in_success_and_failure(tmp_path, monkeypatch, permissive_umask, failed):
+        output = tmp_path / "new-parent" / "backup"
+        transport = BackupTransportDouble(primary=ValueError("quiesce double refusé") if failed else None)
+        observed = []
+
+        def transport_double(request):
+            if request.url.path.endswith("/quiesce"):
+                observed.append(mode(output))
+            return transport(request)
+
+        profile, _ = backup_target(tmp_path, monkeypatch, transport_double)
+        if failed:
+            with pytest.raises(ValueError, match="quiesce double refusé"):
+                backup.create_backup(profile, output)
+        else:
+>           assert backup.create_backup(profile, output)["state"] == "verified"
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_runtime_private_permissions.py:68:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+profile_path = PosixPath('<temporary>/pytest-portable-reprise/test_backup_root_is_private_be0/programme/profil.yaml')
+output = PosixPath('<temporary>/pytest-portable-reprise/test_backup_root_is_private_be0/new-parent/backup')
+
+    def create_backup(profile_path: Path, output: Path | None = None) -> dict:
+        profile = load_profile(profile_path)
+        directory = data_path(profile)
+        current = status(profile_path)
+        if current.get("status") != "running" or not current.get("supervisor_identity_valid"):
+            raise RuntimeError("Sauvegarde : démarrer l'instance propriétaire avec rag up")
+        if not all(item.get("identity_valid") for item in current["services"].values()):
+            raise RuntimeError("Identité des services invalide")
+        token = (directory / "control/admin-token").read_text(encoding="ascii")
+        key_path = directory / "control/qdrant-api-key"
+        qdrant_headers = {"api-key": key_path.read_text(encoding="ascii")} if key_path.exists() else {}
+        stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
+        identifier = f"{stamp}-{uuid.uuid4().hex[:8]}"
+        output = (output or runtime_location(profile, "backups_dir") / identifier).resolve()
+        if output.exists() or output.is_relative_to(directory):
+            raise ValueError("La sauvegarde exige un chemin neuf hors données actives")
+        existing = next(parent for parent in (output.parent, *output.parent.parents) if parent.exists())
+        if shutil.disk_usage(existing).free < 2 * 1024**3:
+>           raise RuntimeError("Réserve disque de 2 Gio insuffisante avant sauvegarde")
+E           RuntimeError: Réserve disque de 2 Gio insuffisante avant sauvegarde
+
+services/runtime/backup.py:150: RuntimeError
+___ test_backup_root_is_private_before_quiesce_in_success_and_failure[True] ____
+
+tmp_path = PosixPath('<temporary>/pytest-portable-reprise/test_backup_root_is_private_be1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fc9ad6ed400>
+permissive_umask = None, failed = True
+
+    @pytest.mark.parametrize("failed", [False, True])
+    def test_backup_root_is_private_before_quiesce_in_success_and_failure(tmp_path, monkeypatch, permissive_umask, failed):
+        output = tmp_path / "new-parent" / "backup"
+        transport = BackupTransportDouble(primary=ValueError("quiesce double refusé") if failed else None)
+        observed = []
+
+        def transport_double(request):
+            if request.url.path.endswith("/quiesce"):
+                observed.append(mode(output))
+            return transport(request)
+
+        profile, _ = backup_target(tmp_path, monkeypatch, transport_double)
+        if failed:
+            with pytest.raises(ValueError, match="quiesce double refusé"):
+>               backup.create_backup(profile, output)
+
+tests/unit/test_runtime_private_permissions.py:66:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+profile_path = PosixPath('<temporary>/pytest-portable-reprise/test_backup_root_is_private_be1/programme/profil.yaml')
+output = PosixPath('<temporary>/pytest-portable-reprise/test_backup_root_is_private_be1/new-parent/backup')
+
+    def create_backup(profile_path: Path, output: Path | None = None) -> dict:
+        profile = load_profile(profile_path)
+        directory = data_path(profile)
+        current = status(profile_path)
+        if current.get("status") != "running" or not current.get("supervisor_identity_valid"):
+            raise RuntimeError("Sauvegarde : démarrer l'instance propriétaire avec rag up")
+        if not all(item.get("identity_valid") for item in current["services"].values()):
+            raise RuntimeError("Identité des services invalide")
+        token = (directory / "control/admin-token").read_text(encoding="ascii")
+        key_path = directory / "control/qdrant-api-key"
+        qdrant_headers = {"api-key": key_path.read_text(encoding="ascii")} if key_path.exists() else {}
+        stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
+        identifier = f"{stamp}-{uuid.uuid4().hex[:8]}"
+        output = (output or runtime_location(profile, "backups_dir") / identifier).resolve()
+        if output.exists() or output.is_relative_to(directory):
+            raise ValueError("La sauvegarde exige un chemin neuf hors données actives")
+        existing = next(parent for parent in (output.parent, *output.parent.parents) if parent.exists())
+        if shutil.disk_usage(existing).free < 2 * 1024**3:
+>           raise RuntimeError("Réserve disque de 2 Gio insuffisante avant sauvegarde")
+E           RuntimeError: Réserve disque de 2 Gio insuffisante avant sauvegarde
+
+services/runtime/backup.py:150: RuntimeError
+_ test_windows_backup_directory_creation_keeps_its_previous_mode_under_simulation _
+
+tmp_path = PosixPath('<temporary>/pytest-portable-reprise/test_windows_backup_directory_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fc9ad65eed0>
+permissive_umask = None
+
+    def test_windows_backup_directory_creation_keeps_its_previous_mode_under_simulation(tmp_path, monkeypatch, permissive_umask):
+        profile, _ = backup_target(tmp_path, monkeypatch, BackupTransportDouble())
+        monkeypatch.setattr(backup, "os", SimpleNamespace(name="nt"))  # seule sélection de mode doublée sous POSIX
+        output = tmp_path / "windows-backup-double"
+>       assert backup.create_backup(profile, output)["state"] == "verified"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_runtime_private_permissions.py:76:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+profile_path = PosixPath('<temporary>/pytest-portable-reprise/test_windows_backup_directory_0/programme/profil.yaml')
+output = PosixPath('<temporary>/pytest-portable-reprise/test_windows_backup_directory_0/windows-backup-double')
+
+    def create_backup(profile_path: Path, output: Path | None = None) -> dict:
+        profile = load_profile(profile_path)
+        directory = data_path(profile)
+        current = status(profile_path)
+        if current.get("status") != "running" or not current.get("supervisor_identity_valid"):
+            raise RuntimeError("Sauvegarde : démarrer l'instance propriétaire avec rag up")
+        if not all(item.get("identity_valid") for item in current["services"].values()):
+            raise RuntimeError("Identité des services invalide")
+        token = (directory / "control/admin-token").read_text(encoding="ascii")
+        key_path = directory / "control/qdrant-api-key"
+        qdrant_headers = {"api-key": key_path.read_text(encoding="ascii")} if key_path.exists() else {}
+        stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
+        identifier = f"{stamp}-{uuid.uuid4().hex[:8]}"
+        output = (output or runtime_location(profile, "backups_dir") / identifier).resolve()
+        if output.exists() or output.is_relative_to(directory):
+            raise ValueError("La sauvegarde exige un chemin neuf hors données actives")
+        existing = next(parent for parent in (output.parent, *output.parent.parents) if parent.exists())
+        if shutil.disk_usage(existing).free < 2 * 1024**3:
+>           raise RuntimeError("Réserve disque de 2 Gio insuffisante avant sauvegarde")
+E           RuntimeError: Réserve disque de 2 Gio insuffisante avant sauvegarde
+
+services/runtime/backup.py:150: RuntimeError
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10
+  <repo>/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  <repo>/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] tests/integration/test_runtime_windows_job.py:12: Job Object Windows (pywin32)
+SKIPPED [1] tests/integration/test_api_http.py:507: Extraction de référence P02 absente de ce poste : <repo>/.runtime/qa/r23-model-native-20261004-wyQVqE/data/extractions/7195ce39-77fc-48ed-95a6-d0641e508a41/199f18ae-d7c3-4a7b-b235-9cc982f2c8cf/extraction.json
+SKIPPED [1] tests/integration/test_api_http.py:644: Jonction de répertoire Windows, créée sans droit administrateur
+SKIPPED [1] tests/unit/test_dist_install_script.py:63: install.ps1 vise Windows PowerShell 5.1
+SKIPPED [1] tests/unit/test_dist_install_script.py:71: install.ps1 vise Windows PowerShell 5.1
+SKIPPED [1] tests/unit/test_dist_install_script.py:83: install.ps1 vise Windows PowerShell 5.1
+SKIPPED [1] tests/unit/test_dist_install_script.py:94: install.ps1 vise Windows PowerShell 5.1
+SKIPPED [1] tests/unit/test_dist_shortcuts.py:22: raccourcis Windows et PowerShell 5.1
+SKIPPED [1] tests/unit/test_dist_shortcuts.py:42: raccourcis Windows et PowerShell 5.1
+SKIPPED [1] tests/unit/test_dist_uninstall.py:69: désinstallation Windows et PowerShell 5.1
+SKIPPED [1] tests/unit/test_dist_uninstall.py:88: désinstallation Windows et PowerShell 5.1
+SKIPPED [1] tests/unit/test_dist_uninstall.py:100: désinstallation Windows et PowerShell 5.1
+SKIPPED [6] tests/unit/test_powershell_syntax.py:101: PowerShell absent : ni RAG_TEST_PWSH, ni pwsh, ni powershell dans le PATH
+SKIPPED [4] tests/unit/test_powershell_syntax.py:71: PowerShell absent : ni RAG_TEST_PWSH, ni pwsh, ni powershell dans le PATH
+SKIPPED [1] tests/unit/test_runtime_doctor.py:107: Stockage Ollama local non provisionné
+SKIPPED [1] tests/unit/test_runtime_provisioning.py:521: cmake, make ou compilateur C absent : la réécriture des chemins n'est pas exercée.
+SKIPPED [1] tests/unit/test_runtime_supervisor.py:46: Lecteur Win32 sans FILE_SHARE_DELETE (pywin32)
+FAILED tests/unit/test_dist_linux_kit.py::test_offline_trial_runs_bootstrap_offline_in_a_temporary_copy
+FAILED tests/unit/test_dist_linux_kit.py::test_offline_trial_reports_the_missing_package
+FAILED tests/unit/test_runtime_backup.py::test_backup_preserves_the_primary_failure_and_records_a_failed_resume
+FAILED tests/unit/test_runtime_backup.py::test_a_failed_resume_is_reported_after_a_verified_backup
+FAILED tests/unit/test_runtime_backup.py::test_backup_cli_reports_the_primary_error_and_the_resume_error
+FAILED tests/unit/test_runtime_private_permissions.py::test_backup_root_is_private_before_quiesce_in_success_and_failure[False]
+FAILED tests/unit/test_runtime_private_permissions.py::test_backup_root_is_private_before_quiesce_in_success_and_failure[True]
+FAILED tests/unit/test_runtime_private_permissions.py::test_windows_backup_directory_creation_keeps_its_previous_mode_under_simulation
+8 failed, 5623 passed, 25 skipped, 48 deselected, 2 warnings in 324.65s (0:05:24)

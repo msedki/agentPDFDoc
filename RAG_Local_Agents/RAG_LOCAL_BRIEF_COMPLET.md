@@ -2,7 +2,7 @@
 
 Ce fichier est généré dans le dépôt par `RAG_Local_Agents/tools/build_brief.py` à partir des documents canoniques, des skills du pack et des configurations documentaires présents dans `RAG_Local_Agents/`. Il ne porte pas de date propre : son contenu est celui de ces sources dans la révision Git qui le contient, et `build_brief.py --check` contrôle sa synchronisation. Modifier les sources séparées puis le régénérer, jamais maintenir deux versions à la main. Lire ce brief OU les fichiers canoniques pertinents, pas leurs deux copies.
 
-Les sections « Fichier » donnent le chemin relatif à `RAG_Local_Agents/` ; les liens relatifs sont résolus depuis ce dossier. `config/local16.yaml` y est la copie documentaire du profil runtime canonique `../config/local16.yaml`, dont `tools/verify_pack.py` contrôle l’identité. Aucune application, performance cible ou installation native de skill n’est déclarée validée par ce dossier documentaire.
+Les sections « Fichier » donnent le chemin relatif à `RAG_Local_Agents/` ; les liens relatifs sont résolus depuis ce dossier. `config/local16.yaml` y est la copie documentaire historique du profil de maintenance `../config/local16.yaml`, dont `tools/verify_pack.py` contrôle l’identité. Le profil de génération actif est `../config/enhanced-4b.yaml`, avec son verrou `../config/enhanced-4b.lock.json` ; les copies local16 conservées ci-dessous ne sont pas des alternatives de génération autorisées. Aucune application, performance cible ou installation native de skill n’est déclarée validée par ce dossier documentaire.
 
 ---
 
@@ -10,7 +10,7 @@ Les sections « Fichier » donnent le chemin relatif à `RAG_Local_Agents/` ; le
 
 # RAG PDF local — dossier de réalisation V2.1
 
-**Rôle :** point d'entrée du référentiel d'exigences et du chantier, distinct de la documentation du système livré · **Propriétaire :** documentation et intégration du produit · **Statut :** Vivant ; baseline d'exigences V2.1 conservée · **Référence :** baseline du 29/09/2026 et code publié `635d74a`, suivi `ee2341a` ; correction documentaire R14-2 du 2026-10-02 · **Mis à jour :** 2026-10-02 19:40 (UTC) · **Source de vérité :** fichiers canoniques indiqués ci-dessous ; [README racine](../README.md) pour entrer dans le système livré
+**Rôle :** point d'entrée du référentiel d'exigences et du chantier, distinct de la documentation du système livré · **Propriétaire :** documentation et intégration du produit · **Statut :** Vivant ; baseline d'exigences V2.1 conservée · **Référence :** baseline du 29/09/2026, code `635d74a`, suivi `ee2341a` et correction R14-2 du 02/10 conservés ; générateur actif relu sur `6b49c8d` et correction documentaire du 6 décembre 2026 · **Mis à jour :** 2026-12-06 (UTC) · **Source de vérité :** fichiers canoniques indiqués ci-dessous ; [README racine](../README.md) pour entrer dans le système livré
 
 **Cible active W001 (30/09/2026 UTC) : Windows 11 x86-64 natif, sans WSL ni Docker.** Cette décision utilisateur remplace la cible système du pack source V2.1 ; les autres exigences V2.1 restent applicables. Voir [DECISIONS.md](DECISIONS.md) et [EXPLOITATION_WINDOWS.md](EXPLOITATION_WINDOWS.md). **W018 (01/10/2026) : Linux natif (aarch64 et x86-64) devient une seconde plateforme**, toute machine Windows restant prise en charge comme avant ; réalisation en cours (lots J du [plan](PLAN.md)). **W024 et W025 (01/10/2026) : le CPU reste le socle, le repli et la référence de la recette D07 ; seule la génération par Ollama peut passer sur GPU, automatiquement sur les voies qualifiées par un essai réel** ([W025](DECISIONS.md#w025-accélération-gpu--arbitrages-de-réalisation-w024)). Les mentions « CPU uniquement » ci-dessous gardent la formulation d'origine : aucun GPU n'est requis.
 
@@ -53,7 +53,7 @@ Dans un dépôt existant, fusionner ces consignes avec les instructions déjà a
 
 Les `.md` séparés et les fichiers `config/` sont canoniques. `RAG_LOCAL_BRIEF_COMPLET.md` est **généré** à partir de ces fichiers ; ne pas le modifier à la main et ne pas demander aux agents de relire à la fois toutes les sources et leur copie consolidée. `python tools/build_brief.py` le régénère ; `python tools/build_brief.py --check` contrôle sa synchronisation.
 
-En cas de contradiction avec une ancienne archive ou l'audit historique, utiliser la V2.1. Dans la V2.1 : invariants utilisateur → Definition of Done → contrats d'implémentation → configuration validée. Une incohérence interne est un défaut à corriger, pas un prétexte pour choisir silencieusement le réglage le plus commode. Les valeurs numériques d'exploitation sont portées par `config/local16.yaml` et documentées dans `CONFIGURATION.md`.
+En cas de contradiction avec une ancienne archive ou l'audit historique, utiliser la V2.1. Dans la V2.1 : invariants utilisateur → Definition of Done → contrats d'implémentation → configuration validée. Une incohérence interne est un défaut à corriger, pas un prétexte pour choisir silencieusement le réglage le plus commode. Les valeurs numériques d'exploitation courantes sont portées par [`config/enhanced-4b.yaml`](../config/enhanced-4b.yaml) et documentées dans la [configuration active](CONFIGURATION.md#configuration-active-i5--unique-générateur-renforcé). Le verrou [`config/enhanced-4b.lock.json`](../config/enhanced-4b.lock.json) fixe le GGUF et le tokenizer ; [`generation_policy.py`](../services/runtime/generation_policy.py) impose le seul générateur autorisé et ses contrôles de preuves. Les configurations `local16` et les choix Qwen3.5 de la baseline restent des références historiques et de maintenance, sans autoriser une nouvelle génération avec ces profils.
 
 ## Règle ajoutée à tous les agents
 
@@ -63,7 +63,7 @@ Les skills livrés sont propres au projet, au format documenté par Agent Skills
 
 ## Choix opérationnels
 
-Conserver Next.js/React statique + PDF.js, FastAPI, SQLite/FTS5, Qdrant et Ollama. E5-small ONNX CPU INT8 est la référence de départ. Un seul candidat d'embedding issu de l'audit, Granite 97M Multilingual R2, peut être comparé après vérification de ses artefacts officiels ; son indisponibilité ne bloque pas le développement avec E5. Docling utilise un routage natif / structuré / OCR régional, et non le pipeline lourd pour chaque page. Qwen3.5 4B Q4_K_M, non-thinking, reste le modèle nominal à qualifier.
+Conserver Next.js/React statique + PDF.js, FastAPI, SQLite/FTS5, Qdrant et Ollama. E5-small ONNX CPU INT8 est la référence de départ. Un seul candidat d'embedding issu de l'audit, Granite 97M Multilingual R2, peut être comparé après vérification de ses artefacts officiels ; son indisponibilité ne bloque pas le développement avec E5. Docling utilise un routage natif / structuré / OCR régional, et non le pipeline lourd pour chaque page. Qwen3-4B Q4_K_M, tag local `qwen3-4b-enhanced:q4km`, est le seul générateur autorisé, avec `think=false` et les contrôles renforcés obligatoires. Son identité et ses capacités restent à vérifier lors du provisionnement et de la recette ; ce choix ne qualifie ni les réponses ni une plateforme. Le choix Qwen3.5 4B Q4_K_M appartenait à la baseline V2.1 et reste conservé dans ses historiques.
 
 ## Ce qui est fixé et ce qui ne l'est pas encore
 
@@ -107,7 +107,9 @@ Le produit fonctionne sur PC de **16 Go maximum, sans GPU**, hors ligne après p
 
 Inspecte les instructions applicables et l'existant. Lis `AGENTS.md`, puis les sections utiles de `SPEC_ARCHITECTURE.md`, `IMPLEMENTATION.md`, `CONFIGURATION.md`, `QUALIFICATION.md`, `DEFINITION_OF_DONE.md` et `PLAN.md`. `DECISIONS.md` fixe les arbitrages ; `SOURCES.md` indique les références et leurs limites. Ne relis pas également tout le brief consolidé : c'est une copie générée.
 
-Conserve la stack retenue : Next.js/React/TypeScript export statique, PDF.js, FastAPI, SQLite/FTS5, Qdrant local, E5-small ONNX CPU INT8, Docling/Tesseract routé, Qwen3.5 4B Q4_K_M via Ollama. E5 est la baseline ; une seule alternative d'embedding issue de l'audit, Granite 97M Multilingual R2, peut être qualifiée après vérification officielle de l'artefact. Une indisponibilité du candidat ne bloque pas les autres chantiers. Ne substitue pas un framework par préférence personnelle.
+Conserve la stack retenue : Next.js/React/TypeScript export statique, PDF.js, FastAPI, SQLite/FTS5, Qdrant local, E5-small ONNX CPU INT8, Docling/Tesseract routé, Qwen3-4B Q4_K_M via Ollama, seul générateur autorisé sous le tag local `qwen3-4b-enhanced:q4km`. E5 est la baseline ; une seule alternative d'embedding issue de l'audit, Granite 97M Multilingual R2, peut être qualifiée après vérification officielle de l'artefact. Une indisponibilité du candidat ne bloque pas les autres chantiers. Ne substitue pas un framework par préférence personnelle.
+
+Le profil actif est [`config/enhanced-4b.yaml`](../config/enhanced-4b.yaml), avec le [verrou du GGUF et du tokenizer](../config/enhanced-4b.lock.json) et la [garde de génération](../services/runtime/generation_policy.py). Les anciens choix Qwen3.5 et `local16` appartiennent à la baseline V2.1 conservée dans la [configuration](CONFIGURATION.md) ; ils ne sont pas des alternatives à réintroduire. Cette référence est relue sur `6b49c8d` le 6 décembre 2026 ; elle ne constitue pas une qualification native.
 
 **Fige les invariants ; qualifie les paramètres.** Local, CPU, enveloppe mémoire, provenance, scope et intégrité ne sont pas négociables. Threads, contexte, stockage Qdrant, politique de reprise et embedding final sont arrêtés après essais ciblés documentés, sans grille exploratoire générale.
 
@@ -444,11 +446,13 @@ Reprise W029/R14-1/R15-1 du 02/10 : [relevé des lectures et usages](reports/ski
 
 # Spécification et architecture — V2.1 corrigée
 
-**Rôle :** référentiel de conception et d'exigences V2.1, distinct de l'état livré · **Propriétaire :** architecture et spécification du chantier · **Statut :** Normatif ; décisions utilisateur datées applicables, aucune qualification d'exécution implicite · **Référence :** pack RAG-LOCAL-16 V2.1, décisions W001/W018/W024/W025 ; base `f331421`, clarification documentaire du 03/10/2026 · **Mis à jour :** 2026-10-03 17:57 (UTC) · **Source de vérité :** ce référentiel pour les exigences ; [architecture stabilisée](../docs/architecture/ARCHITECTURE.md) pour le système livré
+**Rôle :** référentiel de conception et d'exigences V2.1, distinct de l'état livré · **Propriétaire :** architecture et spécification du chantier · **Statut :** Normatif ; décisions utilisateur datées applicables, aucune qualification d'exécution implicite · **Référence :** pack RAG-LOCAL-16 V2.1, décisions W001/W018/W024/W025 ; baseline `f331421` conservée, générateur actif relu sur `6b49c8d` et correction documentaire du 6 décembre 2026 · **Mis à jour :** 2026-12-06 (UTC) · **Source de vérité :** ce référentiel pour les exigences ; [architecture stabilisée](../docs/architecture/ARCHITECTURE.md) pour le système livré
 
 **Cible active W001 (30/09/2026 UTC) : Windows 11 x86-64 natif, sans WSL ni Docker.** Cette décision utilisateur remplace la cible système du pack source V2.1 ; les autres exigences V2.1 restent applicables. Voir [DECISIONS.md](DECISIONS.md) et [EXPLOITATION_WINDOWS.md](EXPLOITATION_WINDOWS.md). **W018 (01/10/2026) : Linux natif (aarch64 et x86-64) devient une seconde plateforme**, toute machine Windows restant prise en charge comme avant ; réalisation en cours (lots J du [plan](PLAN.md)). **W024 et W025 (01/10/2026) : le CPU reste le socle, le repli et la référence de la recette D07 ; seule la génération par Ollama peut passer sur GPU, automatiquement sur les voies qualifiées par un essai réel** ([W025](DECISIONS.md#w025-accélération-gpu--arbitrages-de-réalisation-w024)). L'objectif O4 garde sa formulation d'origine : aucun GPU n'est requis.
 
 **Baseline de conception :** RAG-LOCAL-16 v2.1. Les invariants sont obligatoires ; les paramètres initiaux sont qualifiés selon `QUALIFICATION.md` puis verrouillés. Voir `DECISIONS.md` et les références de `SOURCES.md`.
+
+**Générateur actif depuis I5 :** seul Qwen3-4B Q4_K_M, tag local `qwen3-4b-enhanced:q4km`, est autorisé. Le profil [`enhanced-4b.yaml`](../config/enhanced-4b.yaml) porte les paramètres courants, le [verrou renforcé](../config/enhanced-4b.lock.json) les identités du GGUF et du tokenizer, et la [garde de génération](../services/runtime/generation_policy.py) les contrôles obligatoires. La baseline initiale utilisait Qwen3.5 4B et `local16` ; ces choix historiques restent décrits dans la [configuration](CONFIGURATION.md), sans être des alternatives de génération courantes. Les critères matériels et les résultats de qualification ne changent pas avec cette correction de référence.
 
 ## 1. Objectifs et contraintes
 
@@ -480,7 +484,7 @@ Référence système : Windows 11 Entreprise x86-64 natif, 16 Gio physiques, SSD
 | Extraction | Docling | Routage natif léger / structuré / OCR régional ; représentation et provenance canoniques communes |
 | OCR | Tesseract via Docling | FR/EN préinstallés ; couverture par région, y compris texte natif + tableau scanné sur une même page |
 | Précontrôle PDF | pypdfium2 | Géométrie, compte de pages, couche texte et images de contrôle à la demande |
-| Génération | `qwen3.5:4b` via Ollama | Quantification Q4_K_M à vérifier au provisionnement ; contexte 8 192 ; mode non-thinking |
+| Génération | Qwen3-4B, `qwen3-4b-enhanced:q4km` via Ollama | Q4_K_M et identité native à vérifier au provisionnement ; contexte 8 192 ; `think=false` ; contrôles renforcés obligatoires |
 | Jobs | SQLite + processus supervisé | Pas de Redis ni de Celery ; checkpoints et reprise idempotente |
 | Qualité | pytest, Playwright, Ruff, type-checking | Tests réels aux frontières, snapshots UI et mesures ressources |
 | Dépendances | uv + pnpm | Lockfiles exacts, caches/export hors ligne ; versions enregistrées |
@@ -505,7 +509,7 @@ ne constituent pas une preuve de disponibilité.
 | API et traitements applicatifs | SQLite et FTS5 | Requêtes SQL et transactions locales | Métadonnées, versions, périmètres, citations, lexical, jobs et publication |
 | Service d'embeddings | Session ONNX CPU unique | Appel d'inférence local | Calcul des vecteurs E5 |
 | Backend de recherche | Qdrant local | API HTTP loopback | Vecteurs denses et filtres documentaires |
-| Backend de génération | Ollama local | API HTTP loopback et flux de réponse | Transmission du contexte construit par le backend et génération Qwen 3.5 4B Q4 |
+| Backend de génération | Ollama local | API HTTP loopback et flux de réponse | Transmission du contexte construit par le backend et génération contrôlée Qwen3-4B Q4_K_M |
 | Supervision et admission des ressources | Worker Docling/Tesseract isolé | Lancement à la demande ; état et checkpoints persistés | Extraction et OCR, puis libération du worker |
 | Services et workers | Stockage local | Fichiers, bases et snapshots cohérents | Originaux immuables, versions, extraction JSON, caches, modèles et journaux bornés |
 
@@ -1427,7 +1431,41 @@ Pour chaque skill retenu, vérifier une tâche pertinente et une tâche hors pé
 
 # Definition of Done — RAG-LOCAL-16 V2.1
 
-**Rôle :** critères canoniques de fin et état de leur qualification par plateforme · **Propriétaire :** qualification du produit · **Statut :** Vivant pour les preuves et statuts ; qualification intégrale en attente, seuils de référence inchangés · **Référence :** exigences V2.1, décisions W001/W018/W038 ; notes et preuves datées ci-dessous, compléments R27 sur produits `5204d2e`/`aabb9808`, historique conservé · **Mis à jour :** 2026-11-09 (UTC ; complément I5, preuves historiques conservées) · **Source de vérité :** ce fichier pour les critères ; [QUALIFICATION.md](QUALIFICATION.md) pour le protocole, [journal](journal/README.md) et rapports cités pour les exécutions
+**Rôle :** critères canoniques de fin et état de leur qualification par plateforme · **Propriétaire :** qualification du produit · **Statut :** Vivant pour les preuves et statuts ; qualification intégrale en attente, seuils de référence inchangés · **Référence :** exigences V2.1, décisions W001/W018/W038 ; notes et preuves datées ci-dessous, compléments R27 sur produits `5204d2e`/`aabb9808`, historique conservé · **Mis à jour :** 2026-12-06 (UTC ; états historiques conservés) · **Source de vérité :** ce fichier pour les critères ; [QUALIFICATION.md](QUALIFICATION.md) pour le protocole, [journal](journal/README.md) et rapports cités pour les exécutions
+
+## État de reprise — 6 décembre 2026
+
+La qualification intégrale reste **NON ACQUISE**. I7 reprend les critères
+PROP-01 à PROP-08 du [protocole du 10 novembre](reports/trust-i7-property-protocol-2026-11-10.md).
+Son final indépendant est préparé et conservé sans ouverture ; la recette native
+appariée exige toujours quatre positions par bras, le modèle réel lorsque la
+route l’appelle, puis les arrêts vérifiés. Les contrôles logiciels, documents et
+parcours dégradés ne ferment pas ces critères. Le [plan unique](PLAN.md) suit
+les actions et le [journal du 6 décembre](journal/2026-12-06.md) leurs preuves.
+
+Les contrôles locaux I7 ont abouti à **5 653 tests portables réussis**,
+25 sautés et 48 désélectionnés selon les marqueurs, puis **41 contrôles
+ciblés** après le dernier ajustement du contrôleur. Les ensembles se
+recouvrent. Ruff et Mypy (157 fichiers) sont conformes. Le
+[reçu local](reports/artifacts/i7-ci-local-gates-2026-12-06/gate-receipt.json)
+précise les identités et limites. La première recette distante sur
+`efdfea29` réussit son bootstrap verrouillé et ses contrôles statiques,
+puis s’arrête avant le natif : le chemin temporaire du runner est refusé
+par la garde du compte réel. Le placement est corrigé sans changer la
+garde. Cette installation CI ne ferme pas la recette utilisateur, le kit
+hors ligne ou les critères matériels.
+
+Pour I6, distinguer les deux campagnes : l’ancien FINAL48 introuvable reste
+sans résultat ; le nouveau final I6R06-F48 a été exécuté après son propre gel,
+avec **39/48 pour la référence et 47/48 pour le candidat**, et **68/68 citations
+et littéraux** dans les deux bras. La suite portable historique compte 5 480
+réussites ; la recette R4 compte 20/20 positions techniques. Ces résultats sont
+ceux du [bilan du 10 novembre](reports/trust-i6-diagnostics-results-2026-11-10.md)
+et de ses preuves, avec leurs limites ; ils ne sont pas des mesures I7.
+
+La section suivante conserve l’état intermédiaire du 9 novembre, avant ces
+compléments. Ses mentions `NOT_RUN` et `EN COURS` doivent être lues à cette date,
+sans remplacer le bilan ultérieur ni faire disparaître les anciens échecs.
 
 ## I6 — portée des relations, 9 novembre 2026
 
@@ -2038,7 +2076,38 @@ vérité de cette campagne.
 
 # Plan de réalisation vivant — livraison locale avec réserves, qualification intégrale en attente
 
-**Rôle :** suivi canonique des travaux autorisés, résultats, blocages et prochaines actions · **Propriétaire :** intégration du chantier · **Statut :** vivant, complément I6 livré avec réserves ; I7 sur la pertinence des propriétés en cours ; qualification de diffusion non acquise · **Référence :** branche `enhanced_version`, base I4 publiée `41857e17a438fe43123e4ef8274d9d2d446bfbc2` ; historiques R27/R28 et I1–I4 dans leurs sections · **Mis à jour :** 2026-11-10 (UTC) · **Source de vérité :** ce plan pour les actions ; [DoD](DEFINITION_OF_DONE.md) pour les critères et [journal](journal/README.md) pour les exécutions
+**Rôle :** suivi canonique des travaux autorisés, résultats, blocages et prochaines actions · **Propriétaire :** intégration du chantier · **Statut :** vivant, reprise I7 et documentation en cours ; qualification de diffusion non acquise · **Référence :** branche `enhanced_version`, reprise sur `9930d5b434ad23c9f6b2b3e16ce36fda7f0c417c` ; historiques R27/R28 et I1–I6 conservés ci-dessous · **Mis à jour :** 2026-12-06 (UTC) · **Source de vérité :** ce plan pour les actions ; [DoD](DEFINITION_OF_DONE.md) pour les critères et [journal](journal/README.md) pour les exécutions
+
+## Reprise du 6 décembre 2026 — I7, documentation et parcours réels
+
+**Objectif :** poursuivre le dernier chantier publié, corriger les écarts prouvés,
+valider les parcours exécutables et rendre la documentation navigable, sans
+réattribuer les résultats historiques au nouveau candidat.
+**État distant vérifié au départ :** `main` à `09f6ee43f82f3e397ae98633843cacf1857f66bb` ;
+`enhanced_version` à `9930d5b434ad23c9f6b2b3e16ce36fda7f0c417c`, avec huit commits
+supplémentaires. Le plan I7 et ses décisions se trouvent sur cette dernière
+branche. Aucune branche API distante n'est exposée par le dépôt à la reprise.
+La présente exécution conserve donc son architecture publiée et ses verrous.
+**Résultat attendu :** correctif I7 vérifié, preuves reproductibles, guides et
+démonstrations des comportements effectivement observés, publications contrôlées.
+Les critères PROP-01 à PROP-08 et les réserves de la DoD restent applicables.
+
+| Action | Dépendances, livrable et critère | État / preuve |
+|---|---|---|
+| RDEC-01 | Référence locale/distante, instructions, dernier plan et décisions | VÉRIFIÉ : clone propre, deux branches lues par Git et connecteur, plan I7 repris ; [journal](journal/2026-12-06.md) |
+| RDEC-02 | I7-01 à I7-04 ; propriété demandée par grandeur, citations inchangées, régressions, final indépendant et natif | IMPLÉMENTÉ ET VÉRIFIÉ EN DEV : 592 ciblés, matrice 11/26 → 26/26, revue indépendante ; [rapport](reports/trust-i7-development-2026-12-06.md). Final16 fermé ; natif distinct |
+| RDEC-03 | README pérenne, index documentaire, guides et MODOP ; conservation de l'historique, liens valides | RÉORGANISÉ ET PUBLIÉ : README, six références techniques, guides, MODOP, explication scientifique, archives intégrales ; médias réels ajoutés à la reprise |
+| RDEC-04 | Services isolés, Firefox, import/lecture/recherche/questions/preuves/erreurs ; captures et vidéos sous-titrées | PARCOURS DÉGRADÉS EXÉCUTÉS : 2 vidéos sous-titrées, 14 contrôles dans leur portée, correction de lisibilité vérifiée à 5 largeurs ; [preuves](reports/artifacts/firefox-reprise-2026-12-06/README.md). Ingestion réussie, réponses/citations/abstention documentaire non démontrées |
+| RDEC-05 | Contrôles logiciels/documentaires, revue indépendante, qualification applicable | PORTABLE CONFORME : 5 653 PASS/25 SKIP/48 désélectionnés, puis 41 ciblés après ajustement CI ; Ruff/Mypy 157 conformes. Frontend 487 PASS, build et QA Firefox. Première CI arrêtée avant le natif ; placement des preuves corrigé. [Bilan](reports/reprise-validation-2026-12-06.md) ; aucune qualification d’installation déduite |
+| RDEC-06 | RDEC-02 à RDEC-05 ; bilans exacts, commits atomiques, publication et contrôle de la tête distante | PUBLICATIONS PROGRESSIVES : sept lots distants vérifiés, dont produit I7, médias Firefox et contrôleur CI ; [reçus](reports/reprise-publications-2026-12-06.json). Bilan et références canoniques en intégration |
+
+**Points vérifiés et conformes :** continuité avec I6, identité de la branche,
+préservation des sources et corpus ; aucune donnée interne transmise à un service
+d'inférence externe. Le final I7 est préparé par un évaluateur distinct des auteurs.
+**Points à résoudre :** disponibilité et ressources des moteurs natifs, recette
+de génération, qualification OCR/corpus/cibles selon leurs propres critères.
+**Suivi :** [journal de reprise](journal/2026-12-06.md). Les sections suivantes
+conservent les résultats antérieurs ; leurs scores ne changent pas avec I7.
 
 ## I7 — pertinence de la propriété demandée, 10 novembre 2026 (UTC)
 
@@ -2050,10 +2119,10 @@ propriété demandée observée au nouveau FINAL I6 F05. Le résultat I6 de
 
 | Action | Dépendance, livrable et critère | État / preuve |
 |---|---|---|
-| I7-01 | Diagnostic et protocole séparé, nouveaux jeux annotés avant code | EN COURS ; critères fixés, évaluateur distinct, candidat I6 inchangé |
-| I7-02 | I7-01 ; filtrage des seules relations non demandées, citation intégrale, régressions | À IMPLÉMENTER dans un worktree isolé |
-| I7-03 | I7-02 ; contrôles logiciels, quatre positions natives par bras, nouveau final16 | À EXÉCUTER après la recette native I6, sans concurrence lourde |
-| I7-04 | I7-03 ; revue, bilan, documentation et publication sans force | À LIVRER ; historique I6 et limites de qualification conservés |
+| I7-01 | Diagnostic et protocole séparé, nouveaux jeux annotés avant code | PRÉPARÉ ET GELÉ : protocole inchangé, évaluateur distinct, final16 scellé le 06/12 à 22:16 UTC ; candidat I6 inchangé |
+| I7-02 | I7-01 ; filtrage des seules relations non demandées, citation intégrale, régressions | IMPLÉMENTÉ, DEV VÉRIFIÉ : propriété par grandeur, noms complets, exceptions et autorité d’ablation unique ; 592 ciblés, 26/26 DEV, [revue](reports/trust-i7-independent-review-2026-12-06.md). Critères globaux distincts |
+| I7-03 | I7-02 ; contrôles logiciels, quatre positions natives par bras, nouveau final16 | REPRISE CI : premier run 47718013328 arrêté au gate portable après bootstrap/Ruff/Mypy conformes ; placement sous compte réel refusé, corrigé sans modifier la garde. Reprise publiée `e43fd33`, run 47718994573 en cours ; huit positions initiales non exécutées. Final16 NON OUVERT ; aucune recette simulée substituée au natif |
+| I7-04 | I7-03 ; revue, bilan, documentation et publication sans force | LIVRAISON PROGRESSIVE ; harnais/gels et produit publiés, revue DEV acquise, contrôleur CI publié, bilan en intégration. Historique I6 et limites de qualification conservés |
 
 ## I6 — exceptions, négations et comparaisons, 9 novembre 2026 (UTC)
 
@@ -5301,7 +5370,7 @@ Reprise du 03/10 à 03:33 UTC : build du frontend corrigé PASS et export de 243
 
 # Registre des décisions — V2.1
 
-**Rôle :** registre des décisions acquises et propositions · **Propriétaire :** intégration du chantier · **Statut :** Vivant · **Référence :** base historique `75df760` ; décisions W050–W054 du 9 octobre, W055 Office et W056 références ; source publiée `18dc8f8` et modifications locales R28-RAG-01, historique conservé ; historique des questions C05 sur base `16690eb` et sources locales gelées, API/lecteurs natifs Linux aarch64 et conservation vérifiés le 10 octobre, revue indépendante finale acquise `520fe2a4` · **Mis à jour :** 2026-10-11 17:13 (UTC) · **Source de vérité :** ce registre pour les choix ; PLAN pour les actions et rapports pour les exécutions
+**Rôle :** registre des décisions acquises et propositions · **Propriétaire :** intégration du chantier · **Statut :** Vivant · **Référence :** base historique `75df760` ; décisions W050–W054 du 9 octobre, W055 Office et W056 références ; source publiée `18dc8f8` et modifications locales R28-RAG-01, historique conservé ; historique des questions C05 sur base `16690eb` et sources locales gelées, API/lecteurs natifs Linux aarch64 et conservation vérifiés le 10 octobre, revue indépendante finale acquise `520fe2a4` · **Mis à jour :** 2026-12-06 (UTC) · **Source de vérité :** ce registre pour les choix ; PLAN pour les actions et rapports pour les exécutions
 
 **Statut :** registre vivant. Le tableau D-01 et suivants reprend les décisions de conception et les règles de qualification du pack V2.1 (29/09/2026), sans mesure ; les décisions W001 et suivantes, datées, ajoutent les choix du chantier et les mesures qui les fondent (par exemple W007, W015, W016). Une mesure citée ici ne coche à elle seule aucun critère de [DEFINITION_OF_DONE.md](DEFINITION_OF_DONE.md).
 
@@ -8068,6 +8137,56 @@ restent ouvertes ; la recette R4 ne requalifie pas les campagnes antérieures.
 Source : [bilan I6R-06](reports/trust-i6-diagnostics-results-2026-11-10.md) et
 [protocole I7](reports/trust-i7-property-protocol-2026-11-10.md).
 
+## I7 — reprise, identité de mesure et conservation, 6 décembre 2026
+
+La référence du chantier est `enhanced_version`, reprise à `9930d5b`. Les branches
+ont été lues dans le dépôt et sur GitHub ; le dernier plan publié ouvre I7.
+L’absence de branche API distante n’autorise ni migration d’architecture ni
+changement de générateur : Qwen3-4B Q4_K_M reste imposé avec ses budgets.
+
+La propriété demandée doit être liée à sa grandeur. Les conditions de mesure
+conservent leur identité complète ; la présence d’une autre variable dans une
+exception ne prouve pas sa disjonction. Les citations intégrales et leurs offsets
+restent des preuves à conserver, même si une relation n’est pas admise pour répondre.
+Les corrections, contre-exemples et contrôles positifs sont des données de développement.
+
+Le FINAL16 I7 reste réservé. Sa conservation durable et la protection du lanceur
+contre une référence localement modifiée ne valent pas autorisation d’ouverture.
+Le [paquet et sa procédure](reports/artifacts/i7-evaluation-2026-12-06/README.md)
+exigent les contrôles de développement, quatre positions natives par bras,
+le moteur réel lorsqu’appelé, les arrêts et identités vérifiés avant libération.
+Les ressources indisponibles ne conduisent à aucun remplacement du moteur ni
+abaissement de réserve.
+
+La documentation de référence décrit le produit ; les états datés restent dans
+le plan, le journal et les rapports. Les anciennes références sont archivées
+intégralement. La QA Firefox de cette reprise utilise une API et Qdrant réels
+avec le moteur absent : elle prouve les parcours et refus observés, sans
+qualifier la génération, l’extraction ou la qualité des réponses.
+
+La reprise globale confirme que `point_is_excluded` doit rester l’autorité
+directe unique de classification des exclusions. Les noms complets et leurs
+offsets alimentent ce prédicat ; aucun second booléen ne doit court-circuiter
+la garde ni rendre une ablation annoncée inefficace. L’oracle historique reste
+inchangé et les résultats normaux sont vérifiés après cette centralisation.
+
+La recette CI conserve le calcul local aux services du runner et n’utilise
+aucun fournisseur d’inférence. Les seuls documents transférés sont les
+originaux synthétiques connus. Le job n’ouvre pas le FINAL, n’élargit pas
+les budgets et distingue une machine virtuelle de la cible physique D07.
+Le bootstrap neuf et les tests qui y passent restent des observations de
+CI ; leur succès ne ferme pas les recettes utilisateur et hors ligne.
+Les critères d’exécution, la possession des processus et l’export borné
+sont décrits dans le [protocole CI](reports/trust-i7-native-ci-2026-12-06.md).
+
+Le refus des écritures de tests sous le compte réel reste applicable sur
+un runner éphémère. `RUNNER_TEMP` ne constitue pas une permission générale
+d’écriture : son emplacement sous `/home/runner` a été refusé au premier
+essai. Le workflow place ses preuves dans un dossier privé de `/tmp` ;
+le précontrôle résout les liens et lit la base des comptes avant le gel.
+Aucun changement de la garde de tests ou de la variable HOME ne remplace
+ce choix d’emplacement.
+
 ---
 
 ## Fichier : `CHANGELOG.md`
@@ -8129,13 +8248,60 @@ reflètent ces résultats, sans requalifier les campagnes historiques.
 I7 dispose d'un protocole séparé pour la pertinence de propriété.
 [Bilan et preuves](reports/trust-i6-diagnostics-results-2026-11-10.md).
 
+## 6 décembre 2026 — références actives et reprise I7
+
+Le README et les références utilisateur sont réorganisés ; les versions
+antérieures sont archivées intégralement. Les références canoniques désignent
+le générateur Qwen3-4B Q4_K_M unique et son profil renforcé ; les choix
+Qwen3.5/local16 restent historiques. Le plan et la DoD distinguent les
+résultats I6 effectivement livrés, les progrès DEV I7, les parcours Firefox
+dégradés et les recettes encore ouvertes. Le brief est régénéré par son outil.
+
+Les contrôles de cette reprise comprennent 105 tests documentaires, les
+11 portes du pack et les 7 portes de documentation. Les sources officielles
+et les limites des observations sont dans [SOURCES.md](SOURCES.md) ; les
+preuves et les tentatives CI sont dans le [bilan de reprise](reports/reprise-validation-2026-12-06.md).
+Aucun de ces contrôles ne ferme une qualification native ou métier.
+
 ---
 
 ## Fichier : `SOURCES.md`
 
 # Sources officielles et traçabilité — V2.1
 
-**Rôle :** registre des sources consultées, versions, apports et limites · **Propriétaire :** traçabilité technique du chantier · **Statut :** Vivant · **Référence :** base publiée `5204d2e` et consultations R26/R27/R28 datées ci-dessous ; historique conservé · **Mis à jour :** 2026-10-11 16:59 (UTC) · **Source de vérité :** ce registre pour les consultations ; publications liées pour les faits externes, code et rapports pour les résultats locaux
+**Rôle :** registre des sources consultées, versions, apports et limites · **Propriétaire :** traçabilité technique du chantier · **Statut :** Vivant · **Référence :** base publiée `5204d2e` et consultations R26/R27/R28 datées ci-dessous ; historique conservé · **Mis à jour :** 2026-12-06 (UTC) · **Source de vérité :** ce registre pour les consultations ; publications liées pour les faits externes, code et rapports pour les résultats locaux
+
+## Reprise I7 et documentation — 6 décembre 2026
+
+Les sources suivantes ont été ouvertes pendant la reprise. Elles éclairent les
+mécanismes et leur évaluation ; leurs résultats ne sont pas transférés au produit.
+La [nouvelle explication scientifique](../docs/architecture/PREUVES-ET-LIMITES.md)
+distingue intégrité de la citation, appui factuel, pertinence et couverture.
+
+| Source primaire | Apport retenu et limite |
+|---|---|
+| [ConjNLI, EMNLP 2020](https://aclanthology.org/2020.emnlp-main.661/) | Coordination, quantification et négation exigent des contre-exemples. Cette étude anglaise ne valide pas la grammaire FR/EN du produit. |
+| [FActScore, EMNLP 2023](https://aclanthology.org/2023.emnlp-main.741/) | Évaluer l’appui des faits séparément de la couverture de la demande ; aucun évaluateur ni score de la publication n’est réemployé ici. |
+| [ALCE, EMNLP 2023](https://aclanthology.org/2023.emnlp-main.398/) | Distinguer justesse de la réponse et qualité des citations ; une identité de source correcte ne prouve pas l’implication sémantique. |
+| [Diátaxis](https://diataxis.fr/), [guide rédactionnel Google](https://developers.google.com/style/highlights) | Organisation par besoins, procédures distinctes des références et explications ; adaptation au français, sans qualification produit. |
+| [Playwright — vidéos](https://playwright.dev/docs/videos) | Enregistrement d’interactions et fermeture du contexte pour finaliser le média. Exécution locale avec Playwright 1.63.0 et Firefox 155.0. |
+| [Next.js — output](https://nextjs.org/docs/app/api-reference/config/next-config-js/output) | Comprendre le traçage des dépendances au build. La documentation courante est plus récente que Next 16.3.7 verrouillé ; aucun changement de version ou désactivation de contrôle n’en a été déduit. |
+| [Qwen3-4B-GGUF](https://huggingface.co/Qwen/Qwen3-4B-GGUF), [E5-small](https://huggingface.co/intfloat/multilingual-e5-small), [Ollama chat](https://docs.ollama.com/api/chat) | Identités et contrats officiels relus ; verrous du dépôt maintenus. Le provisionnement E5 et tokenizer est distinct de la disponibilité des poids 4B. |
+| [W3C/WAI — réutilisation](https://www.w3.org/WAI/about/using-wai-material/), [licence documentaire 2023](https://www.w3.org/copyright/document-license-2023/), [technique PDF6](https://www.w3.org/WAI/WCAG22/Techniques/pdf/PDF6) | Deux exemples publics authentiques utilisés sans modifier leurs octets ; attribution, URLs et empreintes accompagnent les démonstrations. Aucune approbation du produit par le W3C n’est suggérée. |
+
+Sources GitHub consultées le même jour pour évaluer une autre machine de recette :
+[ressources des runners](https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job),
+[facturation](https://docs.github.com/en/billing/concepts/product-billing/github-actions)
+et [permissions d’écriture des workflows](https://docs.github.com/en/rest/repos/contents#create-or-update-file-contents).
+Le runner Ubuntu standard des dépôts publics est annoncé à 4 vCPU, 16 Go de RAM
+et 14 Go de SSD ; le calcul standard public est gratuit. L’espace libre réel,
+l’autorisation Workflows du connecteur, le stockage d’artefacts et le résultat
+natif doivent être constatés séparément. Une machine virtuelle de CI ne
+qualifie pas le poste physique de référence de la DoD.
+
+Les modèles, corpus internes et jeux finaux ne sont pas transmis à un fournisseur
+d’inférence distant. Les échecs de provisionnement ou d’exécution restent des
+conditions locales, pas des défauts déduits des publications.
 
 ## NF09 — diagnostic graphique ciblé du 10 octobre 2026
 

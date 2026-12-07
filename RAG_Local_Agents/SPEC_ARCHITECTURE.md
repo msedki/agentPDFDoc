@@ -1,10 +1,12 @@
 # Spécification et architecture — V2.1 corrigée
 
-**Rôle :** référentiel de conception et d'exigences V2.1, distinct de l'état livré · **Propriétaire :** architecture et spécification du chantier · **Statut :** Normatif ; décisions utilisateur datées applicables, aucune qualification d'exécution implicite · **Référence :** pack RAG-LOCAL-16 V2.1, décisions W001/W018/W024/W025 ; base `f331421`, clarification documentaire du 03/10/2026 · **Mis à jour :** 2026-10-03 17:57 (UTC) · **Source de vérité :** ce référentiel pour les exigences ; [architecture stabilisée](../docs/architecture/ARCHITECTURE.md) pour le système livré
+**Rôle :** référentiel de conception et d'exigences V2.1, distinct de l'état livré · **Propriétaire :** architecture et spécification du chantier · **Statut :** Normatif ; décisions utilisateur datées applicables, aucune qualification d'exécution implicite · **Référence :** pack RAG-LOCAL-16 V2.1, décisions W001/W018/W024/W025 ; baseline `f331421` conservée, générateur actif relu sur `6b49c8d` et correction documentaire du 6 décembre 2026 · **Mis à jour :** 2026-12-06 (UTC) · **Source de vérité :** ce référentiel pour les exigences ; [architecture stabilisée](../docs/architecture/ARCHITECTURE.md) pour le système livré
 
 **Cible active W001 (30/09/2026 UTC) : Windows 11 x86-64 natif, sans WSL ni Docker.** Cette décision utilisateur remplace la cible système du pack source V2.1 ; les autres exigences V2.1 restent applicables. Voir [DECISIONS.md](DECISIONS.md) et [EXPLOITATION_WINDOWS.md](EXPLOITATION_WINDOWS.md). **W018 (01/10/2026) : Linux natif (aarch64 et x86-64) devient une seconde plateforme**, toute machine Windows restant prise en charge comme avant ; réalisation en cours (lots J du [plan](PLAN.md)). **W024 et W025 (01/10/2026) : le CPU reste le socle, le repli et la référence de la recette D07 ; seule la génération par Ollama peut passer sur GPU, automatiquement sur les voies qualifiées par un essai réel** ([W025](DECISIONS.md#w025-accélération-gpu--arbitrages-de-réalisation-w024)). L'objectif O4 garde sa formulation d'origine : aucun GPU n'est requis.
 
 **Baseline de conception :** RAG-LOCAL-16 v2.1. Les invariants sont obligatoires ; les paramètres initiaux sont qualifiés selon `QUALIFICATION.md` puis verrouillés. Voir `DECISIONS.md` et les références de `SOURCES.md`.
+
+**Générateur actif depuis I5 :** seul Qwen3-4B Q4_K_M, tag local `qwen3-4b-enhanced:q4km`, est autorisé. Le profil [`enhanced-4b.yaml`](../config/enhanced-4b.yaml) porte les paramètres courants, le [verrou renforcé](../config/enhanced-4b.lock.json) les identités du GGUF et du tokenizer, et la [garde de génération](../services/runtime/generation_policy.py) les contrôles obligatoires. La baseline initiale utilisait Qwen3.5 4B et `local16` ; ces choix historiques restent décrits dans la [configuration](CONFIGURATION.md), sans être des alternatives de génération courantes. Les critères matériels et les résultats de qualification ne changent pas avec cette correction de référence.
 
 ## 1. Objectifs et contraintes
 
@@ -36,7 +38,7 @@ Référence système : Windows 11 Entreprise x86-64 natif, 16 Gio physiques, SSD
 | Extraction | Docling | Routage natif léger / structuré / OCR régional ; représentation et provenance canoniques communes |
 | OCR | Tesseract via Docling | FR/EN préinstallés ; couverture par région, y compris texte natif + tableau scanné sur une même page |
 | Précontrôle PDF | pypdfium2 | Géométrie, compte de pages, couche texte et images de contrôle à la demande |
-| Génération | `qwen3.5:4b` via Ollama | Quantification Q4_K_M à vérifier au provisionnement ; contexte 8 192 ; mode non-thinking |
+| Génération | Qwen3-4B, `qwen3-4b-enhanced:q4km` via Ollama | Q4_K_M et identité native à vérifier au provisionnement ; contexte 8 192 ; `think=false` ; contrôles renforcés obligatoires |
 | Jobs | SQLite + processus supervisé | Pas de Redis ni de Celery ; checkpoints et reprise idempotente |
 | Qualité | pytest, Playwright, Ruff, type-checking | Tests réels aux frontières, snapshots UI et mesures ressources |
 | Dépendances | uv + pnpm | Lockfiles exacts, caches/export hors ligne ; versions enregistrées |
@@ -61,7 +63,7 @@ ne constituent pas une preuve de disponibilité.
 | API et traitements applicatifs | SQLite et FTS5 | Requêtes SQL et transactions locales | Métadonnées, versions, périmètres, citations, lexical, jobs et publication |
 | Service d'embeddings | Session ONNX CPU unique | Appel d'inférence local | Calcul des vecteurs E5 |
 | Backend de recherche | Qdrant local | API HTTP loopback | Vecteurs denses et filtres documentaires |
-| Backend de génération | Ollama local | API HTTP loopback et flux de réponse | Transmission du contexte construit par le backend et génération Qwen 3.5 4B Q4 |
+| Backend de génération | Ollama local | API HTTP loopback et flux de réponse | Transmission du contexte construit par le backend et génération contrôlée Qwen3-4B Q4_K_M |
 | Supervision et admission des ressources | Worker Docling/Tesseract isolé | Lancement à la demande ; état et checkpoints persistés | Extraction et OCR, puis libération du worker |
 | Services et workers | Stockage local | Fichiers, bases et snapshots cohérents | Originaux immuables, versions, extraction JSON, caches, modèles et journaux bornés |
 

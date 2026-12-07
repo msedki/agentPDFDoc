@@ -1,6 +1,38 @@
 # Sources officielles et traçabilité — V2.1
 
-**Rôle :** registre des sources consultées, versions, apports et limites · **Propriétaire :** traçabilité technique du chantier · **Statut :** Vivant · **Référence :** base publiée `5204d2e` et consultations R26/R27/R28 datées ci-dessous ; historique conservé · **Mis à jour :** 2026-10-11 16:59 (UTC) · **Source de vérité :** ce registre pour les consultations ; publications liées pour les faits externes, code et rapports pour les résultats locaux
+**Rôle :** registre des sources consultées, versions, apports et limites · **Propriétaire :** traçabilité technique du chantier · **Statut :** Vivant · **Référence :** base publiée `5204d2e` et consultations R26/R27/R28 datées ci-dessous ; historique conservé · **Mis à jour :** 2026-12-06 (UTC) · **Source de vérité :** ce registre pour les consultations ; publications liées pour les faits externes, code et rapports pour les résultats locaux
+
+## Reprise I7 et documentation — 6 décembre 2026
+
+Les sources suivantes ont été ouvertes pendant la reprise. Elles éclairent les
+mécanismes et leur évaluation ; leurs résultats ne sont pas transférés au produit.
+La [nouvelle explication scientifique](../docs/architecture/PREUVES-ET-LIMITES.md)
+distingue intégrité de la citation, appui factuel, pertinence et couverture.
+
+| Source primaire | Apport retenu et limite |
+|---|---|
+| [ConjNLI, EMNLP 2020](https://aclanthology.org/2020.emnlp-main.661/) | Coordination, quantification et négation exigent des contre-exemples. Cette étude anglaise ne valide pas la grammaire FR/EN du produit. |
+| [FActScore, EMNLP 2023](https://aclanthology.org/2023.emnlp-main.741/) | Évaluer l’appui des faits séparément de la couverture de la demande ; aucun évaluateur ni score de la publication n’est réemployé ici. |
+| [ALCE, EMNLP 2023](https://aclanthology.org/2023.emnlp-main.398/) | Distinguer justesse de la réponse et qualité des citations ; une identité de source correcte ne prouve pas l’implication sémantique. |
+| [Diátaxis](https://diataxis.fr/), [guide rédactionnel Google](https://developers.google.com/style/highlights) | Organisation par besoins, procédures distinctes des références et explications ; adaptation au français, sans qualification produit. |
+| [Playwright — vidéos](https://playwright.dev/docs/videos) | Enregistrement d’interactions et fermeture du contexte pour finaliser le média. Exécution locale avec Playwright 1.63.0 et Firefox 155.0. |
+| [Next.js — output](https://nextjs.org/docs/app/api-reference/config/next-config-js/output) | Comprendre le traçage des dépendances au build. La documentation courante est plus récente que Next 16.3.7 verrouillé ; aucun changement de version ou désactivation de contrôle n’en a été déduit. |
+| [Qwen3-4B-GGUF](https://huggingface.co/Qwen/Qwen3-4B-GGUF), [E5-small](https://huggingface.co/intfloat/multilingual-e5-small), [Ollama chat](https://docs.ollama.com/api/chat) | Identités et contrats officiels relus ; verrous du dépôt maintenus. Le provisionnement E5 et tokenizer est distinct de la disponibilité des poids 4B. |
+| [W3C/WAI — réutilisation](https://www.w3.org/WAI/about/using-wai-material/), [licence documentaire 2023](https://www.w3.org/copyright/document-license-2023/), [technique PDF6](https://www.w3.org/WAI/WCAG22/Techniques/pdf/PDF6) | Deux exemples publics authentiques utilisés sans modifier leurs octets ; attribution, URLs et empreintes accompagnent les démonstrations. Aucune approbation du produit par le W3C n’est suggérée. |
+
+Sources GitHub consultées le même jour pour évaluer une autre machine de recette :
+[ressources des runners](https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job),
+[facturation](https://docs.github.com/en/billing/concepts/product-billing/github-actions)
+et [permissions d’écriture des workflows](https://docs.github.com/en/rest/repos/contents#create-or-update-file-contents).
+Le runner Ubuntu standard des dépôts publics est annoncé à 4 vCPU, 16 Go de RAM
+et 14 Go de SSD ; le calcul standard public est gratuit. L’espace libre réel,
+l’autorisation Workflows du connecteur, le stockage d’artefacts et le résultat
+natif doivent être constatés séparément. Une machine virtuelle de CI ne
+qualifie pas le poste physique de référence de la DoD.
+
+Les modèles, corpus internes et jeux finaux ne sont pas transmis à un fournisseur
+d’inférence distant. Les échecs de provisionnement ou d’exécution restent des
+conditions locales, pas des défauts déduits des publications.
 
 ## NF09 — diagnostic graphique ciblé du 10 octobre 2026
 

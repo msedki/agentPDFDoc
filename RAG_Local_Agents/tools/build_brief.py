@@ -43,8 +43,10 @@ def render(root: Path = ROOT) -> str:
         'Modifier les sources séparées puis le régénérer, jamais maintenir deux versions à la main. '
         'Lire ce brief OU les fichiers canoniques pertinents, pas leurs deux copies.\n\n'
         'Les sections « Fichier » donnent le chemin relatif à `RAG_Local_Agents/` ; les liens relatifs '
-        'sont résolus depuis ce dossier. `config/local16.yaml` y est la copie documentaire du profil '
-        'runtime canonique `../config/local16.yaml`, dont `tools/verify_pack.py` contrôle l’identité. '
+        'sont résolus depuis ce dossier. `config/local16.yaml` y est la copie documentaire historique du profil '
+        'de maintenance `../config/local16.yaml`, dont `tools/verify_pack.py` contrôle l’identité. Le profil de '
+        'génération actif est `../config/enhanced-4b.yaml`, avec son verrou `../config/enhanced-4b.lock.json` ; '
+        'les copies local16 conservées ci-dessous ne sont pas des alternatives de génération autorisées. '
         'Aucune application, performance cible ou installation native de skill '
         'n’est déclarée validée par ce dossier documentaire.\n'
     ]

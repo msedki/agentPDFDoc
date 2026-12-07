@@ -54,3 +54,18 @@ distinctes de la revue documentaire. Le README, le plan et le journal
 reflètent ces résultats, sans requalifier les campagnes historiques.
 I7 dispose d'un protocole séparé pour la pertinence de propriété.
 [Bilan et preuves](reports/trust-i6-diagnostics-results-2026-11-10.md).
+
+## 6 décembre 2026 — références actives et reprise I7
+
+Le README et les références utilisateur sont réorganisés ; les versions
+antérieures sont archivées intégralement. Les références canoniques désignent
+le générateur Qwen3-4B Q4_K_M unique et son profil renforcé ; les choix
+Qwen3.5/local16 restent historiques. Le plan et la DoD distinguent les
+résultats I6 effectivement livrés, les progrès DEV I7, les parcours Firefox
+dégradés et les recettes encore ouvertes. Le brief est régénéré par son outil.
+
+Les contrôles de cette reprise comprennent 105 tests documentaires, les
+11 portes du pack et les 7 portes de documentation. Les sources officielles
+et les limites des observations sont dans [SOURCES.md](SOURCES.md) ; les
+preuves et les tentatives CI sont dans le [bilan de reprise](reports/reprise-validation-2026-12-06.md).
+Aucun de ces contrôles ne ferme une qualification native ou métier.

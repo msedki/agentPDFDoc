@@ -1,0 +1,14 @@
+{
+  "pytest-portable-clean.xml": {
+    "compressed_file": "pytest-portable-clean.xml.gz",
+    "uncompressed_bytes": 939446,
+    "uncompressed_sha256": "19d3b8e0169123bb4b864a2bb21a2c15855a52f30fb535a03c8acf630614356c",
+    "compressed_bytes": 119263
+  },
+  "pytest-portable-reprise.xml": {
+    "compressed_file": "pytest-portable-reprise.xml.gz",
+    "uncompressed_bytes": 955297,
+    "uncompressed_sha256": "36c9f9f31ead0e3e3f8ea91109a02b464d51eb70e3c1582a7997cbfd6e737255",
+    "compressed_bytes": 122051
+  }
+}
