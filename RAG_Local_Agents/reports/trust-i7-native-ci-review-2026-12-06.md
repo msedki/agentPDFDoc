@@ -337,3 +337,112 @@ l'intégrateur ; la nouvelle exécution CI reste une preuve à produire.
 | `tools/qualification/i7_native_ci.py` | `74c966c3af3565033ef700e7c9929cf950ea0d0e6784a602a3dc8cf8cedecade` |
 | `tests/unit/test_i7_native_ci.py` | `2a41596082cfdc0871cc42dd2d95ed1684f66805b2e6d0d19034ae0a91f404f3` |
 | `.github/workflows/i7-native.yml` | `88d34ec56d750ebadb63356a9e482ed354994f1a21314f764e0a71209ac61703` |
+
+## Reprise du 7 décembre 2026 — I7-CI-R5 : récolte des zombies adoptés
+
+Cette reprise examine uniquement le diff du contrôleur
+[i7_native_ci.py](../../tools/qualification/i7_native_ci.py) et de ses
+[tests](../../tests/unit/test_i7_native_ci.py). Le défaut reproduit avant le
+correctif est conservé dans le [reçu initial](artifacts/i7-ci-attempt2-2026-12-07/process-before.json)
+et le [journal initial](artifacts/i7-ci-attempt2-2026-12-07/process-before.log).
+Le test historique d'arrêt de l'arbre échoue après **10,62 s** : le processus
+déjà mort reste zombie, adopté par le contrôleur, alors que pytest attend
+sa disparition. L'ancien contrôleur attend lui-même la fin de pytest avant
+de récolter cet enfant. Le reçu initial indique `returncode: 1` et
+`driver_forced_stop: true` ; l'échec n'est pas effacé.
+
+Le nouveau `reap_adopted_zombies()` ne parcourt que les enfants directs du
+contrôleur, exclut explicitement le PID du leader `PosixJob`, exige l'état
+zombie, puis utilise `waitpid(pid, WNOHANG)`. L'identité, le PID et le statut
+recueilli sont consignés dans `reaped_adopted_children`, séparément des
+processus vivants ciblés par le nettoyage. Cette récolte est exécutée pendant
+l'attente normale, l'attente coopérative et le nettoyage final. Elle n'ajoute
+aucun signal et ne modifie ni les budgets ni les services du produit.
+
+Ce mécanisme correspond aux contrats Linux relus pour cette reprise :
+[PR_SET_CHILD_SUBREAPER](https://man7.org/linux/man-pages/man2/PR_SET_CHILD_SUBREAPER.2const.html)
+donne au sous-récolteur la responsabilité des descendants orphelins adoptés ;
+[wait/waitid](https://man7.org/linux/man-pages/man2/waitpid.2.html) distingue
+la récolte qui libère un zombie de l'observation `WNOWAIT` qui conserve
+l'état disponible pour le propriétaire du leader.
+
+### Contrôles indépendants
+
+```bash
+.venv/bin/python -m pytest tests/unit/test_i7_native_ci.py -q -k 'subreaper_reaps or dead_or_interrupted or portable_gate'
+```
+
+Résultat : **7 PASS, 16 deselected, 2,00 s**. Le nouveau cas exécute le test
+historique réel, inchangé, à travers `invoke_driver`. Il exige l'absence
+de timeout, d'arrêt forcé et de cible de secours, ainsi qu'un enfant adopté
+récolté avec le statut `-9`. La sélection conserve aussi les refus du gate
+portable et les cas de mort ou d'interruption du pilote. Elle n'ouvre aucune
+fixture native ni archive réservée.
+
+Une sonde supplémentaire, avec uniquement des processus Python de
+développement, a observé le leader juste avant l'appel réel à
+`PosixJob.close()`. Le leader ayant quitté avec zéro était encore zombie,
+`reaped` valait `false`, et `waitid(P_PID, ..., WEXITED | WNOWAIT | WNOHANG)`
+rendait toujours son PID et son statut zéro. Il n'apparaissait pas dans les
+enfants adoptés récoltés. Un enfant vivant laissé dans une autre session a
+été ciblé puis récolté avec `-9`, avec `driver_forced_stop: true`, aucun
+processus possédé restant et `owned_cleanup_verified: true`. Un processus
+frère créé hors du contrôleur est resté vivant. La sonde a ensuite arrêté
+son propre processus témoin et supprimé ses fichiers temporaires.
+
+**Avis favorable sur la correction I7-CI-R5 elle-même.** La distinction entre
+récolte d'un mort et arrêt d'un vivant est conservée, ainsi que la possession
+du leader jusqu'au nettoyage de son groupe.
+
+### Résiduel distinct I7-CI-R6 — statut du second bras après arrêt forcé
+
+La revue a identifié un défaut préexistant dans le prédicat final de
+`run()` : il exige deux tentatives et des codes nuls, mais ne vérifie pas
+`driver_forced_stop`. Si seul le second bras laisse un orphelin vivant,
+`break` intervient après la deuxième tentative et le code du pilote peut
+rester zéro ; `run()` peut alors renvoyer zéro malgré son reçu d'arrêt forcé.
+Le collecteur vérifie déjà ce drapeau et refuse la qualification ; le défaut
+concerne donc le statut de l'étape d'exécution, sans créer à lui seul une
+attestation native valide.
+
+Une sonde avec reçus doubles, précontrôles contrôlés et aucun lancement
+natif a reproduit `run_returncode: 0`, `attempts: 2`,
+`second_driver_forced_stop: true`, `second_returncode: 0`. Le constat a été
+transmis à l'intégrateur pour exiger aussi `driver_forced_stop is False`
+dans le prédicat final, avec un test discriminant sur le second bras.
+
+Le correctif de l'intégrateur ajoute cette condition stricte sans modifier
+les autres critères. Le test ajouté couvre le premier bras forcé, le second
+bras forcé après un premier bras normal, et deux bras normaux qui doivent
+conserver le code zéro. La sélection indépendante suivante donne
+**3 PASS, 23 deselected, 0,72 s** :
+
+```bash
+.venv/bin/python -m pytest tests/unit/test_i7_native_ci.py -q -k native_run_rejects_forced_cleanup
+```
+
+La sonde indépendante du second bras, rejouée avec les mêmes reçus doubles,
+rend désormais `run_returncode: 1` en conservant les deux tentatives et le
+reçu exact d'arrêt forcé. **Le résiduel I7-CI-R6 est corrigé.** Ce contrôle
+porte sur le statut de l'orchestrateur et ne démarre aucun service natif.
+
+| Fichier examiné avant correction du résiduel R6 | SHA-256 |
+| --- | --- |
+| `tools/qualification/i7_native_ci.py` | `96c3cb63013eec7b80596561a8db4fd200d391bf4e2bd94834fa4706f0de2a35` |
+| `tests/unit/test_i7_native_ci.py` | `92c510932569b1c6f11b0d75381b03463a1b592848932072dabcb348f22649c4` |
+
+| Fichier à la clôture de la reprise R5/R6 | SHA-256 |
+| --- | --- |
+| `tools/qualification/i7_native_ci.py` | `da38c81939ce0b886d48fef394d9f83196a83fef31288337ceacbb4872003931` |
+| `tests/unit/test_i7_native_ci.py` | `06cc49564b304e7fd67235d07a19df5bd168b8bc76ae92efc2e9fd9053183bc8` |
+
+**Avis favorable au gel des corrections R5/R6 sur le périmètre relu.**
+Les dix cas sélectionnés dans les deux commandes de cette reprise sont
+distincts ; ils ne constituent pas une nouvelle suite globale. La seconde
+panne de CI signalée sur la bibliothèque standard reste hors du périmètre
+de cette revue, de même que la modification ultérieure du groupe de
+concurrence du workflow.
+
+Aucun produit, test historique, oracle ou workflow n'a été modifié par le
+réviseur. Aucun modèle ni mesure native n'a été lancé. Le statut natif
+transmis par l'intégrateur reste **0/8**, et FINAL demeure fermé.

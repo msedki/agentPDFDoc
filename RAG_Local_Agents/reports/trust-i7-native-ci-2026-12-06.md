@@ -1,6 +1,6 @@
 # I7 — recette native appariée sur runner GitHub
 
-**Rôle :** protocole d’exécution et suivi de la recette native connue · **Propriétaire :** intégration et qualification · **Statut :** premier essai arrêté au gate portable ; emplacement corrigé avant reprise · **Référence :** `enhanced_version`, baseline `9930d5b434ad23c9f6b2b3e16ce36fda7f0c417c` · **Mis à jour :** 2026-12-06 (UTC) · **Source de vérité :** reçus de chaque exécution ; critères du [protocole I7](trust-i7-property-protocol-2026-11-10.md)
+**Rôle :** protocole d’exécution et suivi de la recette native connue · **Propriétaire :** intégration et qualification · **Statut :** deux essais arrêtés avant le natif ; corrections du contrôleur et de la frontière des imports · **Référence :** `enhanced_version`, baseline `9930d5b434ad23c9f6b2b3e16ce36fda7f0c417c` · **Mis à jour :** 2026-12-07 (UTC) · **Source de vérité :** reçus de chaque exécution ; critères du [protocole I7](trust-i7-property-protocol-2026-11-10.md)
 
 ## Objet et limites
 
@@ -23,7 +23,8 @@ Le job est déclenché par un changement de son propre fichier sur
 `enhanced_version`. Le commit exact de l’événement est le candidat ; la
 référence est un checkout séparé de `9930d5b`. Le job possède seulement la
 permission `contents: read`, une durée maximale de 210 minutes et un groupe
-de concurrence dédié, sans annulation automatique d’un essai précédent.
+de concurrence partagé avec la recette Firefox native, sans annulation
+automatique d’un essai précédent. Une seule recette lourde peut s’exécuter.
 Les deux actions officielles sont épinglées par SHA complet.
 
 L’[orchestrateur](../../tools/qualification/i7_native_ci.py) procède dans cet ordre :
@@ -141,3 +142,57 @@ Après correction : **22 tests du contrôleur PASS en 2,74 s**, Ruff et Mypy
 ciblés conformes. Ces tests vérifient le refus préalable et le placement du
 workflow ; la nouvelle exécution distante doit encore confirmer la reprise
 effective de la suite puis des huit positions natives.
+
+## Deuxième essai distant — deux défauts portables observés
+
+Le [run 47718994573](https://github.com/msedki/agentPDFDoc/actions/runs/47718994573),
+sur `e43fd33a1486a1944cab4c3a9c94f883ee17b2e0`, termine le 7 décembre à
+00:04 UTC. Le placement privé sous `/tmp` fonctionne et le bootstrap
+verrouillé, Ruff et Mypy réussissent. Le bilan pytest est **5 654 PASS,
+2 FAIL, 24 SKIP et 48 désélectionnés**, en 485,77 secondes. Le JUnit complet,
+les échecs et l’archive d’origine sont [conservés avec leurs empreintes](artifacts/i7-ci-attempt2-2026-12-07/receipt.json).
+
+Le premier défaut concerne le test d’inventaire du code chargé pendant la
+dérivation d’un kit : l’interpréteur du bootstrap étant sous le checkout,
+sa bibliothèque standard est comptée à tort comme source du nouveau kit.
+La frontière doit suivre l’environnement de l’interpréteur, tout en conservant
+la détection des imports applicatifs nouveaux. La [revue du contrôle de kit](trust-i7-ci-portable-review-2026-12-07.md)
+consigne la correction et ses vérifications séparées.
+
+Le second défaut est dans le contrôleur CI : son rôle de sous-reaper lui
+confie des descendants orphelins, mais il attend la fin de pytest pour les
+récolter. Un test existant attend précisément la disparition d’un descendant
+déjà tué ; cette attente échoue. Le même test, inchangé, reproduit l’échec
+localement en 10,62 secondes sous l’ancien contrôleur.
+
+Le contrôleur récolte désormais pendant l’attente les seuls enfants adoptés
+directs déjà zombies. Il ne récolte jamais le leader `PosixJob`, dont le PID
+doit réserver le groupe jusqu’à sa fermeture, et n’envoie aucun signal aux
+enfants vivants dans cette boucle. Les enfants morts récoltés sont consignés
+séparément ; un descendant vivant nécessitant un arrêt forcé fait toujours
+échouer la porte. Le test inchangé passe alors en 0,44 seconde ; **27 tests
+ciblés passent en 3,51 secondes**, avec Ruff et Mypy ciblés conformes.
+
+La revue détecte aussi un statut erroné si seul le second bras nécessite un
+arrêt forcé : le collecteur refusait déjà la qualification, mais `run()` pouvait
+retourner zéro. Le prédicat final exige désormais l’absence d’arrêt forcé
+pour chaque bras. Les deux cas forcés et le cas normal sont vérifiés ; la suite
+ciblée finale atteint **30 PASS en 3,76 secondes**. Ces contrôles se recouvrent
+avec les 27 précédents ; ils ne s’additionnent pas.
+
+Ce comportement suit le contrat Linux du
+[sous-reaper](https://man7.org/linux/man-pages/man2/PR_SET_CHILD_SUBREAPER.2const.html)
+et la récolte ciblée par
+[`waitpid`](https://docs.python.org/3.12/library/os.html#os.waitpid), consultés
+le 7 décembre. La [revue indépendante](trust-i7-native-ci-review-2026-12-06.md)
+reste distincte de ces essais de développement.
+
+Après intégration des deux corrections : **42 tests ciblés PASS, 293
+désélectionnés, 6,62 secondes** ; Ruff, Mypy ciblé, synchronisation du brief
+et onze contrôles du pack conformes. Cette sélection inclut les contrôles
+adjacents du kit et recouvre les suites précédentes. Elle ne remplace pas
+le passage portable complet sur le bootstrap exact du runner.
+
+Aucun modèle n’a été provisionné et aucune des huit positions natives n’a
+été exécutée dans ce deuxième run. La nouvelle CI devra reprendre toute la
+suite portable sur son commit exact avant le natif. FINAL demeure `NOT_RUN`.

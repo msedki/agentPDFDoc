@@ -1,0 +1,48 @@
+{
+  "status": "PRESERVED_FROM_TOOL_HISTORY_NOT_RERUN",
+  "provenance": "Script exact de stdin et sortie complète visible du retour outil transcrits après exécution ; aucun journal sur disque n’avait été créé au moment de cette expérience.",
+  "output_scope": "Le champ output du retour outil a été conservé intégralement, sans troncature signalée. Ce champ ne sépare pas les flux stdout et stderr ; aucun journal brut indépendant ni horodatage exact d’exécution n’est revendiqué.",
+  "original_tool": "exec_command puis write_stdin",
+  "original_session_id": 19879,
+  "completion_chunk_id": "281085",
+  "exit_code": 0,
+  "execution_date_utc": "2026-12-07",
+  "exact_execution_time_utc": null,
+  "original_cwd": "/workspace/scratch/0442bfb773c7/agentPDFDoc",
+  "original_invocation": {
+    "executable": ".venv/bin/python",
+    "arguments": [
+      "-"
+    ],
+    "stdin_file": "import-reproduction.py",
+    "transport": "bash heredoc délimité par PY"
+  },
+  "replay_preconditions": {
+    "git_head_used_by_git_show_HEAD": "eda2b24f04877593f5db914a10d5a36d4ce3bdf1",
+    "working_tree_test_file": "tests/unit/test_dist_linux_install.py",
+    "working_tree_test_sha256": "138b0488727e28c9198f9bfa43185f329c958a4d7fc5374757b7ed79f3871f6c",
+    "warning": "Le script exact lit HEAD pour le test original. Le relancer après intégration de la correction sans rétablir ce HEAD et cet état de travail ne reproduirait pas les mêmes deux versions."
+  },
+  "observed": {
+    "before_fix": "EXPECTED_FAILURE",
+    "repository_files_count": 140,
+    "runtime_files_count": 135,
+    "after_fix": "PASS",
+    "same_interpreter": true,
+    "copied_runtime_bytes": 47187693,
+    "temporary_runtime_removed": true
+  },
+  "reexecuted_for_preservation": false,
+  "native": "NOT_RUN",
+  "final": "NOT_RUN",
+  "files": {
+    "import-reproduction.py": {
+      "sha256": "cdee84d4aee8668f8a2afcf0dd6e5d802ae65f12140a4f2dcf50334d75062096",
+      "size_bytes": 3082
+    },
+    "import-reproduction-tool-output.txt": {
+      "sha256": "96d184c9143d3bfe976d4546f411109c4a9d54fe14f8e753579f68255ebf1730",
+      "size_bytes": 1507
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "protocol_id": "I7-PROP-independent-20261206-v1",
+  "independent_evaluator_authorized": false,
+  "development_gates_completed": false,
+  "final_evaluation": "NOT_RUN",
+  "receipt_path_base": "Run the final launcher with this artifact directory as its working directory after independent review.",
+  "native": {
+    "positions_per_arm": 4,
+    "executed_both_arms": false,
+    "real_model_when_called": false,
+    "stops_verified": false,
+    "receipts": [
+      {
+        "path": "native-proof.json",
+        "sha256": "5259f1bb9cfffb31b5b0814ac1eb92d221a349977226b2f802862b5f20188cdd"
+      }
+    ]
+  },
+  "baseline": {
+    "git_head": "9930d5b434ad23c9f6b2b3e16ce36fda7f0c417c",
+    "source_manifest_sha256": "4e25dceaf9c1b5334d096c99cb2eda46b13932576658c9857cc92bc2dc8dcee6"
+  },
+  "candidate": {
+    "git_head": "e43fd33a1486a1944cab4c3a9c94f883ee17b2e0",
+    "source_manifest_sha256": "455d949dff6edea9be2c7b118b7d9833d6d506360f72d30974ae412d96e6f43d"
+  }
+}

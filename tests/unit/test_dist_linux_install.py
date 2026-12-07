@@ -2748,33 +2748,104 @@ def test_update_refuses_a_package_folder_added_where_the_derivation_imports(kit,
     assert ctx.runner.calls == [] and pointer_of(destination) == before
 
 
+def application_module_files(root: Path, files: list[str], runtime_paths: list[str]) -> set[str]:
+    """Sources chargées du kit, hors bibliothèques de l'interpréteur qui exécute la dérivation.
+
+    La stdlib et les dépendances viennent de la version déjà installée ; leurs emplacements sont ceux de sysconfig dans
+    le sous-processus, même si le bootstrap les place dans le dépôt. Aucun nom de module ni dossier .runtime/.venv entier
+    n'est exclu : tout autre fichier chargé sous la racine reste soumis à PRE_COPY_FILES.
+    """
+    root = Path(os.path.abspath(root))
+    real_root = root.resolve()
+    library_paths = [Path(os.path.abspath(path)) for path in runtime_paths]
+    libraries = [(path, path.resolve()) for path in library_paths]
+    paths = {Path(os.path.abspath(path)) for path in files}
+    found = set()
+    for path in paths:
+        real = path.resolve()
+        # Accepter les alias du chemin sysconfig, sans masquer un module applicatif derrière un lien qui en sort.
+        if any((path.is_relative_to(library) or path.is_relative_to(real_library)) and real.is_relative_to(real_library)
+               for library, real_library in libraries):
+            continue
+        if path.is_relative_to(root):
+            found.add(path.relative_to(root).as_posix())
+        elif path.is_relative_to(real_root):
+            found.add(path.relative_to(real_root).as_posix())
+        elif real.is_relative_to(real_root):
+            found.add(real.relative_to(real_root).as_posix())
+    return found
+
+
+@pytest.mark.parametrize("runtime_relative", ["python-externe", "depot/.runtime/python/cpython"])
+def test_derivation_import_inventory_separates_interpreter_libraries_from_application_sources(tmp_path, runtime_relative):
+    # Régression CI : le CPython du bootstrap peut être sous la même racine que les sources. Les chemins sysconfig,
+    # et non les noms .runtime/.venv ni une liste de noms de stdlib, définissent les bibliothèques de l'interpréteur.
+    root = tmp_path / "depot"
+    runtime = tmp_path / runtime_relative
+    libraries = [runtime / "lib/python3.12", runtime / "lib64/python3.12",
+                 root / "environnement/lib/python3.12/site-packages"]
+    application = [root / "services/runtime/profile_schema.py", root / "services/json.py",
+                   root / ".runtime/code-ajoute.py", root / ".venv/code-ajoute.py",
+                   root / ".runtime/python/cpython/lib/python3.12-autre/code-ajoute.py"]
+    files = [*application, libraries[0] / "json/__init__.py", libraries[1] / "lib-dynload/_socket.so",
+             libraries[2] / "yaml/__init__.py", tmp_path / "depot-voisin/code-ajoute.py"]
+    found = application_module_files(root, [str(path) for path in files], [str(path) for path in libraries])
+    assert found == {path.relative_to(root).as_posix() for path in application}
+    assert "services/json.py" not in linux_install.PRE_COPY_FILES  # Un import applicatif ajouté resterait un refus.
+
+
+@pytest.mark.parametrize("root_alias", [False, True])
+def test_derivation_import_inventory_resolves_library_aliases_without_hiding_application_sources(tmp_path, root_alias):
+    root, library = tmp_path / "depot", tmp_path / "python/lib/python3.12"
+    write(root, "services/code-ajoute.py", "")
+    write(library, "json.py", "")
+    alias = root / ".runtime/bibliotheque"
+    alias.parent.mkdir()
+    alias.symlink_to(library, target_is_directory=True)
+    (library / "sortie-vers-application.py").symlink_to(root / "services/code-ajoute.py")
+    (root / "services/lien-vers-stdlib.py").symlink_to(library / "json.py")
+    external_alias = tmp_path / "alias-source.py"
+    external_alias.symlink_to(root / "services/code-ajoute.py")
+    files = [alias / "json.py", library / "json.py", alias / "sortie-vers-application.py",
+             root / "services/lien-vers-stdlib.py", external_alias]
+    if root_alias:
+        alias_root = tmp_path / "alias-depot"
+        alias_root.symlink_to(root, target_is_directory=True)
+        root = alias_root
+    found = application_module_files(root, [str(path) for path in files], [str(alias)])
+    assert found == {".runtime/bibliotheque/sortie-vers-application.py", "services/lien-vers-stdlib.py", "services/code-ajoute.py"}
+
+
 def test_the_files_verified_before_the_copy_cover_what_the_derivation_loads(tmp_path):
     """S01 : fermeture réelle des imports de `linux_profiles.py derive --check` (script du dépôt, Python du dépôt en -I) :
-    chaque module du dépôt chargé figure dans PRE_COPY_FILES, vérifiés avant toute exécution sur un nouveau kit."""
+    chaque source applicative chargée figure dans PRE_COPY_FILES, vérifiés avant toute exécution sur un nouveau kit.
+    Les bibliothèques de l'environnement installé ne sont pas les sources du nouveau kit exécutées avant sa copie.
+    """
     program = tmp_path / "programme"
     profiles = {"qwen3.5:4b": "config/local16-4b.yaml", "qwen3.5:2b": "config/local16.yaml"}
     for relative in profiles.values():
         write(program, relative, (linux_kit.ROOT / relative).read_text(encoding="utf-8"))
     write(program, "kit-manifest.json", json.dumps({"model_profiles": profiles}))
-    root = str(linux_kit.ROOT)
     argv = ["linux_profiles.py", "derive", "--like", str(program / profiles["qwen3.5:4b"]), "--model", "qwen3.5:2b", "--program",
             str(program), "--output", str(tmp_path / "derive.yaml"), "--check"]
-    probe = ("import json, runpy, sys\n"
+    probe = ("import json, runpy, sys, sysconfig\n"
+             "runtime_paths = [sysconfig.get_path(name) for name in ('stdlib', 'platstdlib', 'purelib', 'platlib')]\n"
              f"sys.argv = {argv!r}\n"
              "code = 0\n"
              "try:\n"
              f"    runpy.run_path({str(REAL_PROFILES_SCRIPT)!r}, run_name='__main__')\n"
              "except SystemExit as exit_:\n"
              "    code = exit_.code\n"
-             f"root = {root!r}\n"
-             "files = sorted({module.__file__[len(root) + 1:] for module in list(sys.modules.values())\n"
-             "                if (getattr(module, '__file__', None) or '').startswith(root + '/') and '/.venv/' not in module.__file__})\n"
-             "print(json.dumps({'code': code, 'files': files}))\n")
+             "files = sorted({module.__file__ for module in list(sys.modules.values()) if getattr(module, '__file__', None)})\n"
+             "print(json.dumps({'code': code, 'files': files, 'runtime_paths': runtime_paths}))\n")
     result = subprocess.run([sys.executable, "-B", "-I", "-c", probe], capture_output=True, text=True, check=False, timeout=120)
+    assert result.returncode == 0, result.stdout + result.stderr
     found = json.loads(result.stdout.strip().splitlines()[-1])
     assert found["code"] == 0, result.stdout + result.stderr
+    files = application_module_files(linux_kit.ROOT, found["files"], found["runtime_paths"])
     assert "tools/dist/linux_profiles.py" in linux_install.PRE_COPY_FILES
-    assert set(found["files"]) <= set(linux_install.PRE_COPY_FILES), found["files"]
+    assert {"services/runtime/artifacts.py", "services/runtime/profile_schema.py"} <= files, files
+    assert files <= set(linux_install.PRE_COPY_FILES), files
 
 
 def test_the_kit_of_the_previous_version_offers_the_rollback_instead_of_an_update(kit, tmp_path, monkeypatch, isolated_home):

@@ -1431,7 +1431,7 @@ Pour chaque skill retenu, vérifier une tâche pertinente et une tâche hors pé
 
 # Definition of Done — RAG-LOCAL-16 V2.1
 
-**Rôle :** critères canoniques de fin et état de leur qualification par plateforme · **Propriétaire :** qualification du produit · **Statut :** Vivant pour les preuves et statuts ; qualification intégrale en attente, seuils de référence inchangés · **Référence :** exigences V2.1, décisions W001/W018/W038 ; notes et preuves datées ci-dessous, compléments R27 sur produits `5204d2e`/`aabb9808`, historique conservé · **Mis à jour :** 2026-12-06 (UTC ; états historiques conservés) · **Source de vérité :** ce fichier pour les critères ; [QUALIFICATION.md](QUALIFICATION.md) pour le protocole, [journal](journal/README.md) et rapports cités pour les exécutions
+**Rôle :** critères canoniques de fin et état de leur qualification par plateforme · **Propriétaire :** qualification du produit · **Statut :** Vivant pour les preuves et statuts ; qualification intégrale en attente, seuils de référence inchangés · **Référence :** exigences V2.1, décisions W001/W018/W038 ; notes et preuves datées ci-dessous, compléments R27 sur produits `5204d2e`/`aabb9808`, historique conservé · **Mis à jour :** 2026-12-07 (UTC ; états historiques conservés) · **Source de vérité :** ce fichier pour les critères ; [QUALIFICATION.md](QUALIFICATION.md) pour le protocole, [journal](journal/README.md) et rapports cités pour les exécutions
 
 ## État de reprise — 6 décembre 2026
 
@@ -1452,7 +1452,11 @@ précise les identités et limites. La première recette distante sur
 `efdfea29` réussit son bootstrap verrouillé et ses contrôles statiques,
 puis s’arrête avant le natif : le chemin temporaire du runner est refusé
 par la garde du compte réel. Le placement est corrigé sans changer la
-garde. Cette installation CI ne ferme pas la recette utilisateur, le kit
+garde. La deuxième tentative obtient 5 654 PASS et 2 FAIL ; les défauts
+du contrôle des imports et du sous-reaper sont traités avant nouvelle recette.
+Aucune des huit positions natives n’est exécutée et FINAL reste fermé ; voir
+le [journal du 7 décembre](journal/2026-12-07.md). Cette installation CI ne
+ferme pas la recette utilisateur, le kit
 hors ligne ou les critères matériels.
 
 Pour I6, distinguer les deux campagnes : l’ancien FINAL48 introuvable reste
@@ -2076,7 +2080,7 @@ vérité de cette campagne.
 
 # Plan de réalisation vivant — livraison locale avec réserves, qualification intégrale en attente
 
-**Rôle :** suivi canonique des travaux autorisés, résultats, blocages et prochaines actions · **Propriétaire :** intégration du chantier · **Statut :** vivant, reprise I7 et documentation en cours ; qualification de diffusion non acquise · **Référence :** branche `enhanced_version`, reprise sur `9930d5b434ad23c9f6b2b3e16ce36fda7f0c417c` ; historiques R27/R28 et I1–I6 conservés ci-dessous · **Mis à jour :** 2026-12-06 (UTC) · **Source de vérité :** ce plan pour les actions ; [DoD](DEFINITION_OF_DONE.md) pour les critères et [journal](journal/README.md) pour les exécutions
+**Rôle :** suivi canonique des travaux autorisés, résultats, blocages et prochaines actions · **Propriétaire :** intégration du chantier · **Statut :** vivant, reprise I7 et documentation en cours ; qualification de diffusion non acquise · **Référence :** branche `enhanced_version`, reprise sur `9930d5b434ad23c9f6b2b3e16ce36fda7f0c417c` ; historiques R27/R28 et I1–I6 conservés ci-dessous · **Mis à jour :** 2026-12-07 (UTC) · **Source de vérité :** ce plan pour les actions ; [DoD](DEFINITION_OF_DONE.md) pour les critères et [journal](journal/README.md) pour les exécutions
 
 ## Reprise du 6 décembre 2026 — I7, documentation et parcours réels
 
@@ -2098,8 +2102,8 @@ Les critères PROP-01 à PROP-08 et les réserves de la DoD restent applicables.
 | RDEC-02 | I7-01 à I7-04 ; propriété demandée par grandeur, citations inchangées, régressions, final indépendant et natif | IMPLÉMENTÉ ET VÉRIFIÉ EN DEV : 592 ciblés, matrice 11/26 → 26/26, revue indépendante ; [rapport](reports/trust-i7-development-2026-12-06.md). Final16 fermé ; natif distinct |
 | RDEC-03 | README pérenne, index documentaire, guides et MODOP ; conservation de l'historique, liens valides | RÉORGANISÉ ET PUBLIÉ : README, six références techniques, guides, MODOP, explication scientifique, archives intégrales ; médias réels ajoutés à la reprise |
 | RDEC-04 | Services isolés, Firefox, import/lecture/recherche/questions/preuves/erreurs ; captures et vidéos sous-titrées | PARCOURS DÉGRADÉS EXÉCUTÉS : 2 vidéos sous-titrées, 14 contrôles dans leur portée, correction de lisibilité vérifiée à 5 largeurs ; [preuves](reports/artifacts/firefox-reprise-2026-12-06/README.md). Ingestion réussie, réponses/citations/abstention documentaire non démontrées |
-| RDEC-05 | Contrôles logiciels/documentaires, revue indépendante, qualification applicable | PORTABLE CONFORME : 5 653 PASS/25 SKIP/48 désélectionnés, puis 41 ciblés après ajustement CI ; Ruff/Mypy 157 conformes. Frontend 487 PASS, build et QA Firefox. Première CI arrêtée avant le natif ; placement des preuves corrigé. [Bilan](reports/reprise-validation-2026-12-06.md) ; aucune qualification d’installation déduite |
-| RDEC-06 | RDEC-02 à RDEC-05 ; bilans exacts, commits atomiques, publication et contrôle de la tête distante | PUBLICATIONS PROGRESSIVES : sept lots distants vérifiés, dont produit I7, médias Firefox et contrôleur CI ; [reçus](reports/reprise-publications-2026-12-06.json). Bilan et références canoniques en intégration |
+| RDEC-05 | Contrôles logiciels/documentaires, revue indépendante, qualification applicable | PORTABLE CONFORME : 5 653 PASS/25 SKIP/48 désélectionnés, puis 41 ciblés après ajustement CI ; Ruff/Mypy 157 conformes. Frontend 487 PASS, build et QA Firefox. Deuxième CI : 5 654 PASS, 2 FAIL, 24 SKIP ; défauts de contrôle des imports et du sous-reaper reproduits, correction et revue avant reprise. [Bilan](reports/reprise-validation-2026-12-06.md) ; aucune qualification d’installation déduite |
+| RDEC-06 | RDEC-02 à RDEC-05 ; bilans exacts, commits atomiques, publication et contrôle de la tête distante | PUBLICATIONS PROGRESSIVES : huit lots distants vérifiés, dont produit I7, médias Firefox, contrôleur CI et références canoniques ; [reçus](reports/reprise-publications-2026-12-06.json). Bilan et références canoniques publiés sous `eda2b24` |
 
 **Points vérifiés et conformes :** continuité avec I6, identité de la branche,
 préservation des sources et corpus ; aucune donnée interne transmise à un service
@@ -2121,8 +2125,8 @@ propriété demandée observée au nouveau FINAL I6 F05. Le résultat I6 de
 |---|---|---|
 | I7-01 | Diagnostic et protocole séparé, nouveaux jeux annotés avant code | PRÉPARÉ ET GELÉ : protocole inchangé, évaluateur distinct, final16 scellé le 06/12 à 22:16 UTC ; candidat I6 inchangé |
 | I7-02 | I7-01 ; filtrage des seules relations non demandées, citation intégrale, régressions | IMPLÉMENTÉ, DEV VÉRIFIÉ : propriété par grandeur, noms complets, exceptions et autorité d’ablation unique ; 592 ciblés, 26/26 DEV, [revue](reports/trust-i7-independent-review-2026-12-06.md). Critères globaux distincts |
-| I7-03 | I7-02 ; contrôles logiciels, quatre positions natives par bras, nouveau final16 | REPRISE CI : premier run 47718013328 arrêté au gate portable après bootstrap/Ruff/Mypy conformes ; placement sous compte réel refusé, corrigé sans modifier la garde. Reprise publiée `e43fd33`, run 47718994573 en cours ; huit positions initiales non exécutées. Final16 NON OUVERT ; aucune recette simulée substituée au natif |
-| I7-04 | I7-03 ; revue, bilan, documentation et publication sans force | LIVRAISON PROGRESSIVE ; harnais/gels et produit publiés, revue DEV acquise, contrôleur CI publié, bilan en intégration. Historique I6 et limites de qualification conservés |
+| I7-03 | I7-02 ; contrôles logiciels, quatre positions natives par bras, nouveau final16 | REPRISE CI : premier run 47718013328 arrêté au gate portable après bootstrap/Ruff/Mypy conformes ; placement sous compte réel refusé, corrigé sans modifier la garde. Deuxième run 47718994573 : 5 654 PASS/2 FAIL/24 SKIP, correction de deux défauts portables avant reprise ; [suivi du 7 décembre](journal/2026-12-07.md). Huit positions natives non exécutées. Final16 NON OUVERT ; aucune recette simulée substituée au natif |
+| I7-04 | I7-03 ; revue, bilan, documentation et publication sans force | LIVRAISON PROGRESSIVE ; harnais/gels et produit publiés, revue DEV acquise, contrôleur CI et bilan publiés ; corrections de recette en revue. Historique I6 et limites de qualification conservés |
 
 ## I6 — exceptions, négations et comparaisons, 9 novembre 2026 (UTC)
 

@@ -1,0 +1,151 @@
+{
+  "protocol_id": "I7-PROP-independent-20261206-v1",
+  "status": "INCOMPLETE_OR_FAILED",
+  "case_denominator_per_arm": 4,
+  "case_denominator_total": 8,
+  "arms": {
+    "baseline": {
+      "case_denominator": 4,
+      "cases": [
+        {
+          "case_id": "I7-N01",
+          "native_complete": false,
+          "passed": false,
+          "status": "ERROR_OR_NOT_RUN",
+          "error": "Missing, linked or oversized JSON evidence: I7-N01-baseline-0.json"
+        },
+        {
+          "case_id": "I7-N02",
+          "native_complete": false,
+          "passed": false,
+          "status": "ERROR_OR_NOT_RUN",
+          "error": "Missing, linked or oversized JSON evidence: I7-N02-baseline-0.json"
+        },
+        {
+          "case_id": "I7-N03",
+          "native_complete": false,
+          "passed": false,
+          "status": "ERROR_OR_NOT_RUN",
+          "error": "Missing, linked or oversized JSON evidence: I7-N03-baseline-0.json"
+        },
+        {
+          "case_id": "I7-N04",
+          "native_complete": false,
+          "passed": false,
+          "status": "ERROR_OR_NOT_RUN",
+          "error": "Missing, linked or oversized JSON evidence: I7-N04-baseline-0.json"
+        }
+      ],
+      "process_valid": false,
+      "native_complete": false,
+      "documentary_passes": 0
+    },
+    "candidate": {
+      "case_denominator": 4,
+      "cases": [
+        {
+          "case_id": "I7-N01",
+          "native_complete": false,
+          "passed": false,
+          "status": "ERROR_OR_NOT_RUN",
+          "error": "Missing, linked or oversized JSON evidence: I7-N01-candidate-0.json"
+        },
+        {
+          "case_id": "I7-N02",
+          "native_complete": false,
+          "passed": false,
+          "status": "ERROR_OR_NOT_RUN",
+          "error": "Missing, linked or oversized JSON evidence: I7-N02-candidate-0.json"
+        },
+        {
+          "case_id": "I7-N03",
+          "native_complete": false,
+          "passed": false,
+          "status": "ERROR_OR_NOT_RUN",
+          "error": "Missing, linked or oversized JSON evidence: I7-N03-candidate-0.json"
+        },
+        {
+          "case_id": "I7-N04",
+          "native_complete": false,
+          "passed": false,
+          "status": "ERROR_OR_NOT_RUN",
+          "error": "Missing, linked or oversized JSON evidence: I7-N04-candidate-0.json"
+        }
+      ],
+      "process_valid": false,
+      "native_complete": false,
+      "documentary_passes": 0
+    }
+  },
+  "same_effective_profile": false,
+  "identities_valid": false,
+  "model_identity_valid": false,
+  "stops_verified": false,
+  "real_model_when_called": false,
+  "errors": [
+    {
+      "stage": "identity",
+      "error": "Portable checks did not pass for this exact source identity"
+    },
+    {
+      "stage": "baseline-process",
+      "error": "Missing, linked or oversized JSON evidence: baseline-outcome.json"
+    },
+    {
+      "stage": "candidate-process",
+      "error": "Missing, linked or oversized JSON evidence: candidate-outcome.json"
+    }
+  ],
+  "files": {
+    "state.json": {
+      "sha256": "9b02bab9cb045475f6105671a22ec69ed9b6a3685f1454d1b0ec3a110ce2b811",
+      "bytes": 3795
+    },
+    "inputs.json": {
+      "sha256": "4d5d36933f00896f91e2a0324d7601c86b0bbab649ee4824ee8241f6287e072a",
+      "bytes": 6313
+    },
+    "portable-gates.json": {
+      "sha256": "923b28c1a950e6a06174f1e59e19a8300e438515eb39cfd6f766989f602bdad5",
+      "bytes": 46578
+    },
+    "portable-ruff.log": {
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "bytes": 19
+    },
+    "portable-mypy.log": {
+      "sha256": "1d5254de1f5cd2b65e2840c11867898bbc80efbab98f343299c70e0beddce4cc",
+      "bytes": 45
+    },
+    "portable-pytest.log": {
+      "sha256": "0820b994d47419eb01f8f8add61e6118300add70955d84b4b29375ec708382d6",
+      "bytes": 44577
+    },
+    "portable-junit.xml": {
+      "sha256": "317ff26849e9812db253000948af2acb6e366d7a4ce2d4a53e2ad596b893cad6",
+      "bytes": 974577
+    },
+    "native/cases.json": {
+      "sha256": "045828e1b499d94f4817553be28cd4ed0118bbf05703a30029d9104019581854",
+      "bytes": 5267
+    },
+    "native/i7_native_voltage.docx": {
+      "sha256": "76ebf1c20a62a472d67d27035f70afcdad7b87d04a9355553cba8654dd267b6a",
+      "bytes": 36717
+    },
+    "native/i7_native_current.docx": {
+      "sha256": "ef8207d958bee5041ffa04ef44028872f5fdf60fa5f7dbeb9f0f38a17cbd5e04",
+      "bytes": 36707
+    },
+    "native/i7_native_missing.docx": {
+      "sha256": "f65295bd59a86aadc4afb2ec5f0eee7ed6ee591f7f692a912ff356156d1e5328",
+      "bytes": 36705
+    }
+  },
+  "public_bytes": 1191300,
+  "public_limit_bytes": 100663296,
+  "final_evaluation": "NOT_RUN",
+  "physical_16gb_qualification": false,
+  "d07_eligible": false,
+  "limits": "Known synthetic DOCX only; Linux hosted CI; no physical 16-GB, GUI, PDF/OCR or industrial qualification."
+}

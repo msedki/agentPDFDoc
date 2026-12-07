@@ -13,7 +13,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: i7-native-paired
+  # Shared with the real Firefox recipe: one native workload at a time.
+  group: agentpdfdoc-native-validation
   cancel-in-progress: false
 
 jobs:

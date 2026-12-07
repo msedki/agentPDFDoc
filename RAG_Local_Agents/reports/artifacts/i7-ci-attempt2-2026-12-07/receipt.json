@@ -1,0 +1,236 @@
+{
+  "run_id": 47718994573,
+  "run_attempt": 1,
+  "job_id": 146301931350,
+  "artifact_id": 16016873081,
+  "head_sha": "e43fd33a1486a1944cab4c3a9c94f883ee17b2e0",
+  "status": "FAILED_BEFORE_NATIVE_PROVISIONING",
+  "artifact_sha256": "b8f5d1745303e7f20421d5f972b6162ff56c2f75e1c4d5dab01ef05598c41cdb",
+  "artifact_bytes": 243794,
+  "verified_original_members": {
+    "state.json": {
+      "sha256": "9b02bab9cb045475f6105671a22ec69ed9b6a3685f1454d1b0ec3a110ce2b811",
+      "bytes": 3795
+    },
+    "inputs.json": {
+      "sha256": "4d5d36933f00896f91e2a0324d7601c86b0bbab649ee4824ee8241f6287e072a",
+      "bytes": 6313
+    },
+    "portable-gates.json": {
+      "sha256": "923b28c1a950e6a06174f1e59e19a8300e438515eb39cfd6f766989f602bdad5",
+      "bytes": 46578
+    },
+    "portable-ruff.log": {
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "bytes": 19
+    },
+    "portable-mypy.log": {
+      "sha256": "1d5254de1f5cd2b65e2840c11867898bbc80efbab98f343299c70e0beddce4cc",
+      "bytes": 45
+    },
+    "portable-pytest.log": {
+      "sha256": "0820b994d47419eb01f8f8add61e6118300add70955d84b4b29375ec708382d6",
+      "bytes": 44577
+    },
+    "portable-junit.xml": {
+      "sha256": "317ff26849e9812db253000948af2acb6e366d7a4ce2d4a53e2ad596b893cad6",
+      "bytes": 974577
+    },
+    "native/cases.json": {
+      "sha256": "045828e1b499d94f4817553be28cd4ed0118bbf05703a30029d9104019581854",
+      "bytes": 5267
+    },
+    "native/i7_native_voltage.docx": {
+      "sha256": "76ebf1c20a62a472d67d27035f70afcdad7b87d04a9355553cba8654dd267b6a",
+      "bytes": 36717
+    },
+    "native/i7_native_current.docx": {
+      "sha256": "ef8207d958bee5041ffa04ef44028872f5fdf60fa5f7dbeb9f0f38a17cbd5e04",
+      "bytes": 36707
+    },
+    "native/i7_native_missing.docx": {
+      "sha256": "f65295bd59a86aadc4afb2ec5f0eee7ed6ee591f7f692a912ff356156d1e5328",
+      "bytes": 36705
+    }
+  },
+  "public_derivatives": {
+    "github-job.log": {
+      "original_bytes": 44743,
+      "original_sha256": "ffc82b20c92fd9893c45265f7dd1e4e33d1ba99c6e8fd8cb8d49db11d8cd68e1",
+      "normalization": "ANSI styling removed and trailing line whitespace stripped; original bytes remain in the verified ZIP or private job log."
+    },
+    "portable-pytest.log": {
+      "original_bytes": 44577,
+      "original_sha256": "0820b994d47419eb01f8f8add61e6118300add70955d84b4b29375ec708382d6",
+      "normalization": "ANSI styling removed and trailing line whitespace stripped; original bytes remain in the verified ZIP or private job log."
+    },
+    "process-before.log": {
+      "original_bytes": 8855,
+      "original_sha256": "55aa054e4ddd6796a5e620fa6be5f206c509e285afae0e47e564c3e9b05cbba6",
+      "normalization": "ANSI styling removed and trailing line whitespace stripped; original bytes remain in the verified ZIP or private job log."
+    },
+    "process-after.log": {
+      "original_bytes": 98,
+      "original_sha256": "ac03dc55bdc1ce87ab5a711fdf5a7d72d345e62c471c4cb4e9de283e03475f14",
+      "normalization": "ANSI styling removed and trailing line whitespace stripped; original bytes remain in the verified ZIP or private job log."
+    }
+  },
+  "junit_compression": {
+    "path": "portable-junit.xml.gz",
+    "original_bytes": 974577,
+    "original_sha256": "317ff26849e9812db253000948af2acb6e366d7a4ce2d4a53e2ad596b893cad6",
+    "lossless": true
+  },
+  "observed": {
+    "bootstrap_locked": "PASS",
+    "ruff": "PASS",
+    "mypy_source_files": 157,
+    "pytest": {
+      "passed": 5654,
+      "failed": 2,
+      "skipped": 24,
+      "deselected": 48,
+      "seconds": 485.77
+    },
+    "native_assets_provisioned": false,
+    "native_positions_executed": 0,
+    "native_denominator_planned": 8,
+    "final_evaluation": "NOT_RUN"
+  },
+  "failures": [
+    {
+      "test": "test_the_files_verified_before_the_copy_cover_what_the_derivation_loads",
+      "cause": "A runtime interpreter installed under checkout/.runtime/python made the test classify its standard library as new application code."
+    },
+    {
+      "test": "test_kill_tree_stops_the_whole_tree_without_a_clean_exit_and_spares_other_processes",
+      "cause": "The CI controller adopted orphaned descendants but reaped them only after its worker exited, while the worker waited for zombie disappearance."
+    }
+  ],
+  "process_fix": {
+    "before": "1 failed in 10.62s; unchanged fault test under previous controller",
+    "after": "1 passed in 0.44s; unchanged fault test under corrected controller",
+    "targeted": "27 passed in 3.51s",
+    "ruff": "PASS",
+    "mypy_sources": 1,
+    "production_process_module_unchanged": true,
+    "after_independent_review": "30 passed in 3.76s; includes rejecting forced cleanup in either arm and allowing two normal arms.",
+    "final_wrapper_sha256": "da38c81939ce0b886d48fef394d9f83196a83fef31288337ceacbb4872003931",
+    "final_tests_sha256": "06cc49564b304e7fd67235d07a19df5bd168b8bc76ae92efc2e9fd9053183bc8"
+  },
+  "files": {
+    "github-artifact.zip": {
+      "bytes": 243794,
+      "sha256": "b8f5d1745303e7f20421d5f972b6162ff56c2f75e1c4d5dab01ef05598c41cdb"
+    },
+    "github-job.log": {
+      "bytes": 44652,
+      "sha256": "92e6215f4fc1754dc223dce026f447c50b4b535cfe42fce4898675c15ed9f551"
+    },
+    "inputs.json": {
+      "bytes": 6313,
+      "sha256": "4d5d36933f00896f91e2a0324d7601c86b0bbab649ee4824ee8241f6287e072a"
+    },
+    "native-proof.json": {
+      "bytes": 4866,
+      "sha256": "5259f1bb9cfffb31b5b0814ac1eb92d221a349977226b2f802862b5f20188cdd"
+    },
+    "portable-gates.json": {
+      "bytes": 46578,
+      "sha256": "923b28c1a950e6a06174f1e59e19a8300e438515eb39cfd6f766989f602bdad5"
+    },
+    "portable-junit.xml.gz": {
+      "bytes": 123167,
+      "sha256": "dfa282e6f11f9df2bbbf338f1ca4e17d4aec7561ce7d0234693f6404db2aaa38"
+    },
+    "portable-mypy.log": {
+      "bytes": 45,
+      "sha256": "1d5254de1f5cd2b65e2840c11867898bbc80efbab98f343299c70e0beddce4cc"
+    },
+    "portable-pytest.log": {
+      "bytes": 44477,
+      "sha256": "b32557dc016eeb35d80e236fe0a0b34e5c1e47f58ea32c522210a5fa4e3e5b22"
+    },
+    "portable-ruff.log": {
+      "bytes": 19,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    "process-after.json": {
+      "bytes": 389,
+      "sha256": "40399c25fe25d857b8cbdde98c24b3f8cb7c542cf5627f3230e25261684ce677"
+    },
+    "process-after.log": {
+      "bytes": 98,
+      "sha256": "ac03dc55bdc1ce87ab5a711fdf5a7d72d345e62c471c4cb4e9de283e03475f14"
+    },
+    "process-before.json": {
+      "bytes": 332,
+      "sha256": "da1ba7c29cb057dbdfa6cf0d5563bb930aa2906b16e82bbf5be72121e460f814"
+    },
+    "process-before.log": {
+      "bytes": 8766,
+      "sha256": "37ae09eaaf9001c9a52dbbc81bac3a7c6d98d728f356315732e45f1cf8a7a9c6"
+    },
+    "process-tests.log": {
+      "bytes": 99,
+      "sha256": "ea197ed1324cf21bfe7a094130d19af7a9e5a83321e27d3d606b4455b6850b38"
+    },
+    "release-template.json": {
+      "bytes": 967,
+      "sha256": "41ee485026d616aa8b9d2fbfd12dc5eb699515f9fb2d9c168e99a012d944af8f"
+    },
+    "state.json": {
+      "bytes": 3795,
+      "sha256": "9b02bab9cb045475f6105671a22ec69ed9b6a3685f1454d1b0ec3a110ce2b811"
+    },
+    "process-tests-final.log": {
+      "bytes": 99,
+      "sha256": "9632e3552543317bbb089bc360f9ce1556fb2f44c8393a891ed6b5178556823c"
+    },
+    "integration.log": {
+      "bytes": 115,
+      "sha256": "fb8e9283aa2d2441ecd882cd2b988b6b19e67f9aaf7fa5cd6ae71d57e4d3e8bb"
+    },
+    "integration.xml": {
+      "bytes": 6760,
+      "sha256": "bc319399b89e82439e56f2c10eaab3d948d2d0f18625477018089b7a5b708d6d"
+    },
+    "ruff.log": {
+      "bytes": 19,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    "mypy.log": {
+      "bytes": 42,
+      "sha256": "5d4b6d285b77932e3d08212c3b4974d0a803f98ec60408ac6ccf6a063fa6c19e"
+    },
+    "docs.json": {
+      "bytes": 2614,
+      "sha256": "fc17dff6190af4169c62ca7d406386a3fc4d721684473c0987331a32560f6287"
+    },
+    "import-reproduction.py": {
+      "bytes": 3082,
+      "sha256": "cdee84d4aee8668f8a2afcf0dd6e5d802ae65f12140a4f2dcf50334d75062096"
+    },
+    "import-reproduction-tool-output.txt": {
+      "bytes": 1507,
+      "sha256": "96d184c9143d3bfe976d4546f411109c4a9d54fe14f8e753579f68255ebf1730"
+    },
+    "import-reproduction-receipt.json": {
+      "bytes": 2143,
+      "sha256": "337dc7d1d836fef5eaca5e520773fac2821614594ae4c361a90e4b9b8af71abe"
+    }
+  },
+  "integration": {
+    "passed": 42,
+    "deselected": 293,
+    "seconds": 6.62,
+    "scope": "I7 CI controller, unchanged fault checks, selected import-boundary and adjacent kit guards; overlapping earlier targeted runs, no native inference",
+    "ruff": "PASS",
+    "mypy_sources": 1,
+    "brief": "synchronized",
+    "pack_checks": 11,
+    "pack_status": "PASS",
+    "pack_warnings": 12
+  },
+  "import_reproduction": "Exact stdin script and visible complete tool output transcribed from execution history after the experiment; see dedicated receipt. Not an independently captured raw log."
+}

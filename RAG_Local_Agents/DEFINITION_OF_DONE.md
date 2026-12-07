@@ -1,6 +1,6 @@
 # Definition of Done — RAG-LOCAL-16 V2.1
 
-**Rôle :** critères canoniques de fin et état de leur qualification par plateforme · **Propriétaire :** qualification du produit · **Statut :** Vivant pour les preuves et statuts ; qualification intégrale en attente, seuils de référence inchangés · **Référence :** exigences V2.1, décisions W001/W018/W038 ; notes et preuves datées ci-dessous, compléments R27 sur produits `5204d2e`/`aabb9808`, historique conservé · **Mis à jour :** 2026-12-06 (UTC ; états historiques conservés) · **Source de vérité :** ce fichier pour les critères ; [QUALIFICATION.md](QUALIFICATION.md) pour le protocole, [journal](journal/README.md) et rapports cités pour les exécutions
+**Rôle :** critères canoniques de fin et état de leur qualification par plateforme · **Propriétaire :** qualification du produit · **Statut :** Vivant pour les preuves et statuts ; qualification intégrale en attente, seuils de référence inchangés · **Référence :** exigences V2.1, décisions W001/W018/W038 ; notes et preuves datées ci-dessous, compléments R27 sur produits `5204d2e`/`aabb9808`, historique conservé · **Mis à jour :** 2026-12-07 (UTC ; états historiques conservés) · **Source de vérité :** ce fichier pour les critères ; [QUALIFICATION.md](QUALIFICATION.md) pour le protocole, [journal](journal/README.md) et rapports cités pour les exécutions
 
 ## État de reprise — 6 décembre 2026
 
@@ -21,7 +21,11 @@ précise les identités et limites. La première recette distante sur
 `efdfea29` réussit son bootstrap verrouillé et ses contrôles statiques,
 puis s’arrête avant le natif : le chemin temporaire du runner est refusé
 par la garde du compte réel. Le placement est corrigé sans changer la
-garde. Cette installation CI ne ferme pas la recette utilisateur, le kit
+garde. La deuxième tentative obtient 5 654 PASS et 2 FAIL ; les défauts
+du contrôle des imports et du sous-reaper sont traités avant nouvelle recette.
+Aucune des huit positions natives n’est exécutée et FINAL reste fermé ; voir
+le [journal du 7 décembre](journal/2026-12-07.md). Cette installation CI ne
+ferme pas la recette utilisateur, le kit
 hors ligne ou les critères matériels.
 
 Pour I6, distinguer les deux campagnes : l’ancien FINAL48 introuvable reste

@@ -269,6 +269,29 @@ def test_native_run_never_starts_the_next_arm_after_unverified_stop(tmp_path, mo
     assert ci.read_json(tmp_path / "execution.json")["case_denominator_per_arm"] == 4
 
 
+@pytest.mark.parametrize("forced_arm", ["baseline", "candidate", None])
+def test_native_run_rejects_forced_cleanup_even_in_its_last_arm(tmp_path, monkeypatch, forced_arm):
+    # Explicit receipts only: this checks the orchestrator exit status and
+    # never launches a native service or opens the reserved final corpus.
+    monkeypatch.setattr(ci, "validate_state", lambda _: {"baseline": "/unit/baseline", "candidate": "/unit/candidate"})
+    monkeypatch.setattr(ci, "verify_assets", lambda _: {"explicit_test_double": True})
+    monkeypatch.setattr(ci, "require_portable", lambda *a: {"explicit_test_double": True})
+    monkeypatch.setattr(ci, "resource_snapshot", lambda _: {"disk_free_bytes": ci.RESERVE_BYTES + 1,
+                                                         "memory": {"MemAvailable_mib": 10000}})
+    monkeypatch.setattr(ci, "listeners_closed", lambda _: True)
+    monkeypatch.setattr(ci, "stop_verified", lambda *a: True)
+    calls = []
+    def receipt_double(command, log):
+        arm = command[command.index("--label") + 1]
+        calls.append(arm)
+        return {"returncode": 0, "outer_timeout": False, "driver_forced_stop": arm == forced_arm,
+                "interrupted": False, "owned_cleanup_verified": True, "exception_type": None}
+    monkeypatch.setattr(ci, "invoke_driver", receipt_double)
+    assert ci.run(tmp_path) == (0 if forced_arm is None else 1)
+    assert calls == (["baseline"] if forced_arm == "baseline" else ["baseline", "candidate"])
+    assert len(ci.read_json(tmp_path / "execution.json")["attempts"]) == len(calls)
+
+
 def test_insufficient_resources_do_not_start_any_native_driver(tmp_path, monkeypatch):
     monkeypatch.setattr(ci, "validate_state", lambda _: {})
     monkeypatch.setattr(ci, "verify_assets", lambda _: {})
@@ -399,6 +422,29 @@ def test_dead_or_interrupted_driver_cannot_leave_an_orphaned_process_double(tmp_
         assert result["interrupted"] is True and result["returncode"] != 0
     assert result["owned_cleanup_verified"] is True and result["remaining_owned_processes"] == []
     assert not Path("/proc", pidfile.read_text()).exists()
+
+
+@pytest.mark.skipif(not sys.platform.startswith("linux"), reason="CI subreaper ownership is Linux-specific")
+def test_subreaper_reaps_orphans_while_the_unchanged_fault_test_waits(tmp_path):
+    # Exercise the existing real-tree/foreign-process test through the actual
+    # CI controller. Reaping only after pytest exits creates a circular wait:
+    # pytest waits for a dead grandchild that only the controller can reap.
+    command = [sys.executable, "-m", "pytest",
+               "tests/unit/test_qualification_fault_check.py::"
+               "test_kill_tree_stops_the_whole_tree_without_a_clean_exit_and_spares_other_processes",
+               "-q", "-p", "no:cacheprovider", "--basetemp", str(tmp_path / "nested-pytest")]
+    log = tmp_path / "worker.log"
+    controller = ("import json\nfrom pathlib import Path\n"
+                  "from tools.qualification.i7_native_ci import invoke_driver\n"
+                  + f"print(json.dumps(invoke_driver({command!r}, Path({str(log)!r}), timeout_seconds=30)))\n")
+    result = subprocess.run([sys.executable, "-c", controller], cwd=ci.ROOT, capture_output=True,
+                            text=True, timeout=40, check=True)
+    receipt = json.loads(result.stdout)
+    assert receipt["returncode"] == 0, log.read_text()
+    assert receipt["outer_timeout"] is False and receipt["driver_forced_stop"] is False
+    assert receipt["owned_cleanup_verified"] is True and receipt["remaining_owned_processes"] == []
+    assert receipt["fallback_targeted_processes"] == []
+    assert any(item["returncode"] == -9 for item in receipt["reaped_adopted_children"])
 
 
 def test_workflow_is_minimal_scoped_immutable_and_public_artifact_only():

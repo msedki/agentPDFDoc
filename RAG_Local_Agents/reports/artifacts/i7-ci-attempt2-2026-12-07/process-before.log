@@ -1,0 +1,215 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_ test_kill_tree_stops_the_whole_tree_without_a_clean_exit_and_spares_other_processes _
+
+pid = 10, timeout = 10
+
+    def _waitpid(pid, timeout):
+        """Wrapper around os.waitpid(). PID is supposed to be gone already,
+        it just returns the exit code.
+        """
+        try:
+>           retpid, status = os.waitpid(pid, 0)
+                             ^^^^^^^^^^^^^^^^^^
+E           ChildProcessError: [Errno 10] No child processes
+
+.venv/lib/python3.12/site-packages/psutil/_psposix.py:168: ChildProcessError
+
+During handling of the above exception, another exception occurred:
+
+pid = 10, timeout = 10, _waitpid = <built-in function waitpid>
+_timer = <built-in function monotonic>, _min = <built-in function min>
+_sleep = <built-in function sleep>
+_pid_exists = <function pid_exists at 0x7fdb249c85e0>
+
+    def wait_pid_posix(
+        pid,
+        timeout=None,
+        _waitpid=os.waitpid,
+        _timer=getattr(time, 'monotonic', time.time),  # noqa: B008
+        _min=min,
+        _sleep=time.sleep,
+        _pid_exists=pid_exists,
+    ):
+        """Wait for a process PID to terminate.
+
+        If the process terminated normally by calling exit(3) or _exit(2),
+        or by returning from main(), the return value is the positive integer
+        passed to *exit().
+
+        If it was terminated by a signal it returns the negated value of the
+        signal which caused the termination (e.g. -SIGTERM).
+
+        If PID is not a children of os.getpid() (current process) just
+        wait until the process disappears and return None.
+
+        If PID does not exist at all return None immediately.
+
+        If timeout is specified and process is still alive raise
+        TimeoutExpired.
+
+        If timeout=0 either return immediately or raise TimeoutExpired
+        (non-blocking).
+        """
+        interval = 0.0001
+        max_interval = 0.04
+        flags = 0
+        stop_at = None
+
+        if timeout is not None:
+            flags |= os.WNOHANG
+            if timeout != 0:
+                stop_at = _timer() + timeout
+
+        def sleep_or_timeout(interval):
+            # Sleep for some time and return a new increased interval.
+            if timeout == 0 or (stop_at is not None and _timer() >= stop_at):
+                raise TimeoutExpired(timeout)
+            _sleep(interval)
+            return _min(interval * 2, max_interval)
+
+        # See: https://linux.die.net/man/2/waitpid
+        while True:
+            try:
+>               retpid, status = os.waitpid(pid, flags)
+                                 ^^^^^^^^^^^^^^^^^^^^^^
+E               ChildProcessError: [Errno 10] No child processes
+
+.venv/lib/python3.12/site-packages/psutil/_psposix.py:144: ChildProcessError
+
+During handling of the above exception, another exception occurred:
+
+self = psutil.Process(pid=10, name='python', status='zombie'), timeout = 10
+
+    def wait(self, timeout=None):
+        """Wait for process to terminate, and if process is a children
+        of os.getpid(), also return its exit code, else None.
+        On Windows there's no such limitation (exit code is always
+        returned).
+
+        If the process is already terminated, immediately return None
+        instead of raising NoSuchProcess.
+
+        If *timeout* (in seconds) is specified and process is still
+        alive, raise TimeoutExpired.
+
+        If *timeout=0* either return immediately or raise
+        TimeoutExpired (non-blocking).
+
+        To wait for multiple Process objects use psutil.wait_procs().
+        """
+        if self.pid == 0:
+            msg = "can't wait for PID 0"
+            raise ValueError(msg)
+        if timeout is not None:
+            if not isinstance(timeout, (int, float)):
+                msg = f"timeout must be an int or float (got {type(timeout)})"
+                raise TypeError(msg)
+            if timeout < 0:
+                msg = f"timeout must be positive or zero (got {timeout})"
+                raise ValueError(msg)
+
+        if self._exitcode is not _SENTINEL:
+            return self._exitcode
+
+        try:
+>           self._exitcode = self._proc.wait(timeout)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^
+
+.venv/lib/python3.12/site-packages/psutil/__init__.py:1374:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv/lib/python3.12/site-packages/psutil/_pslinux.py:1593: in wrapper
+    return fun(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/psutil/_pslinux.py:1846: in wait
+    return _psposix.wait_pid(self.pid, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/psutil/_psposix.py:304: in wait_pid
+    return wait_pid_pidfd_open(pid, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/psutil/_psposix.py:207: in wait_pid_pidfd_open
+    return _waitpid(pid, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/psutil/_psposix.py:171: in _waitpid
+    return wait_pid_posix(pid, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/psutil/_psposix.py:153: in wait_pid_posix
+    interval = sleep_or_timeout(interval)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+interval = 0.04
+
+    def sleep_or_timeout(interval):
+        # Sleep for some time and return a new increased interval.
+        if timeout == 0 or (stop_at is not None and _timer() >= stop_at):
+>           raise TimeoutExpired(timeout)
+E           psutil.TimeoutExpired: timeout after 10 seconds
+
+.venv/lib/python3.12/site-packages/psutil/_psposix.py:137: TimeoutExpired
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = PosixPath('/tmp/i7-process-before-0442/test_kill_tree_stops_the_whole0')
+
+    @pytest.mark.skipif(sys.platform == "win32", reason="branche Linux ; Windows garde taskkill /F /T")
+    def test_kill_tree_stops_the_whole_tree_without_a_clean_exit_and_spares_other_processes(tmp_path):
+        marker = tmp_path / "enfant.pid"
+        foreign = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(120)"], start_new_session=True)
+        root = subprocess.Popen([sys.executable, "-c", TREE, str(marker)], start_new_session=True)
+        try:
+            deadline = time.monotonic() + 30
+            while not marker.exists() and time.monotonic() < deadline:
+                time.sleep(0.05)
+            child = psutil.Process(int(marker.read_text()))
+            fault_check.kill_tree(root.pid)
+            assert root.wait(10) == -9
+>           child.wait(10)
+
+tests/unit/test_qualification_fault_check.py:50:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = psutil.Process(pid=10, name='python', status='zombie'), timeout = 10
+
+    def wait(self, timeout=None):
+        """Wait for process to terminate, and if process is a children
+        of os.getpid(), also return its exit code, else None.
+        On Windows there's no such limitation (exit code is always
+        returned).
+
+        If the process is already terminated, immediately return None
+        instead of raising NoSuchProcess.
+
+        If *timeout* (in seconds) is specified and process is still
+        alive, raise TimeoutExpired.
+
+        If *timeout=0* either return immediately or raise
+        TimeoutExpired (non-blocking).
+
+        To wait for multiple Process objects use psutil.wait_procs().
+        """
+        if self.pid == 0:
+            msg = "can't wait for PID 0"
+            raise ValueError(msg)
+        if timeout is not None:
+            if not isinstance(timeout, (int, float)):
+                msg = f"timeout must be an int or float (got {type(timeout)})"
+                raise TypeError(msg)
+            if timeout < 0:
+                msg = f"timeout must be positive or zero (got {timeout})"
+                raise ValueError(msg)
+
+        if self._exitcode is not _SENTINEL:
+            return self._exitcode
+
+        try:
+            self._exitcode = self._proc.wait(timeout)
+        except TimeoutExpired as err:
+            exc = TimeoutExpired(timeout, pid=self.pid, name=self._name)
+>           raise exc from err
+E           psutil.TimeoutExpired: timeout after 10 seconds (pid=10)
+
+.venv/lib/python3.12/site-packages/psutil/__init__.py:1377: TimeoutExpired
+=========================== short test summary info ============================
+FAILED tests/unit/test_qualification_fault_check.py::test_kill_tree_stops_the_whole_tree_without_a_clean_exit_and_spares_other_processes
+1 failed in 10.62s

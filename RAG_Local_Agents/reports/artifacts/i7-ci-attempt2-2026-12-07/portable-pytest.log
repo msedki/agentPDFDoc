@@ -1,0 +1,627 @@
+........................s..s............................................ [  1%]
+........................................................................ [  2%]
+........................................................................ [  3%]
+........................................................................ [  5%]
+........................................................................ [  6%]
+........................................................................ [  7%]
+........................................................................ [  8%]
+........................................................................ [ 10%]
+........................................................................ [ 11%]
+........................................................................ [ 12%]
+........................................................................ [ 13%]
+...ssss.......................ss........................................ [ 15%]
+................................................ssssss.................. [ 16%]
+........................................................................ [ 17%]
+..................................F..................................... [ 19%]
+........................................................................ [ 20%]
+........................................................................ [ 21%]
+........................................................................ [ 22%]
+........................................................................ [ 24%]
+...................................................ss.......sssss....... [ 25%]
+........................................................................ [ 26%]
+........................................................................ [ 27%]
+........................................................................ [ 29%]
+........................................................................ [ 30%]
+........................................................................ [ 31%]
+........................................................................ [ 32%]
+........................................................................ [ 34%]
+........................................................................ [ 35%]
+........................................................................ [ 36%]
+........................................................................ [ 38%]
+........................................................................ [ 39%]
+........................................................................ [ 40%]
+........................................................................ [ 41%]
+........................................................................ [ 43%]
+........................................................................ [ 44%]
+........................................................................ [ 45%]
+........................................................................ [ 46%]
+........................................................................ [ 48%]
+........................................................................ [ 49%]
+........................................................................ [ 50%]
+........................................................................ [ 51%]
+........................................................................ [ 53%]
+........................................................................ [ 54%]
+........................................................................ [ 55%]
+........................................................................ [ 57%]
+........................................................................ [ 58%]
+........................................................................ [ 59%]
+........................................................................ [ 60%]
+........................................................................ [ 62%]
+........................................................................ [ 63%]
+........................................................................ [ 64%]
+........................................................................ [ 65%]
+........................................................................ [ 67%]
+........................................................................ [ 68%]
+........................................................................ [ 69%]
+........................................................................ [ 70%]
+........................................................................ [ 72%]
+........................................................................ [ 73%]
+........................................................................ [ 74%]
+........................................................................ [ 76%]
+......................F................................................. [ 77%]
+........................................................................ [ 78%]
+........................................................................ [ 79%]
+........................................................................ [ 81%]
+........................................................................ [ 82%]
+........................................................................ [ 83%]
+........................................................................ [ 84%]
+........................................................................ [ 86%]
+.............................................................s.......... [ 87%]
+........................................................................ [ 88%]
+........................................................................ [ 90%]
+........................................................................ [ 91%]
+........................................................................ [ 92%]
+........................................................................ [ 93%]
+........................................................................ [ 95%]
+.............................s.......................................... [ 96%]
+........................................................................ [ 97%]
+........................................................................ [ 98%]
+...............................................................          [100%]
+=================================== FAILURES ===================================
+___ test_the_files_verified_before_the_copy_cover_what_the_derivation_loads ____
+
+tmp_path = PosixPath('/tmp/i7-portable-tests-uz6fr7z3/test_the_files_verified_before0')
+
+    def test_the_files_verified_before_the_copy_cover_what_the_derivation_loads(tmp_path):
+        """S01 : fermeture réelle des imports de `linux_profiles.py derive --check` (script du dépôt, Python du dépôt en -I) :
+        chaque module du dépôt chargé figure dans PRE_COPY_FILES, vérifiés avant toute exécution sur un nouveau kit."""
+        program = tmp_path / "programme"
+        profiles = {"qwen3.5:4b": "config/local16-4b.yaml", "qwen3.5:2b": "config/local16.yaml"}
+        for relative in profiles.values():
+            write(program, relative, (linux_kit.ROOT / relative).read_text(encoding="utf-8"))
+        write(program, "kit-manifest.json", json.dumps({"model_profiles": profiles}))
+        root = str(linux_kit.ROOT)
+        argv = ["linux_profiles.py", "derive", "--like", str(program / profiles["qwen3.5:4b"]), "--model", "qwen3.5:2b", "--program",
+                str(program), "--output", str(tmp_path / "derive.yaml"), "--check"]
+        probe = ("import json, runpy, sys\n"
+                 f"sys.argv = {argv!r}\n"
+                 "code = 0\n"
+                 "try:\n"
+                 f"    runpy.run_path({str(REAL_PROFILES_SCRIPT)!r}, run_name='__main__')\n"
+                 "except SystemExit as exit_:\n"
+                 "    code = exit_.code\n"
+                 f"root = {root!r}\n"
+                 "files = sorted({module.__file__[len(root) + 1:] for module in list(sys.modules.values())\n"
+                 "                if (getattr(module, '__file__', None) or '').startswith(root + '/') and '/.venv/' not in module.__file__})\n"
+                 "print(json.dumps({'code': code, 'files': files}))\n")
+        result = subprocess.run([sys.executable, "-B", "-I", "-c", probe], capture_output=True, text=True, check=False, timeout=120)
+        found = json.loads(result.stdout.strip().splitlines()[-1])
+        assert found["code"] == 0, result.stdout + result.stderr
+        assert "tools/dist/linux_profiles.py" in linux_install.PRE_COPY_FILES
+>       assert set(found["files"]) <= set(linux_install.PRE_COPY_FILES), found["files"]
+E       AssertionError: ['.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/__future__.py', '.runtime/python/cpython-3.12.14-lin...ata__linux_x86_64-linux-gnu.py', '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/_weakrefset.py', ...]
+E       assert {'.runtime/py...fset.py', ...} <= {'services/__...orms.py', ...}
+E
+E         Extra items in the left set:
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/zoneinfo/_tzpath.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/os.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/zipimport.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/codecs.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/scanner.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/enum.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/shlex.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/encodings/__init__.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/typing.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/string.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/pathlib.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/reprlib.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/metadata/_adapters.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/resources/_adapters.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/tarfile.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/encodings/utf_8.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/email/feedparser.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/_compression.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/resources/abc.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/socket.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/_weakrefset.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/metadata/_collections.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/token.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/ssl.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/weakref.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/opcode.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/resources/_legacy.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/linecache.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/email/header.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/site.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/urllib/request.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/metadata/_text.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/functools.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/fractions.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/abc.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/metadata/_itertools.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/re/_compiler.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/re/__init__.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/ast.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/encodings/aliases.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/email/iterators.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/lzma.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/email/message.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/copy.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/uuid.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/__init__.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/re/_parser.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/random.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/urllib/error.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/gzip.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/machinery.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/dis.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/threading.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/copyreg.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/email/charset.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/fnmatch.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/decoder.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/email/_parseaddr.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/textwrap.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/bz2.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/sysconfig.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/urllib/__init__.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/ntpath.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/email/utils.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/zoneinfo/_common.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/email/quoprimime.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/encodings/utf_8_sig.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/argparse.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/urllib/response.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/zoneinfo/__init__.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/numbers.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/selectors.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/locale.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/_sysconfigdata__linux_x86_64-linux-gnu.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/resources/__init__.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/stat.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/email/errors.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/posixpath.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/datetime.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/util.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/metadata/_functools.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/collections/abc.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/contextlib.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/email/parser.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/encoder.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/inspect.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/collections/__init__.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/metadata/__init__.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/http/client.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/shutil.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/calendar.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/zipfile/__init__.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/quopri.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/resources/_common.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/_sitebuiltins.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/__init__.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/urllib/parse.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/hashlib.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/_collections_abc.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/abc.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/tempfile.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/email/_encoded_words.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/re/_casefix.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/tokenize.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/ipaddress.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/base64.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/_bootstrap_external.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/zipfile/_path/glob.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/io.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/runpy.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/_abc.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/pkgutil.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/contextvars.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/email/encoders.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/email/__init__.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/bisect.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/gettext.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/__future__.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/csv.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/dataclasses.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/http/__init__.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/zipfile/_path/__init__.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/operator.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/decimal.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/metadata/_meta.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/types.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/email/_policybase.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/email/base64mime.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/genericpath.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/_bootstrap.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/platform.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/keyword.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/re/_constants.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/warnings.py'
+E         '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/struct.py'
+
+tests/unit/test_dist_linux_install.py:2777: AssertionError
+_ test_kill_tree_stops_the_whole_tree_without_a_clean_exit_and_spares_other_processes _
+
+pid = 30101, timeout = 10
+
+    def _waitpid(pid, timeout):
+        """Wrapper around os.waitpid(). PID is supposed to be gone already,
+        it just returns the exit code.
+        """
+        try:
+>           retpid, status = os.waitpid(pid, 0)
+                             ^^^^^^^^^^^^^^^^^^
+E           ChildProcessError: [Errno 10] No child processes
+
+.venv/lib/python3.12/site-packages/psutil/_psposix.py:168: ChildProcessError
+
+During handling of the above exception, another exception occurred:
+
+pid = 30101, timeout = 10, _waitpid = <built-in function waitpid>
+_timer = <built-in function monotonic>, _min = <built-in function min>
+_sleep = <built-in function sleep>
+_pid_exists = <function pid_exists at 0x7fb9abd5e480>
+
+    def wait_pid_posix(
+        pid,
+        timeout=None,
+        _waitpid=os.waitpid,
+        _timer=getattr(time, 'monotonic', time.time),  # noqa: B008
+        _min=min,
+        _sleep=time.sleep,
+        _pid_exists=pid_exists,
+    ):
+        """Wait for a process PID to terminate.
+
+        If the process terminated normally by calling exit(3) or _exit(2),
+        or by returning from main(), the return value is the positive integer
+        passed to *exit().
+
+        If it was terminated by a signal it returns the negated value of the
+        signal which caused the termination (e.g. -SIGTERM).
+
+        If PID is not a children of os.getpid() (current process) just
+        wait until the process disappears and return None.
+
+        If PID does not exist at all return None immediately.
+
+        If timeout is specified and process is still alive raise
+        TimeoutExpired.
+
+        If timeout=0 either return immediately or raise TimeoutExpired
+        (non-blocking).
+        """
+        interval = 0.0001
+        max_interval = 0.04
+        flags = 0
+        stop_at = None
+
+        if timeout is not None:
+            flags |= os.WNOHANG
+            if timeout != 0:
+                stop_at = _timer() + timeout
+
+        def sleep_or_timeout(interval):
+            # Sleep for some time and return a new increased interval.
+            if timeout == 0 or (stop_at is not None and _timer() >= stop_at):
+                raise TimeoutExpired(timeout)
+            _sleep(interval)
+            return _min(interval * 2, max_interval)
+
+        # See: https://linux.die.net/man/2/waitpid
+        while True:
+            try:
+>               retpid, status = os.waitpid(pid, flags)
+                                 ^^^^^^^^^^^^^^^^^^^^^^
+E               ChildProcessError: [Errno 10] No child processes
+
+.venv/lib/python3.12/site-packages/psutil/_psposix.py:144: ChildProcessError
+
+During handling of the above exception, another exception occurred:
+
+self = psutil.Process(pid=30101, name='python', status='zombie'), timeout = 10
+
+    def wait(self, timeout=None):
+        """Wait for process to terminate, and if process is a children
+        of os.getpid(), also return its exit code, else None.
+        On Windows there's no such limitation (exit code is always
+        returned).
+
+        If the process is already terminated, immediately return None
+        instead of raising NoSuchProcess.
+
+        If *timeout* (in seconds) is specified and process is still
+        alive, raise TimeoutExpired.
+
+        If *timeout=0* either return immediately or raise
+        TimeoutExpired (non-blocking).
+
+        To wait for multiple Process objects use psutil.wait_procs().
+        """
+        if self.pid == 0:
+            msg = "can't wait for PID 0"
+            raise ValueError(msg)
+        if timeout is not None:
+            if not isinstance(timeout, (int, float)):
+                msg = f"timeout must be an int or float (got {type(timeout)})"
+                raise TypeError(msg)
+            if timeout < 0:
+                msg = f"timeout must be positive or zero (got {timeout})"
+                raise ValueError(msg)
+
+        if self._exitcode is not _SENTINEL:
+            return self._exitcode
+
+        try:
+>           self._exitcode = self._proc.wait(timeout)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^
+
+.venv/lib/python3.12/site-packages/psutil/__init__.py:1374:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv/lib/python3.12/site-packages/psutil/_pslinux.py:1593: in wrapper
+    return fun(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/psutil/_pslinux.py:1846: in wait
+    return _psposix.wait_pid(self.pid, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/psutil/_psposix.py:304: in wait_pid
+    return wait_pid_pidfd_open(pid, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/psutil/_psposix.py:207: in wait_pid_pidfd_open
+    return _waitpid(pid, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/psutil/_psposix.py:171: in _waitpid
+    return wait_pid_posix(pid, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.12/site-packages/psutil/_psposix.py:153: in wait_pid_posix
+    interval = sleep_or_timeout(interval)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+interval = 0.04
+
+    def sleep_or_timeout(interval):
+        # Sleep for some time and return a new increased interval.
+        if timeout == 0 or (stop_at is not None and _timer() >= stop_at):
+>           raise TimeoutExpired(timeout)
+E           psutil.TimeoutExpired: timeout after 10 seconds
+
+.venv/lib/python3.12/site-packages/psutil/_psposix.py:137: TimeoutExpired
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = PosixPath('/tmp/i7-portable-tests-uz6fr7z3/test_kill_tree_stops_the_whole0')
+
+    @pytest.mark.skipif(sys.platform == "win32", reason="branche Linux ; Windows garde taskkill /F /T")
+    def test_kill_tree_stops_the_whole_tree_without_a_clean_exit_and_spares_other_processes(tmp_path):
+        marker = tmp_path / "enfant.pid"
+        foreign = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(120)"], start_new_session=True)
+        root = subprocess.Popen([sys.executable, "-c", TREE, str(marker)], start_new_session=True)
+        try:
+            deadline = time.monotonic() + 30
+            while not marker.exists() and time.monotonic() < deadline:
+                time.sleep(0.05)
+            child = psutil.Process(int(marker.read_text()))
+            fault_check.kill_tree(root.pid)
+            assert root.wait(10) == -9
+>           child.wait(10)
+
+tests/unit/test_qualification_fault_check.py:50:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = psutil.Process(pid=30101, name='python', status='zombie'), timeout = 10
+
+    def wait(self, timeout=None):
+        """Wait for process to terminate, and if process is a children
+        of os.getpid(), also return its exit code, else None.
+        On Windows there's no such limitation (exit code is always
+        returned).
+
+        If the process is already terminated, immediately return None
+        instead of raising NoSuchProcess.
+
+        If *timeout* (in seconds) is specified and process is still
+        alive, raise TimeoutExpired.
+
+        If *timeout=0* either return immediately or raise
+        TimeoutExpired (non-blocking).
+
+        To wait for multiple Process objects use psutil.wait_procs().
+        """
+        if self.pid == 0:
+            msg = "can't wait for PID 0"
+            raise ValueError(msg)
+        if timeout is not None:
+            if not isinstance(timeout, (int, float)):
+                msg = f"timeout must be an int or float (got {type(timeout)})"
+                raise TypeError(msg)
+            if timeout < 0:
+                msg = f"timeout must be positive or zero (got {timeout})"
+                raise ValueError(msg)
+
+        if self._exitcode is not _SENTINEL:
+            return self._exitcode
+
+        try:
+            self._exitcode = self._proc.wait(timeout)
+        except TimeoutExpired as err:
+            exc = TimeoutExpired(timeout, pid=self.pid, name=self._name)
+>           raise exc from err
+E           psutil.TimeoutExpired: timeout after 10 seconds (pid=30101)
+
+.venv/lib/python3.12/site-packages/psutil/__init__.py:1377: TimeoutExpired
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /home/runner/work/agentPDFDoc/agentPDFDoc/candidate/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] tests/integration/test_runtime_windows_job.py:12: Job Object Windows (pywin32)
+SKIPPED [1] tests/integration/test_api_http.py:507: Extraction de référence P02 absente de ce poste : /home/runner/work/agentPDFDoc/agentPDFDoc/candidate/.runtime/qa/r23-model-native-20261004-wyQVqE/data/extractions/7195ce39-77fc-48ed-95a6-d0641e508a41/199f18ae-d7c3-4a7b-b235-9cc982f2c8cf/extraction.json
+SKIPPED [1] tests/integration/test_api_http.py:644: Jonction de répertoire Windows, créée sans droit administrateur
+SKIPPED [1] tests/unit/test_dist_install_script.py:63: install.ps1 vise Windows PowerShell 5.1
+SKIPPED [1] tests/unit/test_dist_install_script.py:71: install.ps1 vise Windows PowerShell 5.1
+SKIPPED [1] tests/unit/test_dist_install_script.py:83: install.ps1 vise Windows PowerShell 5.1
+SKIPPED [1] tests/unit/test_dist_install_script.py:94: install.ps1 vise Windows PowerShell 5.1
+SKIPPED [2] tests/unit/test_dist_kit_guide.py:833: espaces de noms utilisateur et de montage indisponibles sans privilège
+SKIPPED [6] tests/unit/test_dist_linux_install.py:1382: desktop-file-validate absent de ce poste
+SKIPPED [2] tests/unit/test_dist_linux_scripts.py:1224: espaces de noms utilisateur et de montage indisponibles sans privilège
+SKIPPED [1] tests/unit/test_dist_shortcuts.py:22: raccourcis Windows et PowerShell 5.1
+SKIPPED [1] tests/unit/test_dist_shortcuts.py:42: raccourcis Windows et PowerShell 5.1
+SKIPPED [1] tests/unit/test_dist_uninstall.py:69: désinstallation Windows et PowerShell 5.1
+SKIPPED [1] tests/unit/test_dist_uninstall.py:88: désinstallation Windows et PowerShell 5.1
+SKIPPED [1] tests/unit/test_dist_uninstall.py:100: désinstallation Windows et PowerShell 5.1
+SKIPPED [1] tests/unit/test_runtime_doctor.py:107: Stockage Ollama local non provisionné
+SKIPPED [1] tests/unit/test_runtime_supervisor.py:46: Lecteur Win32 sans FILE_SHARE_DELETE (pywin32)
+FAILED tests/unit/test_dist_linux_install.py::test_the_files_verified_before_the_copy_cover_what_the_derivation_loads - AssertionError: ['.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/__future__.py', '.runtime/python/cpython-3.12.14-lin...ata__linux_x86_64-linux-gnu.py', '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/_weakrefset.py', ...]
+assert {'.runtime/py...fset.py', ...} <= {'services/__...orms.py', ...}
+
+  Extra items in the left set:
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/zoneinfo/_tzpath.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/os.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/zipimport.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/codecs.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/scanner.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/enum.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/shlex.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/encodings/__init__.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/typing.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/string.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/pathlib.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/reprlib.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/metadata/_adapters.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/resources/_adapters.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/tarfile.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/encodings/utf_8.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/email/feedparser.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/_compression.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/resources/abc.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/socket.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/_weakrefset.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/metadata/_collections.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/token.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/ssl.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/weakref.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/opcode.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/resources/_legacy.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/linecache.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/email/header.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/site.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/urllib/request.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/metadata/_text.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/functools.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/fractions.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/abc.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/metadata/_itertools.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/re/_compiler.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/re/__init__.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/ast.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/encodings/aliases.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/email/iterators.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/lzma.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/email/message.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/copy.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/uuid.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/__init__.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/re/_parser.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/random.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/urllib/error.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/gzip.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/machinery.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/dis.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/threading.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/copyreg.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/email/charset.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/fnmatch.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/decoder.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/email/_parseaddr.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/textwrap.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/bz2.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/sysconfig.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/urllib/__init__.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/ntpath.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/email/utils.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/zoneinfo/_common.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/email/quoprimime.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/encodings/utf_8_sig.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/argparse.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/urllib/response.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/zoneinfo/__init__.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/numbers.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/selectors.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/locale.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/_sysconfigdata__linux_x86_64-linux-gnu.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/resources/__init__.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/stat.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/email/errors.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/posixpath.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/datetime.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/util.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/metadata/_functools.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/collections/abc.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/contextlib.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/email/parser.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/encoder.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/inspect.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/collections/__init__.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/metadata/__init__.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/http/client.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/shutil.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/calendar.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/zipfile/__init__.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/quopri.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/resources/_common.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/_sitebuiltins.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/__init__.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/urllib/parse.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/hashlib.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/_collections_abc.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/abc.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/tempfile.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/email/_encoded_words.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/re/_casefix.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/tokenize.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/ipaddress.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/base64.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/_bootstrap_external.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/zipfile/_path/glob.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/io.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/runpy.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/_abc.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/pkgutil.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/contextvars.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/email/encoders.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/email/__init__.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/bisect.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/gettext.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/__future__.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/csv.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/dataclasses.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/http/__init__.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/zipfile/_path/__init__.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/operator.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/decimal.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/metadata/_meta.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/types.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/email/_policybase.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/email/base64mime.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/genericpath.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/importlib/_bootstrap.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/platform.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/keyword.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/re/_constants.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/warnings.py'
+  '.runtime/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/struct.py'
+FAILED tests/unit/test_qualification_fault_check.py::test_kill_tree_stops_the_whole_tree_without_a_clean_exit_and_spares_other_processes - psutil.TimeoutExpired: timeout after 10 seconds (pid=30101)
+2 failed, 5654 passed, 24 skipped, 48 deselected, 1 warning in 485.77s (0:08:05)

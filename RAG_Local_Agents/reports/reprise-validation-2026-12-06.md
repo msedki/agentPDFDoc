@@ -143,8 +143,12 @@ ensuite arrêtée par la garde du compte réel : le chemin temporaire du runner
 est sous `/home/runner`. Les preuves sont conservées et le placement est
 corrigé vers un répertoire privé de `/tmp`, sans changer la garde. Les huit
 positions natives restent non exécutées dans cette première tentative.
-La correction publiée `e43fd33` déclenche ensuite le run 47718994573, dont
-les résultats doivent être examinés séparément. Le FINAL16, préparé et gelé par un évaluateur distinct, reste
+La correction publiée `e43fd33` déclenche ensuite le run 47718994573 :
+5 654 PASS, 2 FAIL, 24 SKIP et 48 désélections. Les échecs concernent le
+contrôle des imports du kit et la récolte des enfants zombies par le contrôleur ;
+ils sont reproduits et corrigés avant reprise, avec leurs
+[preuves conservées](artifacts/i7-ci-attempt2-2026-12-07/receipt.json).
+Aucune position native n’a été exécutée dans ce deuxième essai. Le FINAL16, préparé et gelé par un évaluateur distinct, reste
 fermé tant que ses préconditions ne sont pas satisfaites. Son
 [paquet scellé](artifacts/i7-evaluation-2026-12-06/README.md) est conservé.
 

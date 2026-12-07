@@ -1,0 +1,90 @@
+{
+  "utc": "2026-12-07T00:15:44+00:00",
+  "root": "<repo>",
+  "status": "PASS",
+  "checks": [
+    {
+      "id": "links",
+      "status": "PASS",
+      "detail": {
+        "relative_links_checked": 2974,
+        "warnings": [],
+        "external_urls_fetched": false
+      }
+    },
+    {
+      "id": "headers",
+      "status": "PASS",
+      "detail": {
+        "documents": 22,
+        "statuses": {
+          "docs/README.md": "stabilise",
+          "docs/architecture/ARCHITECTURE.md": "stabilise",
+          "docs/architecture/PREUVES-ET-LIMITES.md": "stabilise",
+          "docs/archives/API-avant-reorganisation.md": "historique",
+          "docs/archives/ARCHITECTURE-avant-reorganisation.md": "historique",
+          "docs/archives/DEPANNAGE-avant-reorganisation.md": "historique",
+          "docs/archives/DEPLOIEMENT-avant-reorganisation.md": "historique",
+          "docs/archives/EXPLOITATION-avant-reorganisation.md": "historique",
+          "docs/archives/README-avant-reorganisation.md": "historique",
+          "docs/archives/README.md": "stabilise",
+          "docs/archives/SPECIFICATIONS-avant-reorganisation.md": "historique",
+          "docs/demonstrations/README.md": "stabilise",
+          "docs/deploiement/DEPLOIEMENT.md": "stabilise",
+          "docs/exploitation/DEPANNAGE.md": "stabilise",
+          "docs/exploitation/EXPLOITATION.md": "stabilise",
+          "docs/exploitation/SAUVEGARDE-RESTAURATION.md": "stabilise",
+          "docs/guides/PRISE-EN-MAIN.md": "stabilise",
+          "docs/interfaces/API.md": "stabilise",
+          "docs/modop/IMPORTER-ET-INDEXER.md": "stabilise",
+          "docs/modop/INTERROGER-ET-VERIFIER.md": "stabilise",
+          "docs/modop/LIMITES-ET-REPRISE.md": "stabilise",
+          "docs/specifications/SPECIFICATIONS.md": "stabilise"
+        }
+      }
+    },
+    {
+      "id": "index",
+      "status": "PASS",
+      "detail": {
+        "indexed_documents": 21
+      }
+    },
+    {
+      "id": "ascii_art",
+      "status": "PASS",
+      "detail": {
+        "code_blocks_checked": 86
+      }
+    },
+    {
+      "id": "images",
+      "status": "PASS",
+      "detail": {
+        "svg_checked": 5,
+        "display_width_px": 880,
+        "min_display_font_px": 11.0
+      }
+    },
+    {
+      "id": "versions",
+      "status": "PASS",
+      "detail": {
+        "version": "0.1.0",
+        "released_sections": [],
+        "warnings": []
+      }
+    },
+    {
+      "id": "entry_point",
+      "status": "PASS",
+      "detail": {
+        "entry_links": [
+          "docs/README.md",
+          "CHANGELOG.md"
+        ]
+      }
+    }
+  ],
+  "network": "none"
+}

@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-06",
+  "date": "2026-12-07",
   "repository": "msedki/agentPDFDoc",
   "branch": "enhanced_version",
   "metadata_policy": "Original local commits retained under refs/qualification; identical trees published with connector account metadata; no co-author.",
@@ -246,6 +246,48 @@
         "tools/qualification/i7_native_ci.py"
       ],
       "verified_at_utc": "2026-12-06 23:54:37 UTC",
+      "force": false
+    },
+    {
+      "lot": "canonical-documentation-and-local-validation",
+      "local_commit": "efc3b6d79542d5b4810fa61ac766c17dcdcb1706",
+      "remote_commit": "eda2b24f04877593f5db914a10d5a36d4ce3bdf1",
+      "parent": "e43fd33a1486a1944cab4c3a9c94f883ee17b2e0",
+      "tree": "2a63493a2f68504a9765f96d8ccd12848a522803",
+      "files": [
+        "CHANGELOG.md",
+        "RAG_Local_Agents/00_LIRE_AVANT.md",
+        "RAG_Local_Agents/CHANGELOG.md",
+        "RAG_Local_Agents/CONTROLES_DOSSIER.json",
+        "RAG_Local_Agents/DECISIONS.md",
+        "RAG_Local_Agents/DEFINITION_OF_DONE.md",
+        "RAG_Local_Agents/PLAN.md",
+        "RAG_Local_Agents/PROMPT_IMPLEMENTATION.md",
+        "RAG_Local_Agents/RAG_LOCAL_BRIEF_COMPLET.md",
+        "RAG_Local_Agents/SOURCES.md",
+        "RAG_Local_Agents/SPEC_ARCHITECTURE.md",
+        "RAG_Local_Agents/journal/2026-12-06.md",
+        "RAG_Local_Agents/reports/artifacts/reprise-2026-12-06/README.md",
+        "RAG_Local_Agents/reports/artifacts/reprise-2026-12-06/SHA256SUMS",
+        "RAG_Local_Agents/reports/artifacts/reprise-2026-12-06/comparison-host-fixture.log",
+        "RAG_Local_Agents/reports/artifacts/reprise-2026-12-06/diagrams-integration.log",
+        "RAG_Local_Agents/reports/artifacts/reprise-2026-12-06/docs-integrated-tests.log",
+        "RAG_Local_Agents/reports/artifacts/reprise-2026-12-06/docs-integration.json",
+        "RAG_Local_Agents/reports/artifacts/reprise-2026-12-06/junit-compression.json",
+        "RAG_Local_Agents/reports/artifacts/reprise-2026-12-06/mypy-global-final.log",
+        "RAG_Local_Agents/reports/artifacts/reprise-2026-12-06/native-preflight.json",
+        "RAG_Local_Agents/reports/artifacts/reprise-2026-12-06/pack-integration.json",
+        "RAG_Local_Agents/reports/artifacts/reprise-2026-12-06/pytest-portable-clean.log",
+        "RAG_Local_Agents/reports/artifacts/reprise-2026-12-06/pytest-portable-clean.xml.gz",
+        "RAG_Local_Agents/reports/artifacts/reprise-2026-12-06/pytest-portable-final.log",
+        "RAG_Local_Agents/reports/artifacts/reprise-2026-12-06/pytest-portable-reprise.log",
+        "RAG_Local_Agents/reports/artifacts/reprise-2026-12-06/pytest-portable-reprise.xml.gz",
+        "RAG_Local_Agents/reports/artifacts/reprise-2026-12-06/ruff-global.log",
+        "RAG_Local_Agents/reports/reprise-publications-2026-12-06.json",
+        "RAG_Local_Agents/reports/reprise-validation-2026-12-06.md",
+        "RAG_Local_Agents/tools/build_brief.py"
+      ],
+      "verified_at_utc": "2026-12-07 00:01:52 UTC",
       "force": false
     }
   ]

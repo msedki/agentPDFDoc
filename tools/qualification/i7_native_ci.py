@@ -411,12 +411,44 @@ def invoke_driver(command: list[str], log: Path, *, timeout_seconds: int = 2300)
     result = None
     targeted: list[dict[str, Any]] = []
     remaining: list[dict[str, Any]] = []
+    reaped_orphans: list[dict[str, Any]] = []
+
+    def reap_adopted_zombies() -> None:
+        # Subreaper ownership also brings the obligation to reap while the
+        # worker is running. A worker may itself wait for an orphaned child's
+        # disappearance. Only direct, already-dead adopted children are reaped;
+        # the PosixJob leader retains its PID until close reserves its group.
+        for child in psutil.Process().children():
+            if process is not None and child.pid == process.pid:
+                continue
+            with suppress(psutil.Error, ChildProcessError, ProcessLookupError):
+                if child.status() != psutil.STATUS_ZOMBIE:
+                    continue
+                created = child.create_time()
+                pid, status = os.waitpid(child.pid, os.WNOHANG)
+                if pid:
+                    reaped_orphans.append({"pid": pid, "created_at": created,
+                                           "returncode": os.waitstatus_to_exitcode(status)})
+
+    def wait_driver(seconds: float) -> int:
+        assert process is not None
+        deadline = time.monotonic() + seconds
+        while True:
+            reap_adopted_zombies()
+            code = process.poll()  # WNOWAIT: never steal the owned leader's status.
+            if code is not None:
+                return code
+            remaining_seconds = deadline - time.monotonic()
+            if remaining_seconds <= 0:
+                raise TimeoutError("Worker deadline expired")
+            time.sleep(min(0.1, remaining_seconds))
+
     try:
         for signum in old_handlers:
             signal.signal(signum, interrupt)
         process = job.launch(command, cwd=ROOT, env=dict(os.environ), log_path=log)
         try:
-            result = process.wait(timeout=timeout_seconds)
+            result = wait_driver(timeout_seconds)
         except TimeoutError:
             expired = True
     except BaseException as error:
@@ -431,7 +463,7 @@ def invoke_driver(command: list[str], log: Path, *, timeout_seconds: int = 2300)
             if process is not None and process.poll() is None:
                 process.interrupt(signal.SIGINT)
                 try:
-                    result = process.wait(timeout=60)
+                    result = wait_driver(60)
                 except TimeoutError:
                     forced = True
             job.close()
@@ -439,19 +471,19 @@ def invoke_driver(command: list[str], log: Path, *, timeout_seconds: int = 2300)
                 result = process.poll()
             deadline = time.monotonic() + 5
             while True:
+                reap_adopted_zombies()
                 children = psutil.Process().children(recursive=True)
                 if not children:
                     break
                 # They can now be adopted direct children (including leaders
                 # of separate native sessions), so process-group-only cleanup
                 # would miss them. Process.kill verifies creation identity.
-                forced = True
                 for child in reversed(children):
                     with suppress(psutil.Error):
-                        targeted.append({"pid": child.pid, "created_at": child.create_time()})
-                        child.kill()
-                    with suppress(ChildProcessError, ProcessLookupError):
-                        os.waitpid(child.pid, os.WNOHANG)
+                        if child.status() != psutil.STATUS_ZOMBIE:
+                            forced = True
+                            targeted.append({"pid": child.pid, "created_at": child.create_time()})
+                            child.kill()
                 if time.monotonic() >= deadline:
                     remaining = [{"pid": child.pid, "created_at": child.create_time()}
                                  for child in psutil.Process().children(recursive=True)]
@@ -466,7 +498,8 @@ def invoke_driver(command: list[str], log: Path, *, timeout_seconds: int = 2300)
     return {"returncode": result, "outer_timeout": expired, "driver_forced_stop": forced,
             "interrupted": interrupted, "exception_type": exception, "outer_deadline_seconds": timeout_seconds,
             "owned_cleanup_verified": not remaining and (process is None or process.reaped),
-            "fallback_targeted_processes": targeted, "remaining_owned_processes": remaining}
+            "fallback_targeted_processes": targeted, "remaining_owned_processes": remaining,
+            "reaped_adopted_children": reaped_orphans}
 
 
 def run(output: Path) -> int:
@@ -511,7 +544,7 @@ def run(output: Path) -> int:
     return 0 if len(result["attempts"]) == 2 and all(
         item.get("returncode") == 0 and not item.get("outer_timeout") and item.get("stops_verified")
         and item.get("owned_cleanup_verified") and not item.get("interrupted")
-        and item.get("exception_type") is None
+        and item.get("driver_forced_stop") is False and item.get("exception_type") is None
         for item in result["attempts"]) else 1
 
 

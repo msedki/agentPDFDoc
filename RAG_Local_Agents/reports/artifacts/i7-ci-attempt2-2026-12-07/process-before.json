@@ -1,0 +1,16 @@
+{
+  "returncode": 1,
+  "outer_timeout": false,
+  "driver_forced_stop": true,
+  "interrupted": false,
+  "exception_type": null,
+  "outer_deadline_seconds": 60,
+  "owned_cleanup_verified": true,
+  "fallback_targeted_processes": [
+    {
+      "pid": 10,
+      "created_at": 1796602193.42
+    }
+  ],
+  "remaining_owned_processes": []
+}
