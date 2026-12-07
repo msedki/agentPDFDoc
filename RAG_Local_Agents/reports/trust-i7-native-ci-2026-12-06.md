@@ -196,3 +196,22 @@ le passage portable complet sur le bootstrap exact du runner.
 Aucun modèle n’a été provisionné et aucune des huit positions natives n’a
 été exécutée dans ce deuxième run. La nouvelle CI devra reprendre toute la
 suite portable sur son commit exact avant le natif. FINAL demeure `NOT_RUN`.
+
+## Troisième essai distant — historique documentaire
+
+Le [run 47721933829](https://github.com/msedki/agentPDFDoc/actions/runs/47721933829)
+confirme les deux corrections précédentes, avec **5 663 PASS, 1 FAIL,
+24 SKIP et 48 désélections** en 335,44 s. Le contrôleur récolte 531 enfants
+adoptés terminés, sans arrêt forcé ni processus restant. L’échec unique
+est la fraîcheur documentaire : le checkout de profondeur un attribue
+aux sources la date du commit de frontière du 7 décembre. L’historique
+complet retrouve leur dernier changement réel du 9 novembre.
+
+Les [preuves exactes et la reproduction](trust-i7-ci-history-2026-12-07.md)
+restent conservées. Le candidat utilise désormais `fetch-depth: 0` ;
+la référence reste figée avec profondeur un. Date documentaire et assertion
+sont inchangées. La [revue indépendante](trust-i7-ci-history-review-2026-12-07.md)
+est favorable ; le test documentaire et le contrat workflow donnent
+2 PASS en 1,17 s à l’intégration, puis 2 PASS en 0,61 s en revue. Ces
+contrôles recouvrants ne sont pas additionnés. Aucune position native
+n’a été exécutée dans cette troisième tentative ; FINAL reste fermé.

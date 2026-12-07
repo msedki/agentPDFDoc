@@ -23,6 +23,9 @@ puis s’arrête avant le natif : le chemin temporaire du runner est refusé
 par la garde du compte réel. Le placement est corrigé sans changer la
 garde. La deuxième tentative obtient 5 654 PASS et 2 FAIL ; les défauts
 du contrôle des imports et du sous-reaper sont traités avant nouvelle recette.
+La troisième tentative confirme ces corrections : 5 663 PASS et un échec
+documentaire causé par l’historique Git tronqué ; la [correction revue](reports/trust-i7-ci-history-review-2026-12-07.md)
+rétablit l’historique complet sans changer la date ni l’assertion du document.
 Aucune des huit positions natives n’est exécutée et FINAL reste fermé ; voir
 le [journal du 7 décembre](journal/2026-12-07.md). Cette installation CI ne
 ferme pas la recette utilisateur, le kit

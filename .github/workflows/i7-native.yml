@@ -39,7 +39,9 @@ jobs:
         with:
           ref: ${{ github.sha }}
           path: candidate
-          fetch-depth: 1
+          # Documentary freshness checks compare real source commit dates.
+          # A shallow boundary falsely dates every source at the current HEAD.
+          fetch-depth: 0
           persist-credentials: false
           set-safe-directory: false
       - name: Checkout frozen reference

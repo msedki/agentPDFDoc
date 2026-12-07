@@ -461,6 +461,7 @@ def test_workflow_is_minimal_scoped_immutable_and_public_artifact_only():
         "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
         "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"]
     assert all(step["with"]["persist-credentials"] == "false" for step in uses[:2])
+    assert uses[0]["with"]["fetch-depth"] == "0"  # Real source history for documentary freshness checks.
     assert uses[1]["with"]["ref"] == ci.REFERENCE
     assert job["env"]["I7_OUTPUT"] == "/tmp/agentpdfdoc-i7-${{ github.run_id }}-${{ github.run_attempt }}"
     assert uses[-1]["with"]["path"] == "${{ env.I7_OUTPUT }}/public/"

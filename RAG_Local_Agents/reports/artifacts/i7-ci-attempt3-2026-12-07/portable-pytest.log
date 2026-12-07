@@ -1,0 +1,137 @@
+........................s..s............................................ [  1%]
+........................................................................ [  2%]
+........................................................................ [  3%]
+........................................................................ [  5%]
+........................................................................ [  6%]
+........................................................................ [  7%]
+........................................................................ [  8%]
+........................................................................ [ 10%]
+........................................................................ [ 11%]
+........................................................................ [ 12%]
+........................................................................ [ 13%]
+...ssss.......................ss........................................ [ 15%]
+................................................ssssss.................. [ 16%]
+........................................................................ [ 17%]
+........................................................................ [ 18%]
+........................................................................ [ 20%]
+........................................................................ [ 21%]
+........................................................................ [ 22%]
+........................................................................ [ 24%]
+.......................................................ss.......sssssF.. [ 25%]
+........................................................................ [ 26%]
+........................................................................ [ 27%]
+........................................................................ [ 29%]
+........................................................................ [ 30%]
+........................................................................ [ 31%]
+........................................................................ [ 32%]
+........................................................................ [ 34%]
+........................................................................ [ 35%]
+........................................................................ [ 36%]
+........................................................................ [ 37%]
+........................................................................ [ 39%]
+........................................................................ [ 40%]
+........................................................................ [ 41%]
+........................................................................ [ 43%]
+........................................................................ [ 44%]
+........................................................................ [ 45%]
+........................................................................ [ 46%]
+........................................................................ [ 48%]
+........................................................................ [ 49%]
+........................................................................ [ 50%]
+........................................................................ [ 51%]
+........................................................................ [ 53%]
+........................................................................ [ 54%]
+........................................................................ [ 55%]
+........................................................................ [ 56%]
+........................................................................ [ 58%]
+........................................................................ [ 59%]
+........................................................................ [ 60%]
+........................................................................ [ 62%]
+........................................................................ [ 63%]
+........................................................................ [ 64%]
+........................................................................ [ 65%]
+........................................................................ [ 67%]
+........................................................................ [ 68%]
+........................................................................ [ 69%]
+........................................................................ [ 70%]
+........................................................................ [ 72%]
+........................................................................ [ 73%]
+........................................................................ [ 74%]
+........................................................................ [ 75%]
+........................................................................ [ 77%]
+........................................................................ [ 78%]
+........................................................................ [ 79%]
+........................................................................ [ 81%]
+........................................................................ [ 82%]
+........................................................................ [ 83%]
+........................................................................ [ 84%]
+........................................................................ [ 86%]
+.....................................................................s.. [ 87%]
+........................................................................ [ 88%]
+........................................................................ [ 89%]
+........................................................................ [ 91%]
+........................................................................ [ 92%]
+........................................................................ [ 93%]
+........................................................................ [ 94%]
+.....................................s.................................. [ 96%]
+........................................................................ [ 97%]
+........................................................................ [ 98%]
+.......................................................................  [100%]
+=================================== FAILURES ===================================
+____________________ test_no_document_denies_the_linux_kit _____________________
+
+    def test_no_document_denies_the_linux_kit():
+        for path in [ROOT / "README.md", *sorted((ROOT / "docs").rglob("*.md"))]:
+            text = path.read_text(encoding="utf-8")
+            for statement in ("aucun kit ni installateur Linux", "n'inclut pas `packages/`"):
+                assert statement not in text, f"{path.relative_to(ROOT)} : « {statement} »"
+        text = read(DEPLOIEMENT)
+        assert "installer.sh" in text and "R26-KIT-02" in text
+        rows = table_with_header(section(DEPLOIEMENT, "Voies et conditions"), "Voie")
+        aarch64 = [row for row in rows if row[0].startswith("Kit hors ligne") and row[1].startswith("Linux aarch64")]
+        x86_64 = [row for row in rows if row[0].startswith("Kit hors ligne") and row[1].startswith("Linux x86-64")]
+        assert len(aarch64) == 1 and "R26-KIT-02" in aarch64[0][2]
+        assert len(x86_64) == 1 and "R26-KIT-03" in x86_64[0][2]
+        fields = check_docs.header_fields(ROOT / DEPLOIEMENT)
+        assert "78ec95c" in fields["reference"]
+        sources = ("tools/dist/linux_kit.py", "tools/dist/linux_install.py", "tools/dist/install.sh", "tools/dist/linux_profiles.py")
+        # A maintained document must follow the real source revision, not retain its initial publication date.
+        changed_at = subprocess.run(["git", "-C", str(ROOT), "log", "-1", "--format=%cI", "--", *sources],
+                                    check=True, capture_output=True, text=True).stdout.strip()
+        source_date = datetime.datetime.fromisoformat(changed_at).astimezone(datetime.UTC).date()
+>       assert datetime.date.fromisoformat(fields["mis a jour"][:10]) >= source_date
+E       AssertionError: assert datetime.date(2026, 12, 6) >= datetime.date(2026, 12, 7)
+E        +  where datetime.date(2026, 12, 6) = <built-in method fromisoformat of type object at 0x146e980>('2026-12-06')
+E        +    where <built-in method fromisoformat of type object at 0x146e980> = <class 'datetime.date'>.fromisoformat
+E        +      where <class 'datetime.date'> = datetime.date
+
+tests/unit/test_docs_linux_kit.py:229: AssertionError
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /home/runner/work/agentPDFDoc/agentPDFDoc/candidate/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] tests/integration/test_runtime_windows_job.py:12: Job Object Windows (pywin32)
+SKIPPED [1] tests/integration/test_api_http.py:507: Extraction de référence P02 absente de ce poste : /home/runner/work/agentPDFDoc/agentPDFDoc/candidate/.runtime/qa/r23-model-native-20261004-wyQVqE/data/extractions/7195ce39-77fc-48ed-95a6-d0641e508a41/199f18ae-d7c3-4a7b-b235-9cc982f2c8cf/extraction.json
+SKIPPED [1] tests/integration/test_api_http.py:644: Jonction de répertoire Windows, créée sans droit administrateur
+SKIPPED [1] tests/unit/test_dist_install_script.py:63: install.ps1 vise Windows PowerShell 5.1
+SKIPPED [1] tests/unit/test_dist_install_script.py:71: install.ps1 vise Windows PowerShell 5.1
+SKIPPED [1] tests/unit/test_dist_install_script.py:83: install.ps1 vise Windows PowerShell 5.1
+SKIPPED [1] tests/unit/test_dist_install_script.py:94: install.ps1 vise Windows PowerShell 5.1
+SKIPPED [2] tests/unit/test_dist_kit_guide.py:833: espaces de noms utilisateur et de montage indisponibles sans privilège
+SKIPPED [6] tests/unit/test_dist_linux_install.py:1382: desktop-file-validate absent de ce poste
+SKIPPED [2] tests/unit/test_dist_linux_scripts.py:1224: espaces de noms utilisateur et de montage indisponibles sans privilège
+SKIPPED [1] tests/unit/test_dist_shortcuts.py:22: raccourcis Windows et PowerShell 5.1
+SKIPPED [1] tests/unit/test_dist_shortcuts.py:42: raccourcis Windows et PowerShell 5.1
+SKIPPED [1] tests/unit/test_dist_uninstall.py:69: désinstallation Windows et PowerShell 5.1
+SKIPPED [1] tests/unit/test_dist_uninstall.py:88: désinstallation Windows et PowerShell 5.1
+SKIPPED [1] tests/unit/test_dist_uninstall.py:100: désinstallation Windows et PowerShell 5.1
+SKIPPED [1] tests/unit/test_runtime_doctor.py:107: Stockage Ollama local non provisionné
+SKIPPED [1] tests/unit/test_runtime_supervisor.py:46: Lecteur Win32 sans FILE_SHARE_DELETE (pywin32)
+FAILED tests/unit/test_docs_linux_kit.py::test_no_document_denies_the_linux_kit - AssertionError: assert datetime.date(2026, 12, 6) >= datetime.date(2026, 12, 7)
+ +  where datetime.date(2026, 12, 6) = <built-in method fromisoformat of type object at 0x146e980>('2026-12-06')
+ +    where <built-in method fromisoformat of type object at 0x146e980> = <class 'datetime.date'>.fromisoformat
+ +      where <class 'datetime.date'> = datetime.date
+1 failed, 5663 passed, 24 skipped, 48 deselected, 1 warning in 335.44s (0:05:35)

@@ -1,0 +1,582 @@
+﻿2026-12-07T00:22:15.5288205Z Current runner version: '2.338.2'
+2026-12-07T00:22:15.5305695Z ##[group]Runner Image Provisioner
+2026-12-07T00:22:15.5306293Z Hosted Compute Agent
+2026-12-07T00:22:15.5306769Z Version: 20261111.635
+2026-12-07T00:22:15.5307209Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-07T00:22:15.5307728Z Build Date: 2026-11-11T01:49:01Z
+2026-12-07T00:22:15.5308249Z Worker ID: {e624a21f-e063-43e8-90fb-660a1e7da55a}
+2026-12-07T00:22:15.5308835Z Region: us-west-2
+2026-12-07T00:22:15.5309273Z Cloud: AWS
+2026-12-07T00:22:15.5309647Z ##[endgroup]
+2026-12-07T00:22:15.5310604Z ##[group]Operating System
+2026-12-07T00:22:15.5311061Z Ubuntu
+2026-12-07T00:22:15.5311415Z 24.04.5
+2026-12-07T00:22:15.5311778Z LTS
+2026-12-07T00:22:15.5312131Z ##[endgroup]
+2026-12-07T00:22:15.5312494Z ##[group]Runner Image
+2026-12-07T00:22:15.5313183Z Image: ubuntu-24.04
+2026-12-07T00:22:15.5313605Z Version: 20261129.29.1
+2026-12-07T00:22:15.5314514Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-07T00:22:15.5315592Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-07T00:22:15.5316290Z ##[endgroup]
+2026-12-07T00:22:15.5317044Z ##[group]GITHUB_TOKEN Permissions
+2026-12-07T00:22:15.5318632Z Contents: read
+2026-12-07T00:22:15.5319024Z Metadata: read
+2026-12-07T00:22:15.5319448Z ##[endgroup]
+2026-12-07T00:22:15.5321125Z Secret source: Actions
+2026-12-07T00:22:15.5321779Z Cache mode: write
+2026-12-07T00:22:15.5322247Z Prepare workflow directory
+2026-12-07T00:22:15.5689188Z Prepare all required actions
+2026-12-07T00:22:15.5759509Z Getting action download info
+2026-12-07T00:22:15.9096579Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-07T00:22:17.3680560Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-07T00:22:17.6858829Z Complete job name: paired
+2026-12-07T00:22:17.7610219Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-07T00:22:17.7612273Z with:
+2026-12-07T00:22:17.7613630Z   ref: b8c3d03ef2e58ea899a01c4bab18dc554e8e263f
+2026-12-07T00:22:17.7615105Z   path: candidate
+2026-12-07T00:22:17.7616224Z   fetch-depth: 1
+2026-12-07T00:22:17.7617253Z   persist-credentials: false
+2026-12-07T00:22:17.7618493Z   set-safe-directory: false
+2026-12-07T00:22:17.7619732Z   repository: msedki/agentPDFDoc
+2026-12-07T00:22:17.7629189Z   token: ***
+2026-12-07T00:22:17.7630321Z   ssh-strict: true
+2026-12-07T00:22:17.7631265Z   ssh-user: git
+2026-12-07T00:22:17.7632307Z   clean: true
+2026-12-07T00:22:17.7633598Z   sparse-checkout-cone-mode: true
+2026-12-07T00:22:17.7634808Z   fetch-tags: false
+2026-12-07T00:22:17.7635874Z   show-progress: true
+2026-12-07T00:22:17.7636938Z   lfs: false
+2026-12-07T00:22:17.7637927Z   submodules: false
+2026-12-07T00:22:17.7639033Z   allow-unsafe-pr-checkout: false
+2026-12-07T00:22:17.7640767Z env:
+2026-12-07T00:22:17.7641823Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-07T00:22:17.7642857Z   PYTHONUNBUFFERED: 1
+2026-12-07T00:22:17.7643891Z   UV_NO_PROGRESS: 1
+2026-12-07T00:22:17.7644782Z   I7_OUTPUT: /tmp/agentpdfdoc-i7-47721933829-1
+2026-12-07T00:22:17.7645768Z ##[endgroup]
+2026-12-07T00:22:20.8913657Z Syncing repository: msedki/agentPDFDoc
+2026-12-07T00:22:20.8915068Z ##[group]Getting Git version info
+2026-12-07T00:22:20.8915490Z Working directory is '/home/runner/work/agentPDFDoc/agentPDFDoc/candidate'
+2026-12-07T00:22:20.8916156Z [command]/usr/bin/git version
+2026-12-07T00:22:21.1549817Z git version 2.56.1
+2026-12-07T00:22:21.1564819Z ##[endgroup]
+2026-12-07T00:22:21.1569259Z ##[group]Determining repository object format
+2026-12-07T00:22:21.1569785Z ##[endgroup]
+2026-12-07T00:22:21.1570299Z ##[group]Initializing the repository
+2026-12-07T00:22:21.1571811Z [command]/usr/bin/git init /home/runner/work/agentPDFDoc/agentPDFDoc/candidate
+2026-12-07T00:22:21.2812841Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-07T00:22:21.2814019Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-07T00:22:21.2814532Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-07T00:22:21.2814973Z hint: call:
+2026-12-07T00:22:21.2815256Z hint:
+2026-12-07T00:22:21.2815626Z hint: 	git config --global init.defaultBranch <name>
+2026-12-07T00:22:21.2815978Z hint:
+2026-12-07T00:22:21.2816351Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-07T00:22:21.2816792Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-07T00:22:21.2817141Z hint:
+2026-12-07T00:22:21.2817377Z hint: 	git branch -m <name>
+2026-12-07T00:22:21.2817714Z hint:
+2026-12-07T00:22:21.2818034Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-07T00:22:21.2827985Z Initialized empty Git repository in /home/runner/work/agentPDFDoc/agentPDFDoc/candidate/.git/
+2026-12-07T00:22:21.2836438Z [command]/usr/bin/git remote add origin https://github.com/msedki/agentPDFDoc
+2026-12-07T00:22:21.2897056Z ##[endgroup]
+2026-12-07T00:22:21.2897850Z ##[group]Disabling automatic garbage collection
+2026-12-07T00:22:21.2899954Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-07T00:22:21.2934898Z ##[endgroup]
+2026-12-07T00:22:21.2935327Z ##[group]Setting up auth
+2026-12-07T00:22:21.2935672Z Removing SSH command configuration
+2026-12-07T00:22:21.2938868Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T00:22:21.2967401Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T00:22:21.6378553Z Removing HTTP extra header
+2026-12-07T00:22:21.6383663Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T00:22:21.6407163Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T00:22:21.6547250Z Removing includeIf entries pointing to credentials config files
+2026-12-07T00:22:21.6551725Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T00:22:21.6572869Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T00:22:21.6726275Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-0f269032-c791-47c2-ac96-49d0a80546cd.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-07T00:22:21.6752440Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/agentPDFDoc/agentPDFDoc/candidate/.git.path /home/runner/work/_temp/git-credentials-0f269032-c791-47c2-ac96-49d0a80546cd.config
+2026-12-07T00:22:21.6774013Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/agentPDFDoc/agentPDFDoc/candidate/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-0f269032-c791-47c2-ac96-49d0a80546cd.config
+2026-12-07T00:22:21.6793207Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/candidate/.git.path /github/runner_temp/git-credentials-0f269032-c791-47c2-ac96-49d0a80546cd.config
+2026-12-07T00:22:21.6813969Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/candidate/.git/worktrees/*.path /github/runner_temp/git-credentials-0f269032-c791-47c2-ac96-49d0a80546cd.config
+2026-12-07T00:22:21.6829933Z ##[endgroup]
+2026-12-07T00:22:21.6830610Z ##[group]Fetching the repository
+2026-12-07T00:22:21.6835362Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin b8c3d03ef2e58ea899a01c4bab18dc554e8e263f
+2026-12-07T00:22:25.6507392Z From https://github.com/msedki/agentPDFDoc
+2026-12-07T00:22:25.6508189Z  * branch            b8c3d03ef2e58ea899a01c4bab18dc554e8e263f -> FETCH_HEAD
+2026-12-07T00:22:25.6516084Z [command]/usr/bin/git rev-parse --verify --quiet b8c3d03ef2e58ea899a01c4bab18dc554e8e263f^{object}
+2026-12-07T00:22:25.6537114Z b8c3d03ef2e58ea899a01c4bab18dc554e8e263f
+2026-12-07T00:22:25.6538904Z ##[endgroup]
+2026-12-07T00:22:25.6539429Z ##[group]Determining the checkout info
+2026-12-07T00:22:25.6544166Z ##[endgroup]
+2026-12-07T00:22:25.6544627Z [command]/usr/bin/git sparse-checkout disable
+2026-12-07T00:22:25.6621961Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-07T00:22:25.6642841Z ##[group]Checking out the ref
+2026-12-07T00:22:25.6646760Z [command]/usr/bin/git checkout --progress --force b8c3d03ef2e58ea899a01c4bab18dc554e8e263f
+2026-12-07T00:22:25.9140763Z Note: switching to 'b8c3d03ef2e58ea899a01c4bab18dc554e8e263f'.
+2026-12-07T00:22:25.9141109Z
+2026-12-07T00:22:25.9141307Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-07T00:22:25.9141964Z changes and commit them, and you can discard any commits you make in this
+2026-12-07T00:22:25.9142703Z state without impacting any branches by switching back to a branch.
+2026-12-07T00:22:25.9143122Z
+2026-12-07T00:22:25.9143331Z If you want to create a new branch to retain commits you create, you may
+2026-12-07T00:22:25.9143790Z do so (now or later) by using -c with the switch command. Example:
+2026-12-07T00:22:25.9144014Z
+2026-12-07T00:22:25.9144120Z   git switch -c <new-branch-name>
+2026-12-07T00:22:25.9144298Z
+2026-12-07T00:22:25.9144446Z Or undo this operation with:
+2026-12-07T00:22:25.9144582Z
+2026-12-07T00:22:25.9144710Z   git switch -
+2026-12-07T00:22:25.9144817Z
+2026-12-07T00:22:25.9145002Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-07T00:22:25.9145306Z
+2026-12-07T00:22:25.9145817Z HEAD is now at b8c3d03 Corrige les contrôles portables du runner avant la recette native
+2026-12-07T00:22:25.9167144Z ##[endgroup]
+2026-12-07T00:22:25.9210731Z [command]/usr/bin/git log -1 --format=%H
+2026-12-07T00:22:25.9230594Z b8c3d03ef2e58ea899a01c4bab18dc554e8e263f
+2026-12-07T00:22:25.9236535Z ##[group]Removing auth
+2026-12-07T00:22:25.9236948Z Removing SSH command configuration
+2026-12-07T00:22:25.9239305Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T00:22:25.9261212Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T00:22:25.9417161Z Removing HTTP extra header
+2026-12-07T00:22:25.9418006Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T00:22:25.9438302Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T00:22:25.9584079Z Removing includeIf entries pointing to credentials config files
+2026-12-07T00:22:25.9586090Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T00:22:25.9609043Z includeif.gitdir:/home/runner/work/agentPDFDoc/agentPDFDoc/candidate/.git.path
+2026-12-07T00:22:25.9609641Z includeif.gitdir:/home/runner/work/agentPDFDoc/agentPDFDoc/candidate/.git/worktrees/*.path
+2026-12-07T00:22:25.9610185Z includeif.gitdir:/github/workspace/candidate/.git.path
+2026-12-07T00:22:25.9610652Z includeif.gitdir:/github/workspace/candidate/.git/worktrees/*.path
+2026-12-07T00:22:25.9614458Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/agentPDFDoc/agentPDFDoc/candidate/.git.path
+2026-12-07T00:22:25.9630145Z /home/runner/work/_temp/git-credentials-0f269032-c791-47c2-ac96-49d0a80546cd.config
+2026-12-07T00:22:25.9637149Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/agentPDFDoc/agentPDFDoc/candidate/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-0f269032\-c791\-47c2\-ac96\-49d0a80546cd\.config
+2026-12-07T00:22:25.9660842Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/agentPDFDoc/agentPDFDoc/candidate/.git/worktrees/*.path
+2026-12-07T00:22:25.9676061Z /home/runner/work/_temp/git-credentials-0f269032-c791-47c2-ac96-49d0a80546cd.config
+2026-12-07T00:22:25.9681975Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/agentPDFDoc/agentPDFDoc/candidate/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-0f269032\-c791\-47c2\-ac96\-49d0a80546cd\.config
+2026-12-07T00:22:25.9709261Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/candidate/.git.path
+2026-12-07T00:22:25.9728304Z /github/runner_temp/git-credentials-0f269032-c791-47c2-ac96-49d0a80546cd.config
+2026-12-07T00:22:25.9734248Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/candidate/.git.path \/github\/runner_temp\/git\-credentials\-0f269032\-c791\-47c2\-ac96\-49d0a80546cd\.config
+2026-12-07T00:22:25.9751981Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/candidate/.git/worktrees/*.path
+2026-12-07T00:22:25.9768192Z /github/runner_temp/git-credentials-0f269032-c791-47c2-ac96-49d0a80546cd.config
+2026-12-07T00:22:25.9773520Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/candidate/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-0f269032\-c791\-47c2\-ac96\-49d0a80546cd\.config
+2026-12-07T00:22:25.9795468Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T00:22:25.9938357Z Removing credentials config '/home/runner/work/_temp/git-credentials-0f269032-c791-47c2-ac96-49d0a80546cd.config'
+2026-12-07T00:22:25.9944464Z ##[endgroup]
+2026-12-07T00:22:26.0155772Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-07T00:22:26.0156119Z with:
+2026-12-07T00:22:26.0156367Z   ref: 9930d5b434ad23c9f6b2b3e16ce36fda7f0c417c
+2026-12-07T00:22:26.0156725Z   path: baseline
+2026-12-07T00:22:26.0156942Z   fetch-depth: 1
+2026-12-07T00:22:26.0157195Z   persist-credentials: false
+2026-12-07T00:22:26.0157465Z   set-safe-directory: false
+2026-12-07T00:22:26.0157726Z   repository: msedki/agentPDFDoc
+2026-12-07T00:22:26.0159846Z   token: ***
+2026-12-07T00:22:26.0160082Z   ssh-strict: true
+2026-12-07T00:22:26.0160299Z   ssh-user: git
+2026-12-07T00:22:26.0160519Z   clean: true
+2026-12-07T00:22:26.0160753Z   sparse-checkout-cone-mode: true
+2026-12-07T00:22:26.0161017Z   fetch-tags: false
+2026-12-07T00:22:26.0161238Z   show-progress: true
+2026-12-07T00:22:26.0161496Z   lfs: false
+2026-12-07T00:22:26.0161709Z   submodules: false
+2026-12-07T00:22:26.0161936Z   allow-unsafe-pr-checkout: false
+2026-12-07T00:22:26.0162193Z env:
+2026-12-07T00:22:26.0162517Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-07T00:22:26.0162776Z   PYTHONUNBUFFERED: 1
+2026-12-07T00:22:26.0163155Z   UV_NO_PROGRESS: 1
+2026-12-07T00:22:26.0163410Z   I7_OUTPUT: /tmp/agentpdfdoc-i7-47721933829-1
+2026-12-07T00:22:26.0163710Z ##[endgroup]
+2026-12-07T00:22:26.0770475Z Syncing repository: msedki/agentPDFDoc
+2026-12-07T00:22:26.0773230Z ##[group]Getting Git version info
+2026-12-07T00:22:26.0773718Z Working directory is '/home/runner/work/agentPDFDoc/agentPDFDoc/baseline'
+2026-12-07T00:22:26.0799856Z [command]/usr/bin/git version
+2026-12-07T00:22:26.0825872Z git version 2.56.1
+2026-12-07T00:22:26.0838031Z ##[endgroup]
+2026-12-07T00:22:26.0839755Z ##[group]Determining repository object format
+2026-12-07T00:22:26.0840549Z ##[endgroup]
+2026-12-07T00:22:26.0840981Z ##[group]Initializing the repository
+2026-12-07T00:22:26.0844257Z [command]/usr/bin/git init /home/runner/work/agentPDFDoc/agentPDFDoc/baseline
+2026-12-07T00:22:26.0868095Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-07T00:22:26.0868914Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-07T00:22:26.0869564Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-07T00:22:26.0870143Z hint: call:
+2026-12-07T00:22:26.0870867Z hint:
+2026-12-07T00:22:26.0871321Z hint: 	git config --global init.defaultBranch <name>
+2026-12-07T00:22:26.0871747Z hint:
+2026-12-07T00:22:26.0872233Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-07T00:22:26.0872836Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-07T00:22:26.0873473Z hint:
+2026-12-07T00:22:26.0873750Z hint: 	git branch -m <name>
+2026-12-07T00:22:26.0874033Z hint:
+2026-12-07T00:22:26.0874456Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-07T00:22:26.0875123Z Initialized empty Git repository in /home/runner/work/agentPDFDoc/agentPDFDoc/baseline/.git/
+2026-12-07T00:22:26.0876334Z [command]/usr/bin/git remote add origin https://github.com/msedki/agentPDFDoc
+2026-12-07T00:22:26.0899005Z ##[endgroup]
+2026-12-07T00:22:26.0899511Z ##[group]Disabling automatic garbage collection
+2026-12-07T00:22:26.0901428Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-07T00:22:26.0921724Z ##[endgroup]
+2026-12-07T00:22:26.0922135Z ##[group]Setting up auth
+2026-12-07T00:22:26.0922412Z Removing SSH command configuration
+2026-12-07T00:22:26.0925919Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T00:22:26.0948761Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T00:22:26.1091761Z Removing HTTP extra header
+2026-12-07T00:22:26.1095296Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T00:22:26.1146847Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T00:22:26.1287432Z Removing includeIf entries pointing to credentials config files
+2026-12-07T00:22:26.1291184Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T00:22:26.1313443Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T00:22:26.1467316Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-64565b9b-adfe-4bbb-a725-b72b5da0c763.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-07T00:22:26.1493273Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/agentPDFDoc/agentPDFDoc/baseline/.git.path /home/runner/work/_temp/git-credentials-64565b9b-adfe-4bbb-a725-b72b5da0c763.config
+2026-12-07T00:22:26.1515123Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/agentPDFDoc/agentPDFDoc/baseline/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-64565b9b-adfe-4bbb-a725-b72b5da0c763.config
+2026-12-07T00:22:26.1536729Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/baseline/.git.path /github/runner_temp/git-credentials-64565b9b-adfe-4bbb-a725-b72b5da0c763.config
+2026-12-07T00:22:26.1557769Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/baseline/.git/worktrees/*.path /github/runner_temp/git-credentials-64565b9b-adfe-4bbb-a725-b72b5da0c763.config
+2026-12-07T00:22:26.1577366Z ##[endgroup]
+2026-12-07T00:22:26.1577874Z ##[group]Fetching the repository
+2026-12-07T00:22:26.1582164Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 9930d5b434ad23c9f6b2b3e16ce36fda7f0c417c
+2026-12-07T00:22:28.4814074Z From https://github.com/msedki/agentPDFDoc
+2026-12-07T00:22:28.4814826Z  * branch            9930d5b434ad23c9f6b2b3e16ce36fda7f0c417c -> FETCH_HEAD
+2026-12-07T00:22:28.4822847Z [command]/usr/bin/git rev-parse --verify --quiet 9930d5b434ad23c9f6b2b3e16ce36fda7f0c417c^{object}
+2026-12-07T00:22:28.4842641Z 9930d5b434ad23c9f6b2b3e16ce36fda7f0c417c
+2026-12-07T00:22:28.4844821Z ##[endgroup]
+2026-12-07T00:22:28.4845359Z ##[group]Determining the checkout info
+2026-12-07T00:22:28.4845821Z ##[endgroup]
+2026-12-07T00:22:28.4849062Z [command]/usr/bin/git sparse-checkout disable
+2026-12-07T00:22:28.4875302Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-07T00:22:28.4896870Z ##[group]Checking out the ref
+2026-12-07T00:22:28.4899736Z [command]/usr/bin/git checkout --progress --force 9930d5b434ad23c9f6b2b3e16ce36fda7f0c417c
+2026-12-07T00:22:28.7077085Z Note: switching to '9930d5b434ad23c9f6b2b3e16ce36fda7f0c417c'.
+2026-12-07T00:22:28.7077477Z
+2026-12-07T00:22:28.7077738Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-07T00:22:28.7078293Z changes and commit them, and you can discard any commits you make in this
+2026-12-07T00:22:28.7078885Z state without impacting any branches by switching back to a branch.
+2026-12-07T00:22:28.7079187Z
+2026-12-07T00:22:28.7079425Z If you want to create a new branch to retain commits you create, you may
+2026-12-07T00:22:28.7079937Z do so (now or later) by using -c with the switch command. Example:
+2026-12-07T00:22:28.7080234Z
+2026-12-07T00:22:28.7080360Z   git switch -c <new-branch-name>
+2026-12-07T00:22:28.7080577Z
+2026-12-07T00:22:28.7080689Z Or undo this operation with:
+2026-12-07T00:22:28.7080928Z
+2026-12-07T00:22:28.7081097Z   git switch -
+2026-12-07T00:22:28.7081243Z
+2026-12-07T00:22:28.7081511Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-07T00:22:28.7081839Z
+2026-12-07T00:22:28.7082123Z HEAD is now at 9930d5b Conserve le bilan I6 et ouvre le protocole de pertinence I7
+2026-12-07T00:22:28.7087516Z ##[endgroup]
+2026-12-07T00:22:28.7119547Z [command]/usr/bin/git log -1 --format=%H
+2026-12-07T00:22:28.7138422Z 9930d5b434ad23c9f6b2b3e16ce36fda7f0c417c
+2026-12-07T00:22:28.7146639Z ##[group]Removing auth
+2026-12-07T00:22:28.7146926Z Removing SSH command configuration
+2026-12-07T00:22:28.7148106Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T00:22:28.7170263Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T00:22:28.7317014Z Removing HTTP extra header
+2026-12-07T00:22:28.7319941Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T00:22:28.7341466Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T00:22:28.7484842Z Removing includeIf entries pointing to credentials config files
+2026-12-07T00:22:28.7486837Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T00:22:28.7502458Z includeif.gitdir:/home/runner/work/agentPDFDoc/agentPDFDoc/baseline/.git.path
+2026-12-07T00:22:28.7503181Z includeif.gitdir:/home/runner/work/agentPDFDoc/agentPDFDoc/baseline/.git/worktrees/*.path
+2026-12-07T00:22:28.7503790Z includeif.gitdir:/github/workspace/baseline/.git.path
+2026-12-07T00:22:28.7504306Z includeif.gitdir:/github/workspace/baseline/.git/worktrees/*.path
+2026-12-07T00:22:28.7507814Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/agentPDFDoc/agentPDFDoc/baseline/.git.path
+2026-12-07T00:22:28.7523370Z /home/runner/work/_temp/git-credentials-64565b9b-adfe-4bbb-a725-b72b5da0c763.config
+2026-12-07T00:22:28.7530922Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/agentPDFDoc/agentPDFDoc/baseline/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-64565b9b\-adfe\-4bbb\-a725\-b72b5da0c763\.config
+2026-12-07T00:22:28.7554668Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/agentPDFDoc/agentPDFDoc/baseline/.git/worktrees/*.path
+2026-12-07T00:22:28.7569303Z /home/runner/work/_temp/git-credentials-64565b9b-adfe-4bbb-a725-b72b5da0c763.config
+2026-12-07T00:22:28.7579913Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/agentPDFDoc/agentPDFDoc/baseline/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-64565b9b\-adfe\-4bbb\-a725\-b72b5da0c763\.config
+2026-12-07T00:22:28.7601730Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/baseline/.git.path
+2026-12-07T00:22:28.7617219Z /github/runner_temp/git-credentials-64565b9b-adfe-4bbb-a725-b72b5da0c763.config
+2026-12-07T00:22:28.7621512Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/baseline/.git.path \/github\/runner_temp\/git\-credentials\-64565b9b\-adfe\-4bbb\-a725\-b72b5da0c763\.config
+2026-12-07T00:22:28.7644710Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/baseline/.git/worktrees/*.path
+2026-12-07T00:22:28.7659926Z /github/runner_temp/git-credentials-64565b9b-adfe-4bbb-a725-b72b5da0c763.config
+2026-12-07T00:22:28.7664836Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/baseline/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-64565b9b\-adfe\-4bbb\-a725\-b72b5da0c763\.config
+2026-12-07T00:22:28.7687197Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T00:22:28.7828073Z Removing credentials config '/home/runner/work/_temp/git-credentials-64565b9b-adfe-4bbb-a725-b72b5da0c763.config'
+2026-12-07T00:22:28.7834626Z ##[endgroup]
+2026-12-07T00:22:28.7919764Z ##[group]Run exec python3 candidate/tools/qualification/i7_native_ci.py prepare --baseline "$GITHUB_WORKSPACE/baseline" --candidate "$GITHUB_WORKSPACE/candidate" --candidate-sha "$GITHUB_SHA" --output "$I7_OUTPUT"
+2026-12-07T00:22:28.7920881Z exec python3 candidate/tools/qualification/i7_native_ci.py prepare --baseline "$GITHUB_WORKSPACE/baseline" --candidate "$GITHUB_WORKSPACE/candidate" --candidate-sha "$GITHUB_SHA" --output "$I7_OUTPUT"
+2026-12-07T00:22:29.2727055Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-07T00:22:29.2727399Z env:
+2026-12-07T00:22:29.2727798Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-07T00:22:29.2728051Z   PYTHONUNBUFFERED: 1
+2026-12-07T00:22:29.2728282Z   UV_NO_PROGRESS: 1
+2026-12-07T00:22:29.2728553Z   I7_OUTPUT: /tmp/agentpdfdoc-i7-47721933829-1
+2026-12-07T00:22:29.2728835Z ##[endgroup]
+2026-12-07T00:22:29.6713734Z ##[group]Run ./bootstrap.sh
+2026-12-07T00:22:29.6714025Z ./bootstrap.sh
+2026-12-07T00:22:29.6714379Z .runtime/bootstrap/bin/uv cache clean --cache-dir .runtime/cache/uv
+2026-12-07T00:22:29.6742359Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-07T00:22:29.6742674Z env:
+2026-12-07T00:22:29.6742889Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-07T00:22:29.6743340Z   PYTHONUNBUFFERED: 1
+2026-12-07T00:22:29.6743567Z   UV_NO_PROGRESS: 1
+2026-12-07T00:22:29.6743834Z   I7_OUTPUT: /tmp/agentpdfdoc-i7-47721933829-1
+2026-12-07T00:22:29.6744142Z ##[endgroup]
+2026-12-07T00:22:31.1306202Z Downloading cpython-3.12.14-linux-x86_64-gnu (download) (32.7MiB)
+2026-12-07T00:22:31.6423768Z  Downloaded cpython-3.12.14-linux-x86_64-gnu (download)
+2026-12-07T00:22:31.6475485Z Installed Python 3.12.14 in 595ms
+2026-12-07T00:22:31.6475843Z  + cpython-3.12.14-linux-x86_64-gnu
+2026-12-07T00:22:31.7583921Z Using CPython 3.12.14 interpreter at: .runtime/python/cpython-3.12.14-linux-x86_64-gnu/bin/python3.12
+2026-12-07T00:22:31.7584401Z Creating virtual environment at: .venv
+2026-12-07T00:22:31.7614317Z Resolved 130 packages in 1ms
+2026-12-07T00:22:31.8326540Z Downloading sympy (6.0MiB)
+2026-12-07T00:22:31.8326960Z Downloading reportlab (1.9MiB)
+2026-12-07T00:22:31.8327263Z Downloading pygments (1.2MiB)
+2026-12-07T00:22:31.8333657Z Downloading zstandard (5.3MiB)
+2026-12-07T00:22:31.8534941Z Downloading ast-serialize (1.3MiB)
+2026-12-07T00:22:31.8535442Z Downloading scipy (33.7MiB)
+2026-12-07T00:22:31.8535958Z Downloading numpy (15.9MiB)
+2026-12-07T00:22:31.8538082Z Downloading onnxruntime (22.5MiB)
+2026-12-07T00:22:31.8539153Z Downloading lxml (5.0MiB)
+2026-12-07T00:22:31.8539665Z Downloading mypy (14.6MiB)
+2026-12-07T00:22:31.8540602Z Downloading pandas (10.3MiB)
+2026-12-07T00:22:31.8541001Z Downloading pypdfium2 (3.6MiB)
+2026-12-07T00:22:31.8541676Z Downloading hf-xet (4.3MiB)
+2026-12-07T00:22:31.8542367Z Downloading tokenizers (3.2MiB)
+2026-12-07T00:22:31.8543101Z Downloading shapely (3.0MiB)
+2026-12-07T00:22:31.8544289Z Downloading pillow (6.6MiB)
+2026-12-07T00:22:31.8544917Z Downloading transformers (11.7MiB)
+2026-12-07T00:22:31.8545598Z Downloading pydantic-core (2.0MiB)
+2026-12-07T00:22:31.8546208Z Downloading opencv-python (70.4MiB)
+2026-12-07T00:22:31.8547058Z Downloading ruff (9.9MiB)
+2026-12-07T00:22:31.8547702Z Downloading networkx (2.0MiB)
+2026-12-07T00:22:31.8548394Z Downloading onnx (8.5MiB)
+2026-12-07T00:22:31.8549303Z Downloading docling-parse (10.3MiB)
+2026-12-07T00:22:31.8549956Z Downloading faker (2.0MiB)
+2026-12-07T00:22:31.8550663Z Downloading rapidocr (26.0MiB)
+2026-12-07T00:22:31.8910242Z Downloading torchvision (1.6MiB)
+2026-12-07T00:22:31.8975074Z Downloading torch (187.2MiB)
+2026-12-07T00:22:31.9314867Z  Downloaded torchvision
+2026-12-07T00:22:32.3325050Z    Building antlr4-python3-runtime==4.9.3
+2026-12-07T00:22:32.4466200Z  Downloaded ast-serialize
+2026-12-07T00:22:32.4692709Z  Downloaded pygments
+2026-12-07T00:22:32.5206247Z  Downloaded reportlab
+2026-12-07T00:22:32.5732179Z  Downloaded pydantic-core
+2026-12-07T00:22:32.5835944Z  Downloaded faker
+2026-12-07T00:22:32.5836505Z  Downloaded networkx
+2026-12-07T00:22:32.7256683Z  Downloaded shapely
+2026-12-07T00:22:32.7359219Z  Downloaded tokenizers
+2026-12-07T00:22:32.7408978Z  Downloaded pypdfium2
+2026-12-07T00:22:32.8042356Z  Downloaded hf-xet
+2026-12-07T00:22:32.8711563Z  Downloaded lxml
+2026-12-07T00:22:32.8952535Z  Downloaded zstandard
+2026-12-07T00:22:32.9534233Z  Downloaded sympy
+2026-12-07T00:22:32.9858088Z  Downloaded pillow
+2026-12-07T00:22:33.2824226Z  Downloaded ruff
+2026-12-07T00:22:33.2944269Z  Downloaded onnx
+2026-12-07T00:22:33.3027452Z  Downloaded pandas
+2026-12-07T00:22:33.3794715Z  Downloaded transformers
+2026-12-07T00:22:33.5649845Z  Downloaded docling-parse
+2026-12-07T00:22:33.5744360Z  Downloaded mypy
+2026-12-07T00:22:33.6476686Z  Downloaded numpy
+2026-12-07T00:22:33.8114640Z  Downloaded onnxruntime
+2026-12-07T00:22:33.9846312Z  Downloaded rapidocr
+2026-12-07T00:22:34.0110282Z  Downloaded scipy
+2026-12-07T00:22:34.0719022Z  Downloaded torch
+2026-12-07T00:22:34.2154312Z       Built antlr4-python3-runtime==4.9.3
+2026-12-07T00:22:34.6996356Z  Downloaded opencv-python
+2026-12-07T00:22:34.7033428Z Prepared 124 packages in 2.94s
+2026-12-07T00:22:35.2450428Z Installed 124 packages in 541ms
+2026-12-07T00:22:35.2450900Z  + accelerate==1.15.0
+2026-12-07T00:22:35.2451212Z  + annotated-doc==0.0.5
+2026-12-07T00:22:35.2451533Z  + annotated-types==0.8.0
+2026-12-07T00:22:35.2451850Z  + antlr4-python3-runtime==4.9.3
+2026-12-07T00:22:35.2452245Z  + anyio==4.15.1
+2026-12-07T00:22:35.2452519Z  + ast-serialize==0.11.2
+2026-12-07T00:22:35.2452848Z  + attrs==26.1.0
+2026-12-07T00:22:35.2453301Z  + beautifulsoup4==4.15.0
+2026-12-07T00:22:35.2453601Z  + certifi==2026.7.22
+2026-12-07T00:22:35.2453924Z  + charset-normalizer==3.5.1
+2026-12-07T00:22:35.2454221Z  + click==8.5.0
+2026-12-07T00:22:35.2454466Z  + colorlog==6.12.0
+2026-12-07T00:22:35.2454759Z  + defusedxml==0.7.1
+2026-12-07T00:22:35.2455027Z  + dill==0.4.1
+2026-12-07T00:22:35.2455321Z  + doclang==0.7.3
+2026-12-07T00:22:35.2455584Z  + docling==2.131.0
+2026-12-07T00:22:35.2455846Z  + docling-core==2.99.0
+2026-12-07T00:22:35.2456204Z  + docling-ibm-models==4.0.3
+2026-12-07T00:22:35.2456510Z  + docling-parse==7.22.1
+2026-12-07T00:22:35.2456815Z  + docling-slim==2.131.0
+2026-12-07T00:22:35.2457098Z  + et-xmlfile==2.0.0
+2026-12-07T00:22:35.2457362Z  + faker==40.40.0
+2026-12-07T00:22:35.2457635Z  + fastapi==0.142.1
+2026-12-07T00:22:35.2457897Z  + filelock==4.0.7
+2026-12-07T00:22:35.2458369Z  + filetype==1.2.0
+2026-12-07T00:22:35.2458668Z  + flatbuffers==25.12.19
+2026-12-07T00:22:35.2458978Z  + fsspec==2026.9.0
+2026-12-07T00:22:35.2459242Z  + h11==0.16.0
+2026-12-07T00:22:35.2459517Z  + hf-xet==1.6.0
+2026-12-07T00:22:35.2459765Z  + httpcore==1.0.9
+2026-12-07T00:22:35.2460076Z  + httpx==0.28.1
+2026-12-07T00:22:35.2460338Z  + huggingface-hub==1.33.0
+2026-12-07T00:22:35.2460630Z  + idna==3.20
+2026-12-07T00:22:35.2460900Z  + iniconfig==2.3.0
+2026-12-07T00:22:35.2461149Z  + jinja2==3.1.6
+2026-12-07T00:22:35.2461426Z  + jsonref==1.1.0
+2026-12-07T00:22:35.2461666Z  + jsonschema==4.26.0
+2026-12-07T00:22:35.2462008Z  + jsonschema-specifications==2025.9.1
+2026-12-07T00:22:35.2462351Z  + langcodes==3.5.1
+2026-12-07T00:22:35.2462601Z  + latex2mathml==3.81.1
+2026-12-07T00:22:35.2463059Z  + librt==0.16.0
+2026-12-07T00:22:35.2463325Z  + lxml==6.1.3
+2026-12-07T00:22:35.2463601Z  + mail-parser==4.6.5
+2026-12-07T00:22:35.2463921Z  + markdown-it-py==4.2.0
+2026-12-07T00:22:35.2464200Z  + marko==2.2.4
+2026-12-07T00:22:35.2464517Z  + markupsafe==3.0.3
+2026-12-07T00:22:35.2464774Z  + mdurl==0.1.2
+2026-12-07T00:22:35.2465028Z  + ml-dtypes==0.6.0
+2026-12-07T00:22:35.2465316Z  + mpire==2.10.2
+2026-12-07T00:22:35.2465571Z  + mpmath==1.3.0
+2026-12-07T00:22:35.2465846Z  + multiprocess==0.70.19
+2026-12-07T00:22:35.2466111Z  + mypy==2.3.1
+2026-12-07T00:22:35.2466361Z  + mypy-extensions==1.1.0
+2026-12-07T00:22:35.2466684Z  + networkx==3.7
+2026-12-07T00:22:35.2466937Z  + numpy==2.5.3
+2026-12-07T00:22:35.2467231Z  + olefile==0.47
+2026-12-07T00:22:35.2467527Z  + omegaconf==2.3.1
+2026-12-07T00:22:35.2467763Z  + onnx==1.23.1
+2026-12-07T00:22:35.2468078Z  + onnxruntime==1.30.0
+2026-12-07T00:22:35.2468353Z  + opencv-python==5.0.0.93
+2026-12-07T00:22:35.2468650Z  + openpyxl==3.1.5
+2026-12-07T00:22:35.2468996Z  + opentelemetry-api==1.45.0
+2026-12-07T00:22:35.2469277Z  + packaging==26.3
+2026-12-07T00:22:35.2469588Z  + pandas==3.0.6
+2026-12-07T00:22:35.2469823Z  + pathspec==1.1.1
+2026-12-07T00:22:35.2470536Z  + pillow==12.3.0
+2026-12-07T00:22:35.2470822Z  + pluggy==1.6.0
+2026-12-07T00:22:35.2471033Z  + polyfactory==3.3.0
+2026-12-07T00:22:35.2471316Z  + protobuf==7.36.2
+2026-12-07T00:22:35.2471553Z  + psutil==7.2.2
+2026-12-07T00:22:35.2471780Z  + pyclipper==1.4.0
+2026-12-07T00:22:35.2472014Z  + pydantic==2.13.5
+2026-12-07T00:22:35.2472250Z  + pydantic-core==2.46.5
+2026-12-07T00:22:35.2472540Z  + pydantic-settings==2.15.0
+2026-12-07T00:22:35.2472790Z  + pygments==2.21.0
+2026-12-07T00:22:35.2473142Z  + pylatexenc==2.11
+2026-12-07T00:22:35.2473530Z  + pypdfium2==5.13.0
+2026-12-07T00:22:35.2473771Z  + pytest==9.1.1
+2026-12-07T00:22:35.2474015Z  + pytest-asyncio==1.4.0
+2026-12-07T00:22:35.2474250Z  + python-dateutil==2.9.0.post0
+2026-12-07T00:22:35.2474479Z  + python-docx==1.2.0
+2026-12-07T00:22:35.2474770Z  + python-dotenv==1.2.3
+2026-12-07T00:22:35.2475001Z  + python-multipart==0.0.32
+2026-12-07T00:22:35.2475252Z  + python-oxmsg==0.0.2
+2026-12-07T00:22:35.2475482Z  + python-pptx==1.0.2
+2026-12-07T00:22:35.2475706Z  + pyyaml==6.0.3
+2026-12-07T00:22:35.2475935Z  + rapidocr==3.9.2
+2026-12-07T00:22:35.2476140Z  + referencing==0.37.0
+2026-12-07T00:22:35.2476368Z  + regex==2026.9.29
+2026-12-07T00:22:35.2476582Z  + reportlab==5.0.1
+2026-12-07T00:22:35.2476785Z  + requests==2.34.2
+2026-12-07T00:22:35.2476995Z  + rich==15.0.0
+2026-12-07T00:22:35.2477195Z  + rpds-py==2026.6.3
+2026-12-07T00:22:35.2477403Z  + rtree==1.4.1
+2026-12-07T00:22:35.2477667Z  + ruff==0.16.9
+2026-12-07T00:22:35.2477872Z  + safetensors==0.8.0
+2026-12-07T00:22:35.2478122Z  + scipy==1.18.1
+2026-12-07T00:22:35.2478320Z  + semchunk==3.2.5
+2026-12-07T00:22:35.2478530Z  + setuptools==84.0.0
+2026-12-07T00:22:35.2478761Z  + shapely==2.1.2
+2026-12-07T00:22:35.2478968Z  + shellingham==1.5.4
+2026-12-07T00:22:35.2479173Z  + six==1.17.0
+2026-12-07T00:22:35.2479381Z  + soupsieve==2.10
+2026-12-07T00:22:35.2479601Z  + starlette==1.7.0
+2026-12-07T00:22:35.2479815Z  + sympy==1.14.0
+2026-12-07T00:22:35.2480021Z  + tabulate==0.10.0
+2026-12-07T00:22:35.2480254Z  + tokenizers==0.23.2
+2026-12-07T00:22:35.2480574Z  + torch==2.14.0+cpu
+2026-12-07T00:22:35.2480791Z  + torchvision==0.29.0+cpu
+2026-12-07T00:22:35.2481020Z  + tqdm==4.70.1
+2026-12-07T00:22:35.2481227Z  + transformers==5.17.0
+2026-12-07T00:22:35.2481431Z  + tree-sitter==0.26.0
+2026-12-07T00:22:35.2481698Z  + tree-sitter-c==0.24.2
+2026-12-07T00:22:35.2481937Z  + tree-sitter-javascript==0.25.0
+2026-12-07T00:22:35.2482193Z  + tree-sitter-python==0.25.0
+2026-12-07T00:22:35.2482449Z  + tree-sitter-typescript==0.23.2
+2026-12-07T00:22:35.2482690Z  + typer==0.26.8
+2026-12-07T00:22:35.2483152Z  + typing-extensions==4.16.0
+2026-12-07T00:22:35.2483471Z  + typing-inspection==0.4.4
+2026-12-07T00:22:35.2483719Z  + urllib3==2.8.0
+2026-12-07T00:22:35.2483936Z  + uvicorn==0.54.0
+2026-12-07T00:22:35.2484145Z  + websockets==16.1.1
+2026-12-07T00:22:35.2484384Z  + xlsxwriter==3.2.9
+2026-12-07T00:22:35.2484591Z  + zstandard==0.25.0
+2026-12-07T00:22:35.2543728Z Environnement Python isolé prêt. Exécuter ./rag.sh provision pour artefacts et modèle.
+2026-12-07T00:22:35.2599439Z Clearing cache at: .runtime/cache/uv
+2026-12-07T00:22:35.4582869Z Removed 31756 files (9.2MiB)
+2026-12-07T00:22:35.4620653Z ##[group]Run exec candidate/.venv/bin/python candidate/tools/qualification/i7_native_ci.py portable --output "$I7_OUTPUT"
+2026-12-07T00:22:35.4621328Z exec candidate/.venv/bin/python candidate/tools/qualification/i7_native_ci.py portable --output "$I7_OUTPUT"
+2026-12-07T00:22:35.4649843Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-07T00:22:35.4650206Z env:
+2026-12-07T00:22:35.4650446Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-07T00:22:35.4650729Z   PYTHONUNBUFFERED: 1
+2026-12-07T00:22:35.4650966Z   UV_NO_PROGRESS: 1
+2026-12-07T00:22:35.4651210Z   I7_OUTPUT: /tmp/agentpdfdoc-i7-47721933829-1
+2026-12-07T00:22:35.4651472Z ##[endgroup]
+2026-12-07T00:28:57.7907866Z ##[error]Process completed with exit code 1.
+2026-12-07T00:28:57.7954372Z ##[group]Run i7_python="$GITHUB_WORKSPACE/candidate/.venv/bin/python"
+2026-12-07T00:28:57.7954780Z i7_python="$GITHUB_WORKSPACE/candidate/.venv/bin/python"
+2026-12-07T00:28:57.7955133Z if [ ! -x "$i7_python" ]; then i7_python=python3; fi
+2026-12-07T00:28:57.7955604Z exec "$i7_python" candidate/tools/qualification/i7_native_ci.py collect --output "$I7_OUTPUT"
+2026-12-07T00:28:57.7983614Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-07T00:28:57.7983962Z env:
+2026-12-07T00:28:57.7984189Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-07T00:28:57.7984483Z   PYTHONUNBUFFERED: 1
+2026-12-07T00:28:57.7984709Z   UV_NO_PROGRESS: 1
+2026-12-07T00:28:57.7984967Z   I7_OUTPUT: /tmp/agentpdfdoc-i7-47721933829-1
+2026-12-07T00:28:57.7985235Z ##[endgroup]
+2026-12-07T00:28:58.2815320Z {"status": "INCOMPLETE_OR_FAILED", "counts": {"baseline": 0, "candidate": 0}, "denominator_per_arm": 4, "final": "NOT_RUN"}
+2026-12-07T00:28:58.2905315Z ##[error]Process completed with exit code 1.
+2026-12-07T00:28:58.2979653Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-07T00:28:58.2980201Z with:
+2026-12-07T00:28:58.2980670Z   name: i7-native-b8c3d03ef2e58ea899a01c4bab18dc554e8e263f-47721933829-1
+2026-12-07T00:28:58.2981257Z   path: /tmp/agentpdfdoc-i7-47721933829-1/public/
+2026-12-07T00:28:58.2981649Z   retention-days: 1
+2026-12-07T00:28:58.2981981Z   if-no-files-found: error
+2026-12-07T00:28:58.2982335Z   include-hidden-files: false
+2026-12-07T00:28:58.2982668Z   overwrite: false
+2026-12-07T00:28:58.2983227Z   compression-level: 9
+2026-12-07T00:28:58.2983539Z   archive: true
+2026-12-07T00:28:58.2984202Z env:
+2026-12-07T00:28:58.2984764Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-07T00:28:58.2985101Z   PYTHONUNBUFFERED: 1
+2026-12-07T00:28:58.2985454Z   UV_NO_PROGRESS: 1
+2026-12-07T00:28:58.2985786Z   I7_OUTPUT: /tmp/agentpdfdoc-i7-47721933829-1
+2026-12-07T00:28:58.2986171Z ##[endgroup]
+2026-12-07T00:28:58.4121071Z With the provided path, there will be 13 files uploaded
+2026-12-07T00:28:58.4124527Z Artifact name is valid!
+2026-12-07T00:28:58.4124854Z Root directory input is valid!
+2026-12-07T00:28:58.9975876Z Uploading artifact: i7-native-b8c3d03ef2e58ea899a01c4bab18dc554e8e263f-47721933829-1.zip
+2026-12-07T00:28:59.0002100Z Beginning upload of artifact content to blob storage
+2026-12-07T00:28:59.8717039Z Uploaded bytes 234783
+2026-12-07T00:28:59.9636686Z Finished uploading artifact content to blob storage!
+2026-12-07T00:28:59.9637315Z SHA256 digest of uploaded artifact is 4810d5d4ecffeb386258ce2b9e2a2f4839473eaa03997e13d4b1ec1d23b7f80b
+2026-12-07T00:28:59.9637862Z Finalizing artifact upload
+2026-12-07T00:29:00.4828422Z Artifact i7-native-b8c3d03ef2e58ea899a01c4bab18dc554e8e263f-47721933829-1 successfully finalized. Artifact ID 16018133168
+2026-12-07T00:29:00.4829433Z Artifact i7-native-b8c3d03ef2e58ea899a01c4bab18dc554e8e263f-47721933829-1 has been successfully uploaded! Final size is 234783 bytes. Artifact ID is 16018133168
+2026-12-07T00:29:00.4830254Z Artifact download URL: https://github.com/msedki/agentPDFDoc/actions/runs/47721933829/artifacts/16018133168
+2026-12-07T00:29:00.4983771Z Post job cleanup.
+2026-12-07T00:29:00.5630199Z [command]/usr/bin/git version
+2026-12-07T00:29:00.5657790Z git version 2.56.1
+2026-12-07T00:29:00.5671558Z Removing SSH command configuration
+2026-12-07T00:29:00.5675497Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T00:29:00.5700720Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T00:29:00.5851824Z Removing HTTP extra header
+2026-12-07T00:29:00.5856011Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T00:29:00.5878315Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T00:29:00.6023416Z Removing includeIf entries pointing to credentials config files
+2026-12-07T00:29:00.6026671Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T00:29:00.6048086Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T00:29:00.6289327Z Post job cleanup.
+2026-12-07T00:29:00.6886710Z [command]/usr/bin/git version
+2026-12-07T00:29:00.6910939Z git version 2.56.1
+2026-12-07T00:29:00.6924500Z Removing SSH command configuration
+2026-12-07T00:29:00.6928736Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T00:29:00.6960925Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T00:29:00.7109121Z Removing HTTP extra header
+2026-12-07T00:29:00.7112661Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T00:29:00.7134472Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T00:29:00.7279907Z Removing includeIf entries pointing to credentials config files
+2026-12-07T00:29:00.7282862Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T00:29:00.7304723Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T00:29:00.7537463Z Cleaning up orphan processes

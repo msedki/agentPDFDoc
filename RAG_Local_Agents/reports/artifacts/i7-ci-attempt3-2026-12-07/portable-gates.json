@@ -1,0 +1,2755 @@
+{
+  "passed": false,
+  "results": [
+    {
+      "name": "ruff",
+      "command": [
+        "/home/runner/work/agentPDFDoc/agentPDFDoc/candidate/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "services",
+        "tools",
+        "tests",
+        "RAG_Local_Agents/tools"
+      ],
+      "returncode": 0,
+      "outer_timeout": false,
+      "driver_forced_stop": false,
+      "interrupted": false,
+      "exception_type": null,
+      "outer_deadline_seconds": 300,
+      "owned_cleanup_verified": true,
+      "fallback_targeted_processes": [],
+      "remaining_owned_processes": [],
+      "reaped_adopted_children": [],
+      "timeout": false,
+      "deadline_seconds": 300,
+      "log": "portable-ruff.log",
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "bytes": 19
+    },
+    {
+      "name": "mypy",
+      "command": [
+        "/home/runner/work/agentPDFDoc/agentPDFDoc/candidate/.venv/bin/python",
+        "-m",
+        "mypy"
+      ],
+      "returncode": 0,
+      "outer_timeout": false,
+      "driver_forced_stop": false,
+      "interrupted": false,
+      "exception_type": null,
+      "outer_deadline_seconds": 600,
+      "owned_cleanup_verified": true,
+      "fallback_targeted_processes": [],
+      "remaining_owned_processes": [],
+      "reaped_adopted_children": [],
+      "timeout": false,
+      "deadline_seconds": 600,
+      "log": "portable-mypy.log",
+      "sha256": "1d5254de1f5cd2b65e2840c11867898bbc80efbab98f343299c70e0beddce4cc",
+      "bytes": 45
+    },
+    {
+      "name": "pytest",
+      "command": [
+        "/home/runner/work/agentPDFDoc/agentPDFDoc/candidate/.venv/bin/python",
+        "-m",
+        "pytest",
+        "tests",
+        "-q",
+        "-ra",
+        "-m",
+        "not integration and not slow and not acceptance",
+        "--basetemp",
+        "/tmp/i7-portable-tests-s930s4l7",
+        "--junitxml",
+        "/tmp/agentpdfdoc-i7-47721933829-1/portable-junit.xml"
+      ],
+      "returncode": 1,
+      "outer_timeout": false,
+      "driver_forced_stop": false,
+      "interrupted": false,
+      "exception_type": null,
+      "outer_deadline_seconds": 1800,
+      "owned_cleanup_verified": true,
+      "fallback_targeted_processes": [],
+      "remaining_owned_processes": [],
+      "reaped_adopted_children": [
+        {
+          "pid": 5408,
+          "created_at": 1796603053.66,
+          "returncode": 0
+        },
+        {
+          "pid": 5840,
+          "created_at": 1796603053.97,
+          "returncode": 0
+        },
+        {
+          "pid": 5852,
+          "created_at": 1796603054.05,
+          "returncode": 0
+        },
+        {
+          "pid": 5864,
+          "created_at": 1796603054.12,
+          "returncode": 0
+        },
+        {
+          "pid": 5876,
+          "created_at": 1796603054.2,
+          "returncode": 0
+        },
+        {
+          "pid": 5888,
+          "created_at": 1796603054.28,
+          "returncode": 0
+        },
+        {
+          "pid": 5900,
+          "created_at": 1796603054.35,
+          "returncode": 0
+        },
+        {
+          "pid": 5912,
+          "created_at": 1796603054.43,
+          "returncode": 0
+        },
+        {
+          "pid": 5924,
+          "created_at": 1796603054.5,
+          "returncode": 0
+        },
+        {
+          "pid": 5936,
+          "created_at": 1796603054.58,
+          "returncode": 0
+        },
+        {
+          "pid": 5948,
+          "created_at": 1796603054.67,
+          "returncode": 0
+        },
+        {
+          "pid": 5960,
+          "created_at": 1796603054.74,
+          "returncode": 0
+        },
+        {
+          "pid": 5972,
+          "created_at": 1796603054.82,
+          "returncode": 0
+        },
+        {
+          "pid": 5984,
+          "created_at": 1796603054.9,
+          "returncode": 0
+        },
+        {
+          "pid": 5996,
+          "created_at": 1796603054.98,
+          "returncode": 0
+        },
+        {
+          "pid": 6008,
+          "created_at": 1796603055.05,
+          "returncode": 0
+        },
+        {
+          "pid": 6020,
+          "created_at": 1796603055.13,
+          "returncode": 0
+        },
+        {
+          "pid": 6032,
+          "created_at": 1796603055.2,
+          "returncode": 0
+        },
+        {
+          "pid": 6044,
+          "created_at": 1796603055.28,
+          "returncode": 0
+        },
+        {
+          "pid": 6056,
+          "created_at": 1796603055.42,
+          "returncode": 0
+        },
+        {
+          "pid": 6068,
+          "created_at": 1796603055.55,
+          "returncode": 0
+        },
+        {
+          "pid": 6080,
+          "created_at": 1796603055.68,
+          "returncode": 0
+        },
+        {
+          "pid": 6092,
+          "created_at": 1796603055.81,
+          "returncode": 0
+        },
+        {
+          "pid": 6104,
+          "created_at": 1796603055.89,
+          "returncode": 0
+        },
+        {
+          "pid": 6116,
+          "created_at": 1796603055.96,
+          "returncode": 0
+        },
+        {
+          "pid": 6129,
+          "created_at": 1796603056.6,
+          "returncode": 0
+        },
+        {
+          "pid": 6143,
+          "created_at": 1796603057.24,
+          "returncode": 0
+        },
+        {
+          "pid": 6156,
+          "created_at": 1796603057.88,
+          "returncode": 0
+        },
+        {
+          "pid": 6170,
+          "created_at": 1796603058.52,
+          "returncode": 0
+        },
+        {
+          "pid": 6181,
+          "created_at": 1796603059.14,
+          "returncode": 0
+        },
+        {
+          "pid": 6194,
+          "created_at": 1796603059.56,
+          "returncode": 0
+        },
+        {
+          "pid": 6211,
+          "created_at": 1796603061.52,
+          "returncode": 0
+        },
+        {
+          "pid": 6223,
+          "created_at": 1796603061.65,
+          "returncode": 0
+        },
+        {
+          "pid": 6236,
+          "created_at": 1796603062.34,
+          "returncode": 0
+        },
+        {
+          "pid": 6248,
+          "created_at": 1796603062.46,
+          "returncode": 0
+        },
+        {
+          "pid": 6260,
+          "created_at": 1796603062.54,
+          "returncode": 0
+        },
+        {
+          "pid": 6272,
+          "created_at": 1796603062.62,
+          "returncode": 0
+        },
+        {
+          "pid": 6284,
+          "created_at": 1796603062.75,
+          "returncode": 0
+        },
+        {
+          "pid": 6296,
+          "created_at": 1796603062.88,
+          "returncode": 0
+        },
+        {
+          "pid": 6308,
+          "created_at": 1796603063.02,
+          "returncode": 0
+        },
+        {
+          "pid": 6320,
+          "created_at": 1796603063.11,
+          "returncode": 0
+        },
+        {
+          "pid": 6332,
+          "created_at": 1796603063.19,
+          "returncode": 0
+        },
+        {
+          "pid": 6344,
+          "created_at": 1796603063.26,
+          "returncode": 0
+        },
+        {
+          "pid": 6356,
+          "created_at": 1796603063.33,
+          "returncode": 0
+        },
+        {
+          "pid": 6368,
+          "created_at": 1796603063.4,
+          "returncode": 0
+        },
+        {
+          "pid": 6380,
+          "created_at": 1796603063.54,
+          "returncode": 0
+        },
+        {
+          "pid": 6392,
+          "created_at": 1796603063.68,
+          "returncode": 0
+        },
+        {
+          "pid": 6404,
+          "created_at": 1796603063.81,
+          "returncode": 0
+        },
+        {
+          "pid": 6416,
+          "created_at": 1796603063.94,
+          "returncode": 0
+        },
+        {
+          "pid": 6429,
+          "created_at": 1796603064.35,
+          "returncode": 0
+        },
+        {
+          "pid": 6441,
+          "created_at": 1796603064.43,
+          "returncode": 0
+        },
+        {
+          "pid": 6453,
+          "created_at": 1796603064.5,
+          "returncode": 0
+        },
+        {
+          "pid": 6465,
+          "created_at": 1796603064.58,
+          "returncode": 0
+        },
+        {
+          "pid": 6477,
+          "created_at": 1796603064.72,
+          "returncode": 0
+        },
+        {
+          "pid": 6489,
+          "created_at": 1796603064.79,
+          "returncode": 0
+        },
+        {
+          "pid": 6501,
+          "created_at": 1796603064.87,
+          "returncode": 0
+        },
+        {
+          "pid": 6513,
+          "created_at": 1796603065.0,
+          "returncode": 0
+        },
+        {
+          "pid": 6525,
+          "created_at": 1796603065.08,
+          "returncode": 0
+        },
+        {
+          "pid": 6537,
+          "created_at": 1796603065.21,
+          "returncode": 0
+        },
+        {
+          "pid": 6549,
+          "created_at": 1796603065.34,
+          "returncode": 0
+        },
+        {
+          "pid": 6561,
+          "created_at": 1796603065.42,
+          "returncode": 0
+        },
+        {
+          "pid": 6573,
+          "created_at": 1796603065.49,
+          "returncode": 0
+        },
+        {
+          "pid": 6585,
+          "created_at": 1796603065.57,
+          "returncode": 0
+        },
+        {
+          "pid": 6597,
+          "created_at": 1796603065.65,
+          "returncode": 0
+        },
+        {
+          "pid": 6609,
+          "created_at": 1796603065.73,
+          "returncode": 0
+        },
+        {
+          "pid": 6621,
+          "created_at": 1796603065.8,
+          "returncode": 0
+        },
+        {
+          "pid": 6633,
+          "created_at": 1796603065.88,
+          "returncode": 0
+        },
+        {
+          "pid": 6645,
+          "created_at": 1796603065.95,
+          "returncode": 0
+        },
+        {
+          "pid": 6657,
+          "created_at": 1796603066.09,
+          "returncode": 0
+        },
+        {
+          "pid": 6669,
+          "created_at": 1796603066.21,
+          "returncode": 0
+        },
+        {
+          "pid": 6681,
+          "created_at": 1796603066.39,
+          "returncode": 0
+        },
+        {
+          "pid": 6693,
+          "created_at": 1796603066.52,
+          "returncode": 0
+        },
+        {
+          "pid": 6705,
+          "created_at": 1796603066.65,
+          "returncode": 0
+        },
+        {
+          "pid": 6717,
+          "created_at": 1796603066.79,
+          "returncode": 0
+        },
+        {
+          "pid": 6729,
+          "created_at": 1796603066.92,
+          "returncode": 0
+        },
+        {
+          "pid": 6739,
+          "created_at": 1796603067.05,
+          "returncode": 0
+        },
+        {
+          "pid": 6752,
+          "created_at": 1796603067.43,
+          "returncode": 0
+        },
+        {
+          "pid": 6762,
+          "created_at": 1796603067.55,
+          "returncode": 0
+        },
+        {
+          "pid": 6776,
+          "created_at": 1796603067.93,
+          "returncode": 0
+        },
+        {
+          "pid": 6786,
+          "created_at": 1796603068.04,
+          "returncode": 0
+        },
+        {
+          "pid": 6801,
+          "created_at": 1796603068.96,
+          "returncode": 0
+        },
+        {
+          "pid": 6813,
+          "created_at": 1796603069.04,
+          "returncode": 0
+        },
+        {
+          "pid": 6826,
+          "created_at": 1796603069.43,
+          "returncode": 0
+        },
+        {
+          "pid": 6840,
+          "created_at": 1796603069.89,
+          "returncode": 0
+        },
+        {
+          "pid": 6852,
+          "created_at": 1796603070.02,
+          "returncode": 0
+        },
+        {
+          "pid": 6864,
+          "created_at": 1796603070.15,
+          "returncode": 0
+        },
+        {
+          "pid": 6877,
+          "created_at": 1796603070.77,
+          "returncode": 0
+        },
+        {
+          "pid": 6889,
+          "created_at": 1796603070.89,
+          "returncode": 0
+        },
+        {
+          "pid": 6901,
+          "created_at": 1796603071.02,
+          "returncode": 0
+        },
+        {
+          "pid": 6913,
+          "created_at": 1796603071.16,
+          "returncode": 0
+        },
+        {
+          "pid": 6925,
+          "created_at": 1796603071.28,
+          "returncode": 0
+        },
+        {
+          "pid": 6935,
+          "created_at": 1796603071.4,
+          "returncode": 0
+        },
+        {
+          "pid": 6948,
+          "created_at": 1796603071.78,
+          "returncode": 0
+        },
+        {
+          "pid": 6960,
+          "created_at": 1796603071.91,
+          "returncode": 0
+        },
+        {
+          "pid": 6972,
+          "created_at": 1796603071.99,
+          "returncode": 0
+        },
+        {
+          "pid": 6985,
+          "created_at": 1796603072.39,
+          "returncode": 0
+        },
+        {
+          "pid": 6998,
+          "created_at": 1796603072.79,
+          "returncode": 0
+        },
+        {
+          "pid": 7008,
+          "created_at": 1796603072.91,
+          "returncode": 0
+        },
+        {
+          "pid": 7021,
+          "created_at": 1796603073.28,
+          "returncode": 0
+        },
+        {
+          "pid": 7033,
+          "created_at": 1796603073.41,
+          "returncode": 0
+        },
+        {
+          "pid": 7045,
+          "created_at": 1796603073.54,
+          "returncode": 0
+        },
+        {
+          "pid": 7057,
+          "created_at": 1796603073.67,
+          "returncode": 0
+        },
+        {
+          "pid": 7069,
+          "created_at": 1796603073.8,
+          "returncode": 0
+        },
+        {
+          "pid": 7081,
+          "created_at": 1796603073.93,
+          "returncode": 0
+        },
+        {
+          "pid": 7093,
+          "created_at": 1796603074.06,
+          "returncode": 0
+        },
+        {
+          "pid": 7105,
+          "created_at": 1796603074.19,
+          "returncode": 0
+        },
+        {
+          "pid": 7117,
+          "created_at": 1796603074.32,
+          "returncode": 0
+        },
+        {
+          "pid": 7129,
+          "created_at": 1796603074.45,
+          "returncode": 0
+        },
+        {
+          "pid": 7142,
+          "created_at": 1796603075.07,
+          "returncode": 0
+        },
+        {
+          "pid": 7155,
+          "created_at": 1796603075.69,
+          "returncode": 0
+        },
+        {
+          "pid": 7167,
+          "created_at": 1796603075.82,
+          "returncode": 0
+        },
+        {
+          "pid": 7179,
+          "created_at": 1796603075.95,
+          "returncode": 0
+        },
+        {
+          "pid": 7191,
+          "created_at": 1796603076.08,
+          "returncode": 0
+        },
+        {
+          "pid": 7203,
+          "created_at": 1796603076.21,
+          "returncode": 0
+        },
+        {
+          "pid": 7215,
+          "created_at": 1796603076.34,
+          "returncode": 0
+        },
+        {
+          "pid": 7227,
+          "created_at": 1796603076.46,
+          "returncode": 0
+        },
+        {
+          "pid": 7239,
+          "created_at": 1796603076.59,
+          "returncode": 0
+        },
+        {
+          "pid": 7251,
+          "created_at": 1796603076.72,
+          "returncode": 0
+        },
+        {
+          "pid": 7263,
+          "created_at": 1796603076.85,
+          "returncode": 0
+        },
+        {
+          "pid": 7273,
+          "created_at": 1796603076.96,
+          "returncode": 0
+        },
+        {
+          "pid": 7286,
+          "created_at": 1796603077.34,
+          "returncode": 0
+        },
+        {
+          "pid": 7296,
+          "created_at": 1796603077.45,
+          "returncode": 0
+        },
+        {
+          "pid": 7311,
+          "created_at": 1796603078.11,
+          "returncode": 0
+        },
+        {
+          "pid": 7321,
+          "created_at": 1796603078.22,
+          "returncode": 0
+        },
+        {
+          "pid": 7334,
+          "created_at": 1796603078.6,
+          "returncode": 0
+        },
+        {
+          "pid": 7344,
+          "created_at": 1796603078.71,
+          "returncode": 0
+        },
+        {
+          "pid": 7357,
+          "created_at": 1796603079.08,
+          "returncode": 0
+        },
+        {
+          "pid": 7367,
+          "created_at": 1796603079.2,
+          "returncode": 0
+        },
+        {
+          "pid": 7380,
+          "created_at": 1796603079.56,
+          "returncode": 0
+        },
+        {
+          "pid": 7390,
+          "created_at": 1796603079.68,
+          "returncode": 0
+        },
+        {
+          "pid": 7401,
+          "created_at": 1796603080.09,
+          "returncode": 0
+        },
+        {
+          "pid": 7415,
+          "created_at": 1796603080.72,
+          "returncode": 0
+        },
+        {
+          "pid": 7427,
+          "created_at": 1796603080.85,
+          "returncode": 0
+        },
+        {
+          "pid": 7437,
+          "created_at": 1796603080.96,
+          "returncode": 0
+        },
+        {
+          "pid": 7450,
+          "created_at": 1796603081.33,
+          "returncode": 0
+        },
+        {
+          "pid": 7460,
+          "created_at": 1796603081.45,
+          "returncode": 0
+        },
+        {
+          "pid": 7476,
+          "created_at": 1796603082.49,
+          "returncode": 0
+        },
+        {
+          "pid": 7489,
+          "created_at": 1796603082.89,
+          "returncode": 0
+        },
+        {
+          "pid": 7501,
+          "created_at": 1796603083.02,
+          "returncode": 0
+        },
+        {
+          "pid": 7513,
+          "created_at": 1796603083.14,
+          "returncode": 0
+        },
+        {
+          "pid": 7525,
+          "created_at": 1796603083.27,
+          "returncode": 0
+        },
+        {
+          "pid": 7538,
+          "created_at": 1796603083.39,
+          "returncode": 0
+        },
+        {
+          "pid": 7551,
+          "created_at": 1796603083.8,
+          "returncode": 0
+        },
+        {
+          "pid": 7561,
+          "created_at": 1796603083.92,
+          "returncode": 0
+        },
+        {
+          "pid": 7574,
+          "created_at": 1796603084.29,
+          "returncode": 0
+        },
+        {
+          "pid": 7584,
+          "created_at": 1796603084.4,
+          "returncode": 0
+        },
+        {
+          "pid": 7601,
+          "created_at": 1796603085.45,
+          "returncode": 0
+        },
+        {
+          "pid": 7611,
+          "created_at": 1796603085.56,
+          "returncode": 0
+        },
+        {
+          "pid": 7624,
+          "created_at": 1796603085.94,
+          "returncode": 0
+        },
+        {
+          "pid": 7636,
+          "created_at": 1796603086.01,
+          "returncode": 0
+        },
+        {
+          "pid": 7654,
+          "created_at": 1796603086.19,
+          "returncode": 0
+        },
+        {
+          "pid": 7666,
+          "created_at": 1796603086.27,
+          "returncode": 0
+        },
+        {
+          "pid": 7679,
+          "created_at": 1796603086.9,
+          "returncode": 0
+        },
+        {
+          "pid": 7691,
+          "created_at": 1796603087.02,
+          "returncode": 0
+        },
+        {
+          "pid": 7703,
+          "created_at": 1796603087.1,
+          "returncode": 0
+        },
+        {
+          "pid": 7715,
+          "created_at": 1796603087.17,
+          "returncode": 0
+        },
+        {
+          "pid": 7727,
+          "created_at": 1796603087.3,
+          "returncode": 0
+        },
+        {
+          "pid": 7739,
+          "created_at": 1796603087.41,
+          "returncode": 0
+        },
+        {
+          "pid": 7751,
+          "created_at": 1796603087.48,
+          "returncode": 0
+        },
+        {
+          "pid": 7763,
+          "created_at": 1796603087.62,
+          "returncode": 0
+        },
+        {
+          "pid": 7776,
+          "created_at": 1796603088.25,
+          "returncode": 0
+        },
+        {
+          "pid": 7789,
+          "created_at": 1796603088.88,
+          "returncode": 0
+        },
+        {
+          "pid": 7800,
+          "created_at": 1796603089.49,
+          "returncode": 0
+        },
+        {
+          "pid": 7813,
+          "created_at": 1796603089.9,
+          "returncode": 0
+        },
+        {
+          "pid": 7824,
+          "created_at": 1796603090.5,
+          "returncode": 0
+        },
+        {
+          "pid": 7837,
+          "created_at": 1796603090.9,
+          "returncode": 0
+        },
+        {
+          "pid": 7848,
+          "created_at": 1796603091.5,
+          "returncode": 0
+        },
+        {
+          "pid": 7861,
+          "created_at": 1796603091.9,
+          "returncode": 0
+        },
+        {
+          "pid": 7878,
+          "created_at": 1796603093.84,
+          "returncode": 0
+        },
+        {
+          "pid": 7891,
+          "created_at": 1796603094.26,
+          "returncode": 0
+        },
+        {
+          "pid": 7904,
+          "created_at": 1796603094.68,
+          "returncode": 0
+        },
+        {
+          "pid": 7917,
+          "created_at": 1796603095.08,
+          "returncode": 0
+        },
+        {
+          "pid": 7930,
+          "created_at": 1796603095.49,
+          "returncode": 0
+        },
+        {
+          "pid": 7940,
+          "created_at": 1796603095.61,
+          "returncode": 0
+        },
+        {
+          "pid": 7955,
+          "created_at": 1796603096.55,
+          "returncode": 0
+        },
+        {
+          "pid": 7968,
+          "created_at": 1796603096.99,
+          "returncode": 0
+        },
+        {
+          "pid": 7983,
+          "created_at": 1796603097.74,
+          "returncode": 0
+        },
+        {
+          "pid": 7996,
+          "created_at": 1796603098.19,
+          "returncode": 0
+        },
+        {
+          "pid": 8010,
+          "created_at": 1796603098.63,
+          "returncode": 0
+        },
+        {
+          "pid": 8020,
+          "created_at": 1796603098.75,
+          "returncode": 0
+        },
+        {
+          "pid": 8031,
+          "created_at": 1796603099.15,
+          "returncode": 0
+        },
+        {
+          "pid": 8044,
+          "created_at": 1796603099.56,
+          "returncode": 0
+        },
+        {
+          "pid": 8054,
+          "created_at": 1796603099.68,
+          "returncode": 0
+        },
+        {
+          "pid": 8069,
+          "created_at": 1796603100.68,
+          "returncode": 0
+        },
+        {
+          "pid": 8079,
+          "created_at": 1796603100.8,
+          "returncode": 0
+        },
+        {
+          "pid": 8092,
+          "created_at": 1796603101.16,
+          "returncode": 0
+        },
+        {
+          "pid": 8102,
+          "created_at": 1796603101.6,
+          "returncode": 0
+        },
+        {
+          "pid": 8120,
+          "created_at": 1796603102.28,
+          "returncode": 0
+        },
+        {
+          "pid": 8130,
+          "created_at": 1796603102.41,
+          "returncode": 0
+        },
+        {
+          "pid": 8143,
+          "created_at": 1796603102.81,
+          "returncode": 0
+        },
+        {
+          "pid": 8154,
+          "created_at": 1796603103.46,
+          "returncode": 0
+        },
+        {
+          "pid": 8167,
+          "created_at": 1796603103.9,
+          "returncode": 0
+        },
+        {
+          "pid": 8178,
+          "created_at": 1796603104.56,
+          "returncode": 0
+        },
+        {
+          "pid": 8191,
+          "created_at": 1796603104.99,
+          "returncode": 0
+        },
+        {
+          "pid": 8202,
+          "created_at": 1796603105.65,
+          "returncode": 0
+        },
+        {
+          "pid": 8214,
+          "created_at": 1796603105.74,
+          "returncode": 0
+        },
+        {
+          "pid": 8224,
+          "created_at": 1796603105.87,
+          "returncode": 0
+        },
+        {
+          "pid": 8237,
+          "created_at": 1796603106.22,
+          "returncode": 0
+        },
+        {
+          "pid": 8247,
+          "created_at": 1796603106.35,
+          "returncode": 0
+        },
+        {
+          "pid": 8260,
+          "created_at": 1796603106.71,
+          "returncode": 0
+        },
+        {
+          "pid": 8272,
+          "created_at": 1796603106.85,
+          "returncode": 0
+        },
+        {
+          "pid": 8282,
+          "created_at": 1796603106.98,
+          "returncode": 0
+        },
+        {
+          "pid": 8295,
+          "created_at": 1796603107.38,
+          "returncode": 0
+        },
+        {
+          "pid": 8307,
+          "created_at": 1796603108.03,
+          "returncode": 0
+        },
+        {
+          "pid": 8324,
+          "created_at": 1796603109.68,
+          "returncode": 0
+        },
+        {
+          "pid": 8335,
+          "created_at": 1796603110.33,
+          "returncode": 0
+        },
+        {
+          "pid": 8352,
+          "created_at": 1796603111.98,
+          "returncode": 0
+        },
+        {
+          "pid": 8362,
+          "created_at": 1796603112.1,
+          "returncode": 0
+        },
+        {
+          "pid": 8375,
+          "created_at": 1796603112.51,
+          "returncode": 0
+        },
+        {
+          "pid": 8388,
+          "created_at": 1796603112.94,
+          "returncode": 0
+        },
+        {
+          "pid": 8404,
+          "created_at": 1796603114.2,
+          "returncode": 0
+        },
+        {
+          "pid": 8416,
+          "created_at": 1796603114.35,
+          "returncode": 0
+        },
+        {
+          "pid": 8428,
+          "created_at": 1796603114.49,
+          "returncode": 0
+        },
+        {
+          "pid": 8441,
+          "created_at": 1796603115.18,
+          "returncode": 0
+        },
+        {
+          "pid": 8456,
+          "created_at": 1796603115.9,
+          "returncode": 0
+        },
+        {
+          "pid": 8468,
+          "created_at": 1796603116.03,
+          "returncode": 0
+        },
+        {
+          "pid": 8479,
+          "created_at": 1796603116.67,
+          "returncode": 0
+        },
+        {
+          "pid": 8492,
+          "created_at": 1796603117.1,
+          "returncode": 0
+        },
+        {
+          "pid": 8504,
+          "created_at": 1796603117.25,
+          "returncode": 0
+        },
+        {
+          "pid": 8517,
+          "created_at": 1796603117.66,
+          "returncode": 0
+        },
+        {
+          "pid": 8529,
+          "created_at": 1796603117.74,
+          "returncode": 0
+        },
+        {
+          "pid": 8541,
+          "created_at": 1796603117.87,
+          "returncode": 0
+        },
+        {
+          "pid": 8551,
+          "created_at": 1796603117.99,
+          "returncode": 0
+        },
+        {
+          "pid": 8564,
+          "created_at": 1796603118.32,
+          "returncode": 0
+        },
+        {
+          "pid": 8576,
+          "created_at": 1796603118.4,
+          "returncode": 0
+        },
+        {
+          "pid": 8588,
+          "created_at": 1796603118.49,
+          "returncode": 0
+        },
+        {
+          "pid": 8600,
+          "created_at": 1796603118.63,
+          "returncode": 0
+        },
+        {
+          "pid": 8611,
+          "created_at": 1796603119.24,
+          "returncode": 0
+        },
+        {
+          "pid": 8626,
+          "created_at": 1796603120.13,
+          "returncode": 0
+        },
+        {
+          "pid": 8636,
+          "created_at": 1796603120.25,
+          "returncode": 0
+        },
+        {
+          "pid": 8648,
+          "created_at": 1796603120.31,
+          "returncode": 0
+        },
+        {
+          "pid": 8658,
+          "created_at": 1796603120.43,
+          "returncode": 0
+        },
+        {
+          "pid": 8670,
+          "created_at": 1796603120.5,
+          "returncode": 0
+        },
+        {
+          "pid": 8680,
+          "created_at": 1796603120.61,
+          "returncode": 0
+        },
+        {
+          "pid": 8692,
+          "created_at": 1796603120.67,
+          "returncode": 0
+        },
+        {
+          "pid": 8702,
+          "created_at": 1796603120.79,
+          "returncode": 0
+        },
+        {
+          "pid": 8717,
+          "created_at": 1796603121.76,
+          "returncode": 0
+        },
+        {
+          "pid": 8727,
+          "created_at": 1796603121.88,
+          "returncode": 0
+        },
+        {
+          "pid": 8739,
+          "created_at": 1796603121.94,
+          "returncode": 0
+        },
+        {
+          "pid": 8749,
+          "created_at": 1796603122.06,
+          "returncode": 0
+        },
+        {
+          "pid": 8761,
+          "created_at": 1796603122.12,
+          "returncode": 0
+        },
+        {
+          "pid": 8771,
+          "created_at": 1796603122.23,
+          "returncode": 0
+        },
+        {
+          "pid": 8783,
+          "created_at": 1796603122.29,
+          "returncode": 0
+        },
+        {
+          "pid": 8793,
+          "created_at": 1796603122.41,
+          "returncode": 0
+        },
+        {
+          "pid": 8807,
+          "created_at": 1796603122.96,
+          "returncode": 0
+        },
+        {
+          "pid": 8817,
+          "created_at": 1796603123.08,
+          "returncode": 0
+        },
+        {
+          "pid": 8830,
+          "created_at": 1796603123.47,
+          "returncode": 0
+        },
+        {
+          "pid": 8842,
+          "created_at": 1796603123.55,
+          "returncode": 0
+        },
+        {
+          "pid": 8854,
+          "created_at": 1796603123.64,
+          "returncode": 0
+        },
+        {
+          "pid": 8870,
+          "created_at": 1796603125.62,
+          "returncode": 0
+        },
+        {
+          "pid": 8884,
+          "created_at": 1796603127.05,
+          "returncode": 0
+        },
+        {
+          "pid": 8897,
+          "created_at": 1796603128.03,
+          "returncode": 0
+        },
+        {
+          "pid": 8914,
+          "created_at": 1796603129.59,
+          "returncode": 0
+        },
+        {
+          "pid": 8926,
+          "created_at": 1796603129.71,
+          "returncode": 0
+        },
+        {
+          "pid": 8940,
+          "created_at": 1796603130.41,
+          "returncode": 0
+        },
+        {
+          "pid": 8953,
+          "created_at": 1796603131.39,
+          "returncode": 0
+        },
+        {
+          "pid": 8965,
+          "created_at": 1796603131.53,
+          "returncode": 0
+        },
+        {
+          "pid": 8975,
+          "created_at": 1796603131.65,
+          "returncode": 0
+        },
+        {
+          "pid": 8986,
+          "created_at": 1796603132.0,
+          "returncode": 0
+        },
+        {
+          "pid": 8998,
+          "created_at": 1796603132.08,
+          "returncode": 0
+        },
+        {
+          "pid": 9010,
+          "created_at": 1796603132.15,
+          "returncode": 0
+        },
+        {
+          "pid": 9024,
+          "created_at": 1796603133.25,
+          "returncode": 0
+        },
+        {
+          "pid": 9034,
+          "created_at": 1796603133.37,
+          "returncode": 0
+        },
+        {
+          "pid": 9049,
+          "created_at": 1796603134.29,
+          "returncode": 0
+        },
+        {
+          "pid": 9061,
+          "created_at": 1796603134.36,
+          "returncode": 0
+        },
+        {
+          "pid": 9073,
+          "created_at": 1796603134.44,
+          "returncode": 0
+        },
+        {
+          "pid": 9085,
+          "created_at": 1796603134.51,
+          "returncode": 0
+        },
+        {
+          "pid": 9097,
+          "created_at": 1796603134.59,
+          "returncode": 0
+        },
+        {
+          "pid": 9109,
+          "created_at": 1796603134.67,
+          "returncode": 0
+        },
+        {
+          "pid": 9121,
+          "created_at": 1796603134.74,
+          "returncode": 0
+        },
+        {
+          "pid": 9133,
+          "created_at": 1796603134.82,
+          "returncode": 0
+        },
+        {
+          "pid": 9145,
+          "created_at": 1796603134.89,
+          "returncode": 0
+        },
+        {
+          "pid": 9157,
+          "created_at": 1796603134.96,
+          "returncode": 0
+        },
+        {
+          "pid": 9169,
+          "created_at": 1796603135.04,
+          "returncode": 0
+        },
+        {
+          "pid": 9181,
+          "created_at": 1796603135.11,
+          "returncode": 0
+        },
+        {
+          "pid": 9193,
+          "created_at": 1796603135.18,
+          "returncode": 0
+        },
+        {
+          "pid": 9205,
+          "created_at": 1796603135.32,
+          "returncode": 0
+        },
+        {
+          "pid": 9218,
+          "created_at": 1796603137.25,
+          "returncode": 0
+        },
+        {
+          "pid": 9230,
+          "created_at": 1796603137.66,
+          "returncode": 0
+        },
+        {
+          "pid": 9246,
+          "created_at": 1796603137.87,
+          "returncode": 0
+        },
+        {
+          "pid": 9257,
+          "created_at": 1796603137.99,
+          "returncode": 0
+        },
+        {
+          "pid": 9271,
+          "created_at": 1796603138.44,
+          "returncode": 0
+        },
+        {
+          "pid": 9284,
+          "created_at": 1796603138.83,
+          "returncode": 0
+        },
+        {
+          "pid": 9296,
+          "created_at": 1796603138.91,
+          "returncode": 0
+        },
+        {
+          "pid": 9308,
+          "created_at": 1796603139.03,
+          "returncode": 0
+        },
+        {
+          "pid": 9320,
+          "created_at": 1796603139.11,
+          "returncode": 0
+        },
+        {
+          "pid": 9330,
+          "created_at": 1796603139.23,
+          "returncode": 0
+        },
+        {
+          "pid": 9343,
+          "created_at": 1796603139.56,
+          "returncode": 0
+        },
+        {
+          "pid": 9353,
+          "created_at": 1796603139.67,
+          "returncode": 0
+        },
+        {
+          "pid": 9366,
+          "created_at": 1796603140.01,
+          "returncode": 0
+        },
+        {
+          "pid": 9376,
+          "created_at": 1796603140.12,
+          "returncode": 0
+        },
+        {
+          "pid": 9389,
+          "created_at": 1796603140.45,
+          "returncode": 0
+        },
+        {
+          "pid": 9401,
+          "created_at": 1796603140.53,
+          "returncode": 0
+        },
+        {
+          "pid": 9411,
+          "created_at": 1796603140.65,
+          "returncode": 0
+        },
+        {
+          "pid": 9424,
+          "created_at": 1796603141.02,
+          "returncode": 0
+        },
+        {
+          "pid": 9436,
+          "created_at": 1796603141.15,
+          "returncode": 0
+        },
+        {
+          "pid": 9449,
+          "created_at": 1796603141.76,
+          "returncode": 0
+        },
+        {
+          "pid": 9459,
+          "created_at": 1796603141.84,
+          "returncode": 0
+        },
+        {
+          "pid": 9475,
+          "created_at": 1796603143.4,
+          "returncode": 0
+        },
+        {
+          "pid": 9485,
+          "created_at": 1796603143.51,
+          "returncode": 0
+        },
+        {
+          "pid": 9499,
+          "created_at": 1796603144.18,
+          "returncode": 0
+        },
+        {
+          "pid": 9512,
+          "created_at": 1796603144.58,
+          "returncode": 0
+        },
+        {
+          "pid": 9527,
+          "created_at": 1796603145.75,
+          "returncode": 0
+        },
+        {
+          "pid": 9542,
+          "created_at": 1796603147.7,
+          "returncode": 0
+        },
+        {
+          "pid": 9554,
+          "created_at": 1796603147.86,
+          "returncode": 0
+        },
+        {
+          "pid": 9565,
+          "created_at": 1796603148.26,
+          "returncode": 0
+        },
+        {
+          "pid": 9577,
+          "created_at": 1796603148.32,
+          "returncode": 0
+        },
+        {
+          "pid": 9587,
+          "created_at": 1796603148.43,
+          "returncode": 0
+        },
+        {
+          "pid": 9600,
+          "created_at": 1796603148.81,
+          "returncode": 0
+        },
+        {
+          "pid": 9610,
+          "created_at": 1796603148.92,
+          "returncode": 0
+        },
+        {
+          "pid": 9623,
+          "created_at": 1796603149.3,
+          "returncode": 0
+        },
+        {
+          "pid": 9635,
+          "created_at": 1796603149.44,
+          "returncode": 0
+        },
+        {
+          "pid": 9648,
+          "created_at": 1796603149.89,
+          "returncode": 0
+        },
+        {
+          "pid": 9660,
+          "created_at": 1796603150.03,
+          "returncode": 0
+        },
+        {
+          "pid": 9671,
+          "created_at": 1796603150.64,
+          "returncode": 0
+        },
+        {
+          "pid": 9684,
+          "created_at": 1796603151.04,
+          "returncode": 0
+        },
+        {
+          "pid": 9695,
+          "created_at": 1796603151.65,
+          "returncode": 0
+        },
+        {
+          "pid": 9708,
+          "created_at": 1796603152.05,
+          "returncode": 0
+        },
+        {
+          "pid": 9718,
+          "created_at": 1796603152.17,
+          "returncode": 0
+        },
+        {
+          "pid": 9732,
+          "created_at": 1796603152.83,
+          "returncode": 0
+        },
+        {
+          "pid": 9744,
+          "created_at": 1796603152.98,
+          "returncode": 0
+        },
+        {
+          "pid": 9754,
+          "created_at": 1796603153.1,
+          "returncode": 0
+        },
+        {
+          "pid": 9766,
+          "created_at": 1796603153.18,
+          "returncode": 0
+        },
+        {
+          "pid": 9779,
+          "created_at": 1796603153.61,
+          "returncode": 0
+        },
+        {
+          "pid": 9791,
+          "created_at": 1796603153.68,
+          "returncode": 0
+        },
+        {
+          "pid": 9803,
+          "created_at": 1796603153.75,
+          "returncode": 0
+        },
+        {
+          "pid": 9815,
+          "created_at": 1796603153.89,
+          "returncode": 0
+        },
+        {
+          "pid": 9825,
+          "created_at": 1796603154.01,
+          "returncode": 0
+        },
+        {
+          "pid": 9837,
+          "created_at": 1796603154.07,
+          "returncode": 0
+        },
+        {
+          "pid": 9849,
+          "created_at": 1796603154.2,
+          "returncode": 0
+        },
+        {
+          "pid": 9861,
+          "created_at": 1796603154.34,
+          "returncode": 0
+        },
+        {
+          "pid": 9873,
+          "created_at": 1796603154.47,
+          "returncode": 0
+        },
+        {
+          "pid": 9886,
+          "created_at": 1796603154.62,
+          "returncode": 0
+        },
+        {
+          "pid": 9896,
+          "created_at": 1796603154.73,
+          "returncode": 0
+        },
+        {
+          "pid": 9907,
+          "created_at": 1796603155.1,
+          "returncode": 0
+        },
+        {
+          "pid": 9920,
+          "created_at": 1796603155.48,
+          "returncode": 0
+        },
+        {
+          "pid": 9934,
+          "created_at": 1796603155.93,
+          "returncode": 0
+        },
+        {
+          "pid": 9944,
+          "created_at": 1796603156.04,
+          "returncode": 0
+        },
+        {
+          "pid": 9959,
+          "created_at": 1796603156.95,
+          "returncode": 0
+        },
+        {
+          "pid": 9973,
+          "created_at": 1796603157.87,
+          "returncode": 0
+        },
+        {
+          "pid": 9983,
+          "created_at": 1796603157.99,
+          "returncode": 0
+        },
+        {
+          "pid": 9998,
+          "created_at": 1796603158.92,
+          "returncode": 0
+        },
+        {
+          "pid": 10008,
+          "created_at": 1796603159.04,
+          "returncode": 0
+        },
+        {
+          "pid": 10023,
+          "created_at": 1796603159.97,
+          "returncode": 0
+        },
+        {
+          "pid": 10037,
+          "created_at": 1796603160.39,
+          "returncode": 0
+        },
+        {
+          "pid": 10050,
+          "created_at": 1796603160.81,
+          "returncode": 0
+        },
+        {
+          "pid": 10062,
+          "created_at": 1796603160.96,
+          "returncode": 0
+        },
+        {
+          "pid": 10077,
+          "created_at": 1796603162.35,
+          "returncode": 0
+        },
+        {
+          "pid": 10082,
+          "created_at": 1796603162.37,
+          "returncode": 0
+        },
+        {
+          "pid": 10094,
+          "created_at": 1796603162.43,
+          "returncode": 0
+        },
+        {
+          "pid": 10099,
+          "created_at": 1796603162.46,
+          "returncode": 0
+        },
+        {
+          "pid": 10108,
+          "created_at": 1796603162.48,
+          "returncode": 0
+        },
+        {
+          "pid": 10113,
+          "created_at": 1796603162.51,
+          "returncode": 0
+        },
+        {
+          "pid": 10122,
+          "created_at": 1796603162.53,
+          "returncode": 0
+        },
+        {
+          "pid": 10133,
+          "created_at": 1796603162.57,
+          "returncode": 0
+        },
+        {
+          "pid": 10145,
+          "created_at": 1796603162.64,
+          "returncode": 0
+        },
+        {
+          "pid": 10156,
+          "created_at": 1796603162.69,
+          "returncode": 0
+        },
+        {
+          "pid": 10167,
+          "created_at": 1796603162.74,
+          "returncode": 0
+        },
+        {
+          "pid": 10173,
+          "created_at": 1796603162.76,
+          "returncode": 0
+        },
+        {
+          "pid": 10189,
+          "created_at": 1796603162.83,
+          "returncode": 0
+        },
+        {
+          "pid": 10208,
+          "created_at": 1796603162.9,
+          "returncode": 0
+        },
+        {
+          "pid": 10218,
+          "created_at": 1796603162.94,
+          "returncode": 0
+        },
+        {
+          "pid": 10230,
+          "created_at": 1796603163.01,
+          "returncode": 0
+        },
+        {
+          "pid": 10240,
+          "created_at": 1796603163.05,
+          "returncode": 0
+        },
+        {
+          "pid": 10250,
+          "created_at": 1796603163.1,
+          "returncode": 0
+        },
+        {
+          "pid": 10260,
+          "created_at": 1796603163.14,
+          "returncode": 0
+        },
+        {
+          "pid": 10266,
+          "created_at": 1796603163.17,
+          "returncode": 0
+        },
+        {
+          "pid": 10284,
+          "created_at": 1796603163.26,
+          "returncode": 0
+        },
+        {
+          "pid": 10302,
+          "created_at": 1796603163.36,
+          "returncode": 0
+        },
+        {
+          "pid": 10320,
+          "created_at": 1796603163.45,
+          "returncode": 0
+        },
+        {
+          "pid": 10332,
+          "created_at": 1796603163.53,
+          "returncode": 0
+        },
+        {
+          "pid": 10344,
+          "created_at": 1796603163.6,
+          "returncode": 0
+        },
+        {
+          "pid": 10356,
+          "created_at": 1796603163.67,
+          "returncode": 0
+        },
+        {
+          "pid": 10367,
+          "created_at": 1796603163.73,
+          "returncode": 0
+        },
+        {
+          "pid": 10393,
+          "created_at": 1796603163.87,
+          "returncode": 0
+        },
+        {
+          "pid": 10397,
+          "created_at": 1796603163.89,
+          "returncode": 0
+        },
+        {
+          "pid": 10407,
+          "created_at": 1796603163.92,
+          "returncode": 0
+        },
+        {
+          "pid": 10413,
+          "created_at": 1796603163.95,
+          "returncode": 0
+        },
+        {
+          "pid": 10424,
+          "created_at": 1796603164.01,
+          "returncode": 0
+        },
+        {
+          "pid": 10429,
+          "created_at": 1796603164.03,
+          "returncode": 0
+        },
+        {
+          "pid": 10445,
+          "created_at": 1796603164.09,
+          "returncode": 0
+        },
+        {
+          "pid": 10450,
+          "created_at": 1796603164.1,
+          "returncode": 0
+        },
+        {
+          "pid": 10466,
+          "created_at": 1796603164.16,
+          "returncode": 0
+        },
+        {
+          "pid": 10478,
+          "created_at": 1796603164.21,
+          "returncode": 0
+        },
+        {
+          "pid": 10490,
+          "created_at": 1796603164.29,
+          "returncode": 0
+        },
+        {
+          "pid": 10502,
+          "created_at": 1796603164.41,
+          "returncode": 0
+        },
+        {
+          "pid": 10514,
+          "created_at": 1796603164.48,
+          "returncode": 0
+        },
+        {
+          "pid": 10526,
+          "created_at": 1796603164.64,
+          "returncode": 0
+        },
+        {
+          "pid": 10538,
+          "created_at": 1796603164.71,
+          "returncode": 0
+        },
+        {
+          "pid": 10550,
+          "created_at": 1796603164.79,
+          "returncode": 0
+        },
+        {
+          "pid": 10562,
+          "created_at": 1796603164.89,
+          "returncode": 0
+        },
+        {
+          "pid": 10574,
+          "created_at": 1796603165.03,
+          "returncode": 0
+        },
+        {
+          "pid": 10586,
+          "created_at": 1796603165.12,
+          "returncode": 0
+        },
+        {
+          "pid": 10598,
+          "created_at": 1796603165.22,
+          "returncode": 0
+        },
+        {
+          "pid": 10610,
+          "created_at": 1796603165.3,
+          "returncode": 0
+        },
+        {
+          "pid": 10616,
+          "created_at": 1796603165.33,
+          "returncode": 0
+        },
+        {
+          "pid": 10628,
+          "created_at": 1796603165.45,
+          "returncode": 0
+        },
+        {
+          "pid": 10640,
+          "created_at": 1796603165.52,
+          "returncode": 0
+        },
+        {
+          "pid": 10652,
+          "created_at": 1796603165.59,
+          "returncode": 0
+        },
+        {
+          "pid": 10669,
+          "created_at": 1796603165.66,
+          "returncode": 0
+        },
+        {
+          "pid": 10688,
+          "created_at": 1796603165.73,
+          "returncode": 0
+        },
+        {
+          "pid": 10714,
+          "created_at": 1796603165.83,
+          "returncode": 0
+        },
+        {
+          "pid": 10733,
+          "created_at": 1796603165.92,
+          "returncode": 0
+        },
+        {
+          "pid": 10745,
+          "created_at": 1796603165.99,
+          "returncode": 0
+        },
+        {
+          "pid": 10757,
+          "created_at": 1796603166.07,
+          "returncode": 0
+        },
+        {
+          "pid": 10769,
+          "created_at": 1796603166.14,
+          "returncode": 0
+        },
+        {
+          "pid": 10781,
+          "created_at": 1796603166.22,
+          "returncode": 0
+        },
+        {
+          "pid": 10793,
+          "created_at": 1796603166.3,
+          "returncode": 0
+        },
+        {
+          "pid": 10805,
+          "created_at": 1796603166.38,
+          "returncode": 0
+        },
+        {
+          "pid": 10817,
+          "created_at": 1796603166.45,
+          "returncode": 0
+        },
+        {
+          "pid": 10829,
+          "created_at": 1796603166.53,
+          "returncode": 0
+        },
+        {
+          "pid": 10841,
+          "created_at": 1796603166.61,
+          "returncode": 0
+        },
+        {
+          "pid": 10853,
+          "created_at": 1796603166.68,
+          "returncode": 0
+        },
+        {
+          "pid": 10865,
+          "created_at": 1796603166.76,
+          "returncode": 0
+        },
+        {
+          "pid": 10877,
+          "created_at": 1796603166.84,
+          "returncode": 0
+        },
+        {
+          "pid": 10895,
+          "created_at": 1796603166.96,
+          "returncode": 0
+        },
+        {
+          "pid": 10907,
+          "created_at": 1796603167.04,
+          "returncode": 0
+        },
+        {
+          "pid": 10920,
+          "created_at": 1796603167.14,
+          "returncode": 0
+        },
+        {
+          "pid": 10932,
+          "created_at": 1796603167.22,
+          "returncode": 0
+        },
+        {
+          "pid": 10956,
+          "created_at": 1796603167.36,
+          "returncode": 0
+        },
+        {
+          "pid": 10960,
+          "created_at": 1796603167.37,
+          "returncode": 0
+        },
+        {
+          "pid": 10978,
+          "created_at": 1796603167.46,
+          "returncode": 0
+        },
+        {
+          "pid": 10989,
+          "created_at": 1796603167.52,
+          "returncode": 0
+        },
+        {
+          "pid": 11001,
+          "created_at": 1796603167.56,
+          "returncode": 0
+        },
+        {
+          "pid": 11014,
+          "created_at": 1796603167.65,
+          "returncode": 0
+        },
+        {
+          "pid": 11026,
+          "created_at": 1796603167.76,
+          "returncode": 0
+        },
+        {
+          "pid": 11039,
+          "created_at": 1796603167.88,
+          "returncode": 0
+        },
+        {
+          "pid": 11051,
+          "created_at": 1796603168.0,
+          "returncode": 0
+        },
+        {
+          "pid": 11063,
+          "created_at": 1796603168.07,
+          "returncode": 0
+        },
+        {
+          "pid": 11075,
+          "created_at": 1796603168.15,
+          "returncode": 0
+        },
+        {
+          "pid": 11092,
+          "created_at": 1796603168.22,
+          "returncode": 0
+        },
+        {
+          "pid": 11104,
+          "created_at": 1796603168.33,
+          "returncode": 0
+        },
+        {
+          "pid": 11116,
+          "created_at": 1796603168.41,
+          "returncode": 0
+        },
+        {
+          "pid": 11128,
+          "created_at": 1796603168.49,
+          "returncode": 0
+        },
+        {
+          "pid": 11140,
+          "created_at": 1796603168.57,
+          "returncode": 0
+        },
+        {
+          "pid": 11152,
+          "created_at": 1796603168.7,
+          "returncode": 0
+        },
+        {
+          "pid": 11162,
+          "created_at": 1796603168.82,
+          "returncode": 0
+        },
+        {
+          "pid": 11176,
+          "created_at": 1796603169.21,
+          "returncode": 0
+        },
+        {
+          "pid": 11187,
+          "created_at": 1796603169.83,
+          "returncode": 0
+        },
+        {
+          "pid": 11203,
+          "created_at": 1796603171.38,
+          "returncode": 0
+        },
+        {
+          "pid": 11216,
+          "created_at": 1796603171.79,
+          "returncode": 0
+        },
+        {
+          "pid": 11226,
+          "created_at": 1796603171.93,
+          "returncode": 0
+        },
+        {
+          "pid": 11239,
+          "created_at": 1796603173.31,
+          "returncode": 0
+        },
+        {
+          "pid": 11252,
+          "created_at": 1796603174.69,
+          "returncode": 0
+        },
+        {
+          "pid": 11265,
+          "created_at": 1796603175.3,
+          "returncode": 0
+        },
+        {
+          "pid": 11275,
+          "created_at": 1796603175.41,
+          "returncode": 0
+        },
+        {
+          "pid": 11287,
+          "created_at": 1796603175.78,
+          "returncode": 0
+        },
+        {
+          "pid": 11328,
+          "created_at": 1796603176.92,
+          "returncode": 0
+        },
+        {
+          "pid": 11340,
+          "created_at": 1796603177.06,
+          "returncode": 0
+        },
+        {
+          "pid": 11352,
+          "created_at": 1796603177.19,
+          "returncode": 0
+        },
+        {
+          "pid": 11364,
+          "created_at": 1796603177.32,
+          "returncode": 0
+        },
+        {
+          "pid": 11376,
+          "created_at": 1796603177.46,
+          "returncode": 0
+        },
+        {
+          "pid": 11388,
+          "created_at": 1796603177.59,
+          "returncode": 0
+        },
+        {
+          "pid": 11401,
+          "created_at": 1796603177.67,
+          "returncode": 0
+        },
+        {
+          "pid": 11413,
+          "created_at": 1796603177.75,
+          "returncode": 0
+        },
+        {
+          "pid": 11425,
+          "created_at": 1796603177.82,
+          "returncode": 0
+        },
+        {
+          "pid": 11437,
+          "created_at": 1796603177.94,
+          "returncode": 0
+        },
+        {
+          "pid": 11449,
+          "created_at": 1796603178.02,
+          "returncode": 0
+        },
+        {
+          "pid": 11460,
+          "created_at": 1796603178.63,
+          "returncode": 0
+        },
+        {
+          "pid": 11473,
+          "created_at": 1796603179.05,
+          "returncode": 0
+        },
+        {
+          "pid": 11483,
+          "created_at": 1796603179.16,
+          "returncode": 0
+        },
+        {
+          "pid": 11495,
+          "created_at": 1796603179.22,
+          "returncode": 0
+        },
+        {
+          "pid": 11507,
+          "created_at": 1796603179.3,
+          "returncode": 0
+        },
+        {
+          "pid": 11519,
+          "created_at": 1796603179.37,
+          "returncode": 0
+        },
+        {
+          "pid": 11531,
+          "created_at": 1796603179.45,
+          "returncode": 0
+        },
+        {
+          "pid": 11543,
+          "created_at": 1796603179.52,
+          "returncode": 0
+        },
+        {
+          "pid": 11554,
+          "created_at": 1796603179.57,
+          "returncode": 0
+        },
+        {
+          "pid": 11566,
+          "created_at": 1796603179.65,
+          "returncode": 0
+        },
+        {
+          "pid": 11576,
+          "created_at": 1796603179.69,
+          "returncode": 0
+        },
+        {
+          "pid": 11586,
+          "created_at": 1796603179.74,
+          "returncode": 0
+        },
+        {
+          "pid": 11596,
+          "created_at": 1796603179.78,
+          "returncode": 0
+        },
+        {
+          "pid": 11606,
+          "created_at": 1796603179.83,
+          "returncode": 0
+        },
+        {
+          "pid": 11616,
+          "created_at": 1796603179.87,
+          "returncode": 0
+        },
+        {
+          "pid": 11626,
+          "created_at": 1796603179.92,
+          "returncode": 0
+        },
+        {
+          "pid": 11637,
+          "created_at": 1796603179.97,
+          "returncode": 0
+        },
+        {
+          "pid": 11651,
+          "created_at": 1796603180.05,
+          "returncode": 0
+        },
+        {
+          "pid": 11663,
+          "created_at": 1796603180.15,
+          "returncode": 0
+        },
+        {
+          "pid": 11675,
+          "created_at": 1796603180.22,
+          "returncode": 0
+        },
+        {
+          "pid": 11687,
+          "created_at": 1796603180.37,
+          "returncode": 0
+        },
+        {
+          "pid": 11699,
+          "created_at": 1796603180.51,
+          "returncode": 0
+        },
+        {
+          "pid": 11709,
+          "created_at": 1796603180.62,
+          "returncode": 0
+        },
+        {
+          "pid": 11722,
+          "created_at": 1796603181.01,
+          "returncode": 0
+        },
+        {
+          "pid": 11734,
+          "created_at": 1796603181.14,
+          "returncode": 0
+        },
+        {
+          "pid": 20246,
+          "created_at": 1796603192.88,
+          "returncode": 0
+        },
+        {
+          "pid": 20258,
+          "created_at": 1796603193.07,
+          "returncode": 0
+        },
+        {
+          "pid": 20271,
+          "created_at": 1796603193.77,
+          "returncode": 0
+        },
+        {
+          "pid": 20281,
+          "created_at": 1796603193.89,
+          "returncode": 0
+        },
+        {
+          "pid": 20294,
+          "created_at": 1796603194.41,
+          "returncode": 0
+        },
+        {
+          "pid": 20304,
+          "created_at": 1796603194.52,
+          "returncode": 0
+        },
+        {
+          "pid": 20321,
+          "created_at": 1796603196.03,
+          "returncode": 0
+        },
+        {
+          "pid": 20336,
+          "created_at": 1796603197.05,
+          "returncode": 0
+        },
+        {
+          "pid": 20346,
+          "created_at": 1796603197.17,
+          "returncode": 0
+        },
+        {
+          "pid": 20362,
+          "created_at": 1796603198.35,
+          "returncode": 0
+        },
+        {
+          "pid": 20375,
+          "created_at": 1796603198.81,
+          "returncode": 0
+        },
+        {
+          "pid": 20389,
+          "created_at": 1796603199.48,
+          "returncode": 0
+        },
+        {
+          "pid": 20399,
+          "created_at": 1796603199.6,
+          "returncode": 0
+        },
+        {
+          "pid": 20415,
+          "created_at": 1796603200.67,
+          "returncode": 0
+        },
+        {
+          "pid": 20425,
+          "created_at": 1796603200.78,
+          "returncode": 0
+        },
+        {
+          "pid": 24943,
+          "created_at": 1796603204.72,
+          "returncode": 0
+        },
+        {
+          "pid": 24956,
+          "created_at": 1796603204.84,
+          "returncode": 0
+        },
+        {
+          "pid": 24969,
+          "created_at": 1796603205.49,
+          "returncode": 0
+        },
+        {
+          "pid": 24981,
+          "created_at": 1796603205.86,
+          "returncode": 0
+        },
+        {
+          "pid": 24993,
+          "created_at": 1796603205.99,
+          "returncode": 0
+        },
+        {
+          "pid": 25003,
+          "created_at": 1796603206.1,
+          "returncode": 0
+        },
+        {
+          "pid": 25016,
+          "created_at": 1796603206.44,
+          "returncode": 0
+        },
+        {
+          "pid": 25026,
+          "created_at": 1796603206.56,
+          "returncode": 0
+        },
+        {
+          "pid": 27012,
+          "created_at": 1796603208.06,
+          "returncode": 0
+        },
+        {
+          "pid": 27677,
+          "created_at": 1796603208.68,
+          "returncode": 0
+        },
+        {
+          "pid": 27687,
+          "created_at": 1796603208.8,
+          "returncode": 0
+        },
+        {
+          "pid": 27719,
+          "created_at": 1796603209.18,
+          "returncode": 0
+        },
+        {
+          "pid": 27731,
+          "created_at": 1796603209.26,
+          "returncode": 0
+        },
+        {
+          "pid": 27744,
+          "created_at": 1796603209.9,
+          "returncode": 0
+        },
+        {
+          "pid": 27754,
+          "created_at": 1796603210.03,
+          "returncode": 0
+        },
+        {
+          "pid": 27765,
+          "created_at": 1796603210.41,
+          "returncode": 0
+        },
+        {
+          "pid": 27780,
+          "created_at": 1796603211.4,
+          "returncode": 0
+        },
+        {
+          "pid": 27790,
+          "created_at": 1796603211.55,
+          "returncode": 0
+        },
+        {
+          "pid": 27804,
+          "created_at": 1796603212.27,
+          "returncode": 0
+        },
+        {
+          "pid": 27816,
+          "created_at": 1796603212.43,
+          "returncode": 0
+        },
+        {
+          "pid": 28129,
+          "created_at": 1796603212.73,
+          "returncode": 0
+        },
+        {
+          "pid": 28142,
+          "created_at": 1796603213.16,
+          "returncode": 0
+        },
+        {
+          "pid": 28472,
+          "created_at": 1796603220.48,
+          "returncode": -9
+        },
+        {
+          "pid": 28475,
+          "created_at": 1796603220.78,
+          "returncode": -9
+        },
+        {
+          "pid": 29356,
+          "created_at": 1796603253.47,
+          "returncode": 0
+        },
+        {
+          "pid": 29382,
+          "created_at": 1796603254.01,
+          "returncode": 0
+        },
+        {
+          "pid": 29388,
+          "created_at": 1796603254.01,
+          "returncode": 0
+        },
+        {
+          "pid": 29405,
+          "created_at": 1796603254.03,
+          "returncode": 0
+        },
+        {
+          "pid": 29411,
+          "created_at": 1796603254.04,
+          "returncode": 0
+        },
+        {
+          "pid": 29816,
+          "created_at": 1796603284.13,
+          "returncode": -9
+        },
+        {
+          "pid": 30239,
+          "created_at": 1796603313.21,
+          "returncode": 0
+        },
+        {
+          "pid": 30251,
+          "created_at": 1796603313.34,
+          "returncode": 0
+        },
+        {
+          "pid": 31397,
+          "created_at": 1796603321.47,
+          "returncode": 0
+        }
+      ],
+      "timeout": false,
+      "deadline_seconds": 1800,
+      "log": "portable-pytest.log",
+      "sha256": "5bba4398eb05fa0f7c843ad386a5ee73eb2ebb5de1c8586c57ee1ca74a71838e",
+      "bytes": 11591
+    }
+  ],
+  "identity_sha256": "f23198b75cd19b396dbbf3f9f44ff166a37f868f3c924576e184bb5a018905d3",
+  "junit_sha256": "cd83090b174f0eb51632daab477b2e1e9c465ec90c3edc59d25d2f003de82682",
+  "owned_test_fixtures_removed": true,
+  "native_qualification": false,
+  "ruff_roots": [
+    "services",
+    "tools",
+    "tests",
+    "RAG_Local_Agents/tools"
+  ],
+  "archived_scripts": "Preserved byte-for-byte as historical evidence, outside active-code lint roots."
+}

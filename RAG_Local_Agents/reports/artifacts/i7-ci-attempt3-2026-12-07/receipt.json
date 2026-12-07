@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "verified_at_utc": "2026-12-07T00:35:59.662197+00:00",
+  "run_id": 47721933829,
+  "run_attempt": 1,
+  "job_id": 146311329934,
+  "artifact_id": 16018133168,
+  "head_sha": "b8c3d03ef2e58ea899a01c4bab18dc554e8e263f",
+  "run_url": "https://github.com/msedki/agentPDFDoc/actions/runs/47721933829",
+  "job_url": "https://github.com/msedki/agentPDFDoc/actions/runs/47721933829/job/146311329934",
+  "artifact_url": "https://github.com/msedki/agentPDFDoc/actions/runs/47721933829/artifacts/16018133168",
+  "status": "FAILED_BEFORE_NATIVE_PROVISIONING",
+  "artifact_sha256": "4810d5d4ecffeb386258ce2b9e2a2f4839473eaa03997e13d4b1ec1d23b7f80b",
+  "artifact_bytes": 234783,
+  "archive_verification": {
+    "crc": "PASS",
+    "members_total": 13,
+    "manifest_members_verified": 11,
+    "additional_structural_members": [
+      "native-proof.json",
+      "release-template.json"
+    ],
+    "private_public_copies_identical": true,
+    "release_receipt_matches_native_proof": true
+  },
+  "verified_original_members": {
+    "state.json": {
+      "sha256": "54d80ca16e3bfda7e303a3961669b2f7aed857016ee803dc26683438a282a219",
+      "bytes": 3795
+    },
+    "inputs.json": {
+      "sha256": "4d5d36933f00896f91e2a0324d7601c86b0bbab649ee4824ee8241f6287e072a",
+      "bytes": 6313
+    },
+    "portable-gates.json": {
+      "sha256": "325d3841efe6977f26709e600520e79068e592160dc212d8a3c39a3b0b5f6942",
+      "bytes": 60999
+    },
+    "portable-ruff.log": {
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "bytes": 19
+    },
+    "portable-mypy.log": {
+      "sha256": "1d5254de1f5cd2b65e2840c11867898bbc80efbab98f343299c70e0beddce4cc",
+      "bytes": 45
+    },
+    "portable-pytest.log": {
+      "sha256": "5bba4398eb05fa0f7c843ad386a5ee73eb2ebb5de1c8586c57ee1ca74a71838e",
+      "bytes": 11591
+    },
+    "portable-junit.xml": {
+      "sha256": "cd83090b174f0eb51632daab477b2e1e9c465ec90c3edc59d25d2f003de82682",
+      "bytes": 942569
+    },
+    "native/cases.json": {
+      "sha256": "045828e1b499d94f4817553be28cd4ed0118bbf05703a30029d9104019581854",
+      "bytes": 5267
+    },
+    "native/i7_native_voltage.docx": {
+      "sha256": "76ebf1c20a62a472d67d27035f70afcdad7b87d04a9355553cba8654dd267b6a",
+      "bytes": 36717
+    },
+    "native/i7_native_current.docx": {
+      "sha256": "ef8207d958bee5041ffa04ef44028872f5fdf60fa5f7dbeb9f0f38a17cbd5e04",
+      "bytes": 36707
+    },
+    "native/i7_native_missing.docx": {
+      "sha256": "f65295bd59a86aadc4afb2ec5f0eee7ed6ee591f7f692a912ff356156d1e5328",
+      "bytes": 36705
+    }
+  },
+  "public_derivatives": {
+    "github-job.log": {
+      "original_bytes": 44736,
+      "original_sha256": "73e27b4136cab80c6af13f18ec5b10e69cee576f5563fe2f6e89e0772d426a41",
+      "published_bytes": 44645,
+      "published_sha256": "abfbbd438e1cafdcd19cedffa7692f25e7f1c3929e9cf59ee341fdf74ed8586f",
+      "ansi_sequences_removed": 14,
+      "normalization": "ANSI styling removed; trailing spaces, tabs and carriage returns stripped per line (CRLF becomes LF). No line or assertion text removed. Original pytest bytes remain in github-artifact.zip; the original GitHub job log is retained in the private acquisition directory."
+    },
+    "portable-pytest.log": {
+      "original_bytes": 11591,
+      "original_sha256": "5bba4398eb05fa0f7c843ad386a5ee73eb2ebb5de1c8586c57ee1ca74a71838e",
+      "published_bytes": 11591,
+      "published_sha256": "5bba4398eb05fa0f7c843ad386a5ee73eb2ebb5de1c8586c57ee1ca74a71838e",
+      "ansi_sequences_removed": 0,
+      "normalization": "ANSI styling removed; trailing spaces, tabs and carriage returns stripped per line (CRLF becomes LF). No line or assertion text removed. Original pytest bytes remain in github-artifact.zip; the original GitHub job log is retained in the private acquisition directory."
+    }
+  },
+  "junit_compression": {
+    "path": "portable-junit.xml.gz",
+    "original_bytes": 942569,
+    "original_sha256": "cd83090b174f0eb51632daab477b2e1e9c465ec90c3edc59d25d2f003de82682",
+    "published_bytes": 117792,
+    "published_sha256": "d8a26b446c7d70979e60f308f59a4e7bd7dfcedca97623572cd83fb01d329b86",
+    "lossless": true,
+    "gzip_mtime": 0
+  },
+  "history_reproduction": {
+    "path": "history-reproduction.json",
+    "bytes": 306,
+    "sha256": "92eb60b9e4ce3a5e4e123e7297123d12d26c0505e7ee94e7aa8c60bdbcaf11fb",
+    "provenance": "Exact copy of the integrator's actual Git-only full-history versus depth-1 reproduction; no pytest rerun by the documentation reviewer. The full-history lookup was independently re-read at b8c3d03."
+  },
+  "observed": {
+    "bootstrap_locked": "PASS",
+    "ruff": "PASS",
+    "mypy_source_files": 157,
+    "pytest": {
+      "passed": 5663,
+      "failed": 1,
+      "errors": 0,
+      "skipped": 24,
+      "deselected": 48,
+      "seconds_summary": 335.44,
+      "junit_seconds": 335.367,
+      "junit_testcases": 5688
+    },
+    "native_assets_provisioned": false,
+    "native_positions_executed": 0,
+    "native_denominator_planned": 8,
+    "final_evaluation": "NOT_RUN",
+    "independent_evaluator_authorized": false
+  },
+  "failures": [
+    {
+      "classname": "tests.unit.test_docs_linux_kit",
+      "name": "test_no_document_denies_the_linux_kit",
+      "message": "AssertionError: assert datetime.date(2026, 12, 6) >= datetime.date(2026, 12, 7)\n +  where datetime.date(2026, 12, 6) = <built-in method fromisoformat of type object at 0x146e980>('2026-12-06')\n +    where <built-in method fromisoformat of type object at 0x146e980> = <class 'datetime.date'>.fromisoformat\n +      where <class 'datetime.date'> = datetime.date"
+    }
+  ],
+  "previous_failures_in_this_run": [
+    {
+      "classname": "tests.unit.test_dist_linux_install",
+      "name": "test_the_files_verified_before_the_copy_cover_what_the_derivation_loads",
+      "status": "PASS",
+      "junit_seconds": "0.475"
+    },
+    {
+      "classname": "tests.unit.test_qualification_fault_check",
+      "name": "test_kill_tree_stops_the_whole_tree_without_a_clean_exit_and_spares_other_processes",
+      "status": "PASS",
+      "junit_seconds": "0.202"
+    }
+  ],
+  "portable_process_cleanup": {
+    "reaped_adopted_children": 531,
+    "distinct_reaped_pids": 531,
+    "observed_returncodes": {
+      "0": 528,
+      "-9": 3
+    },
+    "driver_forced_stop": false,
+    "fallback_targeted_processes": 0,
+    "remaining_owned_processes": 0,
+    "owned_cleanup_verified": true,
+    "owned_test_fixtures_removed": true,
+    "scope": "Portable controller only; not native service stop verification. Individual child exit causes are not inferred from returncodes alone."
+  },
+  "native_recipe": "NOT_RUN; collector ERROR_OR_NOT_RUN entries preserve the planned roster and are not measured documentary failures.",
+  "files": {
+    "README.md": {
+      "bytes": 3629,
+      "sha256": "55d0189478a8cb7da48ad4c41155b13070b31883d0c9df5947c5ba31182ff6cc"
+    },
+    "github-artifact.zip": {
+      "bytes": 234783,
+      "sha256": "4810d5d4ecffeb386258ce2b9e2a2f4839473eaa03997e13d4b1ec1d23b7f80b"
+    },
+    "github-job.log": {
+      "bytes": 44645,
+      "sha256": "abfbbd438e1cafdcd19cedffa7692f25e7f1c3929e9cf59ee341fdf74ed8586f"
+    },
+    "history-reproduction.json": {
+      "bytes": 306,
+      "sha256": "92eb60b9e4ce3a5e4e123e7297123d12d26c0505e7ee94e7aa8c60bdbcaf11fb"
+    },
+    "inputs.json": {
+      "bytes": 6313,
+      "sha256": "4d5d36933f00896f91e2a0324d7601c86b0bbab649ee4824ee8241f6287e072a"
+    },
+    "native-proof.json": {
+      "bytes": 4866,
+      "sha256": "a32db85e97c44fb4c2b02bb6dc7eeda267fb35e82361a546ec23f40d11528984"
+    },
+    "portable-gates.json": {
+      "bytes": 60999,
+      "sha256": "325d3841efe6977f26709e600520e79068e592160dc212d8a3c39a3b0b5f6942"
+    },
+    "portable-junit.xml.gz": {
+      "bytes": 117792,
+      "sha256": "d8a26b446c7d70979e60f308f59a4e7bd7dfcedca97623572cd83fb01d329b86"
+    },
+    "portable-mypy.log": {
+      "bytes": 45,
+      "sha256": "1d5254de1f5cd2b65e2840c11867898bbc80efbab98f343299c70e0beddce4cc"
+    },
+    "portable-pytest.log": {
+      "bytes": 11591,
+      "sha256": "5bba4398eb05fa0f7c843ad386a5ee73eb2ebb5de1c8586c57ee1ca74a71838e"
+    },
+    "portable-ruff.log": {
+      "bytes": 19,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    "release-template.json": {
+      "bytes": 967,
+      "sha256": "fabf26d02f26060e8508393fb88867720be12c54985e2bbf908cbf3925f255d9"
+    },
+    "state.json": {
+      "bytes": 3795,
+      "sha256": "54d80ca16e3bfda7e303a3961669b2f7aed857016ee803dc26683438a282a219"
+    }
+  }
+}

@@ -148,7 +148,13 @@ La correction publiée `e43fd33` déclenche ensuite le run 47718994573 :
 contrôle des imports du kit et la récolte des enfants zombies par le contrôleur ;
 ils sont reproduits et corrigés avant reprise, avec leurs
 [preuves conservées](artifacts/i7-ci-attempt2-2026-12-07/receipt.json).
-Aucune position native n’a été exécutée dans ce deuxième essai. Le FINAL16, préparé et gelé par un évaluateur distinct, reste
+Aucune position native n’a été exécutée dans ce deuxième essai. La troisième
+tentative confirme ces deux corrections avec 5 663 PASS et un échec
+documentaire dû au checkout Git de profondeur un. La [cause reproduite](trust-i7-ci-history-2026-12-07.md)
+et la [correction revue](trust-i7-ci-history-review-2026-12-07.md) rétablissent
+l’historique complet, sans modifier la date du document ni son assertion.
+Les huit positions natives restent non exécutées à ce stade. Le FINAL16,
+préparé et gelé par un évaluateur distinct, reste
 fermé tant que ses préconditions ne sont pas satisfaites. Son
 [paquet scellé](artifacts/i7-evaluation-2026-12-06/README.md) est conservé.
 
